@@ -1,0 +1,4156 @@
+{
+  "version": 4,
+  "trees": {
+    "rings": {
+      "title": "Still Rings — NAIGC-Aligned Development Map",
+      "presentation": {
+        "show_tier_labels": false,
+        "show_row_bands": false,
+        "bottom_padding": 260,
+        "branch_lanes": [
+          {
+            "label": "SUPPORT & L-SIT",
+            "x": 20,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "PULL & PUSH",
+            "x": 220,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "INVERSION & MOBILITY",
+            "x": 420,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "SWING",
+            "x": 620,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "TRANSITIONS",
+            "x": 820,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "STRAIGHT-ARM STRENGTH",
+            "x": 1020,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "HANDSTAND & BALANCE",
+            "x": 1220,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "DISMOUNTS",
+            "x": 1420,
+            "y": 38,
+            "width": 176
+          }
+        ],
+        "stage_bands": [
+          {
+            "id": "F1",
+            "label": "FOUNDATION 1",
+            "y": 70,
+            "height": 830,
+            "color": "9b7b48"
+          },
+          {
+            "id": "F2",
+            "label": "FOUNDATION 2",
+            "y": 918,
+            "height": 494,
+            "color": "8f7a4f"
+          },
+          {
+            "id": "F3",
+            "label": "FOUNDATION 3",
+            "y": 1430,
+            "height": 270,
+            "color": "7f7857"
+          },
+          {
+            "id": "S1",
+            "label": "STAGE 1",
+            "y": 1718,
+            "height": 382,
+            "color": "5f806e"
+          },
+          {
+            "id": "S2",
+            "label": "STAGE 2",
+            "y": 2118,
+            "height": 718,
+            "color": "4f7480"
+          },
+          {
+            "id": "S3",
+            "label": "STAGE 3",
+            "y": 2854,
+            "height": 830,
+            "color": "59658f"
+          },
+          {
+            "id": "FUTURE",
+            "label": "FUTURE / ADVANCED",
+            "y": 3702,
+            "height": 1802,
+            "color": "76568d"
+          }
+        ],
+        "record_single_skill": true,
+        "focus_groups": [
+          {
+            "id": "support",
+            "label": "SUPPORT & L-SIT",
+            "icon": "res://assets/ui/skill_tree/lane_support.png",
+            "lane_x": 20
+          },
+          {
+            "id": "pull_push",
+            "label": "PULL & PUSH",
+            "icon": "res://assets/ui/skill_tree/lane_pull_push.png",
+            "lane_x": 220
+          },
+          {
+            "id": "inversion",
+            "label": "INVERSION & MOBILITY",
+            "icon": "res://assets/ui/skill_tree/lane_inversion.png",
+            "lane_x": 420
+          },
+          {
+            "id": "swing",
+            "label": "SWING",
+            "icon": "res://assets/ui/skill_tree/lane_swing.png",
+            "lane_x": 620
+          },
+          {
+            "id": "transitions",
+            "label": "TRANSITIONS",
+            "icon": "res://assets/ui/skill_tree/lane_transitions.png",
+            "lane_x": 820
+          },
+          {
+            "id": "planche",
+            "label": "PLANCHE",
+            "icon": "res://assets/ui/skill_tree/sub_planche.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.planche.",
+              "rings.static.planche"
+            ]
+          },
+          {
+            "id": "front_lever",
+            "label": "FRONT LEVER",
+            "icon": "res://assets/ui/skill_tree/sub_frontlever.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.frontlever.",
+              "rings.static.frontlever"
+            ]
+          },
+          {
+            "id": "back_lever",
+            "label": "BACK LEVER",
+            "icon": "res://assets/ui/skill_tree/sub_backlever.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.backlever."
+            ]
+          },
+          {
+            "id": "cross",
+            "label": "IRON CROSS",
+            "icon": "res://assets/ui/skill_tree/sub_cross.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.cross.",
+              "rings.static.cross"
+            ]
+          },
+          {
+            "id": "maltese",
+            "label": "MALTESE",
+            "icon": "res://assets/ui/skill_tree/sub_maltese.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.maltese.",
+              "rings.static.maltese"
+            ]
+          },
+          {
+            "id": "victorian",
+            "label": "VICTORIAN",
+            "icon": "res://assets/ui/skill_tree/sub_victorian.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "rings.victorian.",
+              "rings.static.victorian"
+            ]
+          },
+          {
+            "id": "handstand",
+            "label": "HANDSTAND & BALANCE",
+            "icon": "res://assets/ui/skill_tree/lane_handstand.png",
+            "lane_x": 1220
+          },
+          {
+            "id": "dismounts",
+            "label": "DISMOUNTS",
+            "icon": "res://assets/ui/skill_tree/lane_dismounts.png",
+            "lane_x": 1420
+          }
+        ]
+      },
+      "layout": {
+        "rings.support.assisted": [
+          20,
+          104
+        ],
+        "rings.foundation.support": [
+          20,
+          216
+        ],
+        "rings.foundation.hang": [
+          220,
+          104
+        ],
+        "rings.mobility.shoulder_extension": [
+          420,
+          104
+        ],
+        "rings.control.knee_raise": [
+          20,
+          328
+        ],
+        "rings.control.tucked_support_lsit": [
+          20,
+          440
+        ],
+        "rings.pull.assisted_false_grip_hang": [
+          220,
+          328
+        ],
+        "rings.strength.pushup": [
+          220,
+          440
+        ],
+        "rings.strength.row": [
+          220,
+          552
+        ],
+        "rings.foundation.scapular": [
+          220,
+          664
+        ],
+        "rings.inversion.inverted_hang": [
+          420,
+          328
+        ],
+        "rings.swing.basic": [
+          620,
+          328
+        ],
+        "rings.control.hanging_lsit": [
+          20,
+          776
+        ],
+        "rings.inversion.basket": [
+          420,
+          776
+        ],
+        "rings.control.lsit": [
+          20,
+          952
+        ],
+        "rings.support.rto": [
+          20,
+          1064
+        ],
+        "rings.foundation.false_grip": [
+          220,
+          952
+        ],
+        "rings.strength.dip": [
+          220,
+          1064
+        ],
+        "rings.strength.pullup": [
+          220,
+          1176
+        ],
+        "rings.inversion.german_hang": [
+          420,
+          952
+        ],
+        "rings.control.skin_the_cat": [
+          420,
+          1064
+        ],
+        "rings.swing.rotation": [
+          620,
+          952
+        ],
+        "rings.pull.chest_high_false_grip": [
+          220,
+          1288
+        ],
+        "rings.swing.to_inverted": [
+          620,
+          1288
+        ],
+        "rings.support.rto_lsit": [
+          20,
+          1464
+        ],
+        "rings.swing.above_horizontal": [
+          620,
+          1464
+        ],
+        "rings.transition.drill": [
+          820,
+          1376
+        ],
+        "rings.transition.assisted_muscleup": [
+          820,
+          1464
+        ],
+        "rings.planche.lean": [
+          1020,
+          1464
+        ],
+        "rings.planche.partial_tuck": [
+          1020,
+          1576
+        ],
+        "rings.backlever.tuck": [
+          1020,
+          1752
+        ],
+        "rings.planche.tuck": [
+          1020,
+          1864
+        ],
+        "rings.handstand.shoulder_stand": [
+          1220,
+          1752
+        ],
+        "rings.dismount.back_tuck": [
+          1420,
+          1752
+        ],
+        "rings.handstand.strap_assisted": [
+          1220,
+          1976
+        ],
+        "rings.skill.muscleup": [
+          820,
+          2152
+        ],
+        "rings.transition.backward_roll": [
+          820,
+          2264
+        ],
+        "rings.transition.forward_roll": [
+          820,
+          2376
+        ],
+        "rings.frontlever.tuck": [
+          1020,
+          2152
+        ],
+        "rings.backlever.advanced_tuck": [
+          1020,
+          2264
+        ],
+        "rings.planche.advanced_tuck": [
+          1020,
+          2376
+        ],
+        "rings.handstand.feet_in_straps": [
+          1220,
+          2152
+        ],
+        "rings.dismount.back_layout": [
+          1420,
+          2152
+        ],
+        "rings.frontlever.advanced_tuck": [
+          1020,
+          2488
+        ],
+        "rings.backlever.straddle": [
+          1020,
+          2600
+        ],
+        "rings.backlever.full": [
+          1020,
+          2712
+        ],
+        "rings.swing.dislocate": [
+          620,
+          2888
+        ],
+        "rings.transition.back_uprise": [
+          820,
+          2888
+        ],
+        "rings.transition.bent_arm_press": [
+          820,
+          3000
+        ],
+        "rings.transition.forward_roll_swing": [
+          820,
+          3112
+        ],
+        "rings.transition.front_uprise": [
+          820,
+          3224
+        ],
+        "rings.transition.kip_support": [
+          820,
+          3336
+        ],
+        "rings.frontlever.one_leg": [
+          1020,
+          2888
+        ],
+        "rings.handstand.independent": [
+          1220,
+          2888
+        ],
+        "rings.dismount.advanced": [
+          1420,
+          2888
+        ],
+        "rings.swing.inlocate": [
+          620,
+          3448
+        ],
+        "rings.frontlever.straddle": [
+          1020,
+          3448
+        ],
+        "rings.static.frontlever": [
+          1020,
+          3560
+        ],
+        "rings.strength.dip_rto": [
+          220,
+          3750
+        ],
+        "rings.handstand.strap_hspu": [
+          1220,
+          3750
+        ],
+        "rings.cross.wide_support": [
+          1020,
+          3736
+        ],
+        "rings.planche.straddle": [
+          1020,
+          3848
+        ],
+        "rings.cross.assisted": [
+          1020,
+          3960
+        ],
+        "rings.static.planche": [
+          1020,
+          4072
+        ],
+        "rings.cross.partial": [
+          1020,
+          4184
+        ],
+        "rings.static.cross": [
+          1020,
+          4296
+        ],
+        "rings.maltese.feet_assisted": [
+          1020,
+          4408
+        ],
+        "rings.maltese.band_assisted": [
+          1020,
+          4520
+        ],
+        "rings.maltese.reduced_lever": [
+          1020,
+          4632
+        ],
+        "rings.maltese.straddle": [
+          1020,
+          4744
+        ],
+        "rings.static.maltese": [
+          1020,
+          4856
+        ],
+        "rings.victorian.assisted": [
+          1020,
+          4968
+        ],
+        "rings.victorian.reduced_lever": [
+          1020,
+          5080
+        ],
+        "rings.victorian.straddle": [
+          1020,
+          5192
+        ],
+        "rings.static.victorian": [
+          1020,
+          5304
+        ]
+      },
+      "nodes": [
+        {
+          "id": "rings.support.assisted",
+          "name": "Feet-Assisted Support",
+          "icon": "support",
+          "difficulty_rank": 1,
+          "branch": "support",
+          "family": "support",
+          "naigc_stage": "F1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "assisted_ring_support",
+          "description": "Feet-assisted support for stable shoulder positioning.",
+          "exercise_ids": [
+            "assisted_ring_support"
+          ]
+        },
+        {
+          "id": "rings.foundation.support",
+          "name": "Ring Support",
+          "icon": "support",
+          "tier": 0,
+          "difficulty_rank": 1,
+          "branch": "support",
+          "exercise_id": "basic_ring_support",
+          "prerequisites": [],
+          "family": "support",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Basic stable support; NAIGC reference target is 5–10 seconds.",
+          "exercise_ids": [
+            "basic_ring_support"
+          ]
+        },
+        {
+          "id": "rings.control.knee_raise",
+          "name": "Hanging Knee Raise",
+          "icon": "core",
+          "tier": 1,
+          "difficulty_rank": 2,
+          "branch": "support",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "family": "support",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Trunk-compression preparation for hanging and support L-sits.",
+          "exercise_ids": [
+            "hanging_knee_raise"
+          ]
+        },
+        {
+          "id": "rings.control.hanging_lsit",
+          "name": "Hanging L-Sit",
+          "icon": "core",
+          "difficulty_rank": 2,
+          "branch": "support",
+          "family": "support",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.control.knee_raise"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "hanging_l_sit",
+          "description": "Hanging L-sit; NAIGC Foundation 1 reference.",
+          "exercise_ids": [
+            "hanging_l_sit"
+          ]
+        },
+        {
+          "id": "rings.control.tucked_support_lsit",
+          "name": "Tucked Support L-Sit",
+          "icon": "core",
+          "difficulty_rank": 2,
+          "branch": "support",
+          "family": "support",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.support.assisted"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "tucked_support_l_sit",
+          "description": "Tucked support L-sit; NAIGC Foundation 1 reference.",
+          "exercise_ids": [
+            "tucked_support_l_sit"
+          ]
+        },
+        {
+          "id": "rings.foundation.hang",
+          "name": "Active Hang",
+          "icon": "hang",
+          "tier": 0,
+          "difficulty_rank": 1,
+          "branch": "pull_push",
+          "prerequisites": [],
+          "family": "pull_push",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Active hanging position and shoulder control.",
+          "exercise_ids": [
+            "active_ring_hang"
+          ]
+        },
+        {
+          "id": "rings.pull.assisted_false_grip_hang",
+          "name": "Assisted False-Grip Hang",
+          "icon": "grip",
+          "difficulty_rank": 2,
+          "branch": "pull_push",
+          "family": "pull_push",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "assisted_false_grip_hang",
+          "description": "Scalable false-grip exposure before unsupported holds.",
+          "exercise_ids": [
+            "assisted_false_grip_hang"
+          ]
+        },
+        {
+          "id": "rings.strength.pushup",
+          "name": "Ring Push-Up",
+          "icon": "push",
+          "tier": 1,
+          "difficulty_rank": 2,
+          "branch": "pull_push",
+          "exercise_id": "ring_push_up",
+          "prerequisites": [
+            "rings.foundation.support"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "PocketLog supplemental pushing foundation.",
+          "exercise_ids": [
+            "ring_push_up"
+          ]
+        },
+        {
+          "id": "rings.strength.row",
+          "name": "Ring Row",
+          "icon": "pull",
+          "tier": 1,
+          "difficulty_rank": 2,
+          "branch": "pull_push",
+          "exercise_id": "ring_row",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Horizontal pulling foundation.",
+          "exercise_ids": [
+            "ring_row"
+          ]
+        },
+        {
+          "id": "rings.foundation.scapular",
+          "name": "Scapular Control",
+          "icon": "control",
+          "tier": 1,
+          "difficulty_rank": 2,
+          "branch": "pull_push",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Controlled scapular elevation and depression while hanging.",
+          "exercise_ids": [
+            "ring_scapular_control"
+          ]
+        },
+        {
+          "id": "rings.mobility.shoulder_extension",
+          "name": "Shoulder Extension Mobility",
+          "icon": "mobility",
+          "difficulty_rank": 1,
+          "branch": "inversion_mobility",
+          "family": "inversion_mobility",
+          "naigc_stage": "F1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "ring_shoulder_extension_mobility",
+          "description": "Progressive shoulder-extension mobility; never force painful range.",
+          "exercise_ids": [
+            "ring_shoulder_extension_mobility"
+          ]
+        },
+        {
+          "id": "rings.inversion.basket",
+          "name": "Basket Position",
+          "icon": "mobility",
+          "difficulty_rank": 2,
+          "branch": "inversion_mobility",
+          "family": "inversion_mobility",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.inversion.inverted_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "basket_position",
+          "description": "Basket/pike inversion reference from NAIGC Foundation 1.",
+          "exercise_ids": [
+            "basket_position"
+          ]
+        },
+        {
+          "id": "rings.inversion.inverted_hang",
+          "name": "Inverted Hang",
+          "icon": "mobility",
+          "difficulty_rank": 2,
+          "branch": "inversion_mobility",
+          "family": "inversion_mobility",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "exercise_id": "inverted_hang",
+          "description": "Controlled inverted hang with comfortable orientation.",
+          "exercise_ids": [
+            "inverted_hang"
+          ]
+        },
+        {
+          "id": "rings.swing.basic",
+          "name": "Basic Straight-Leg Swings",
+          "icon": "skill",
+          "difficulty_rank": 2,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "F1",
+          "prerequisites": [
+            "rings.foundation.hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "basic_ring_swings",
+          "supervision": [
+            "appropriate_clearance"
+          ],
+          "description": "Basic straight-leg swing rhythm and body line.",
+          "exercise_ids": [
+            "basic_ring_swings"
+          ]
+        },
+        {
+          "id": "rings.control.lsit",
+          "name": "L-Sit",
+          "icon": "core",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "support",
+          "exercise_id": "ring_l_sit",
+          "fig_value": "A",
+          "fig_points": 0.1,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.foundation.support",
+            "rings.control.tucked_support_lsit"
+          ],
+          "family": "support",
+          "naigc_stage": "F2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Full support L-sit; NAIGC reference target is 5–10 seconds in Foundation 2.",
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.control.hanging_lsit",
+              "direction": "from"
+            }
+          ],
+          "exercise_ids": [
+            "ring_l_sit"
+          ]
+        },
+        {
+          "id": "rings.support.rto",
+          "name": "Turned-Out Support",
+          "icon": "support",
+          "difficulty_rank": 3,
+          "branch": "support",
+          "family": "support",
+          "naigc_stage": "F2",
+          "prerequisites": [
+            "rings.foundation.support"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "rto_support",
+          "description": "Rings-turned-out support; NAIGC reference target is 10–20 seconds in Foundation 2.",
+          "exercise_ids": [
+            "rto_support"
+          ]
+        },
+        {
+          "id": "rings.foundation.false_grip",
+          "name": "False Grip",
+          "icon": "grip",
+          "tier": 1,
+          "difficulty_rank": 2,
+          "branch": "pull_push",
+          "prerequisites": [
+            "rings.pull.assisted_false_grip_hang"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Sustainable false-grip position before chest-high pulling.",
+          "exercise_ids": [
+            "ring_false_grip_hold"
+          ]
+        },
+        {
+          "id": "rings.strength.dip",
+          "name": "Ring Dip",
+          "icon": "push",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "pull_push",
+          "exercise_id": "ring_dip",
+          "prerequisites": [
+            "rings.foundation.support"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Controlled ring dip through a tolerable range of motion.",
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.strength.pushup",
+              "direction": "from"
+            }
+          ],
+          "exercise_ids": [
+            "ring_dip"
+          ]
+        },
+        {
+          "id": "rings.strength.pullup",
+          "name": "Ring Pull-Up",
+          "icon": "pull",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "pull_push",
+          "exercise_id": "ring_pull_up",
+          "prerequisites": [
+            "rings.strength.row",
+            "rings.foundation.scapular"
+          ],
+          "family": "pull_push",
+          "naigc_stage": "F2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Strict ring pulling foundation.",
+          "exercise_ids": [
+            "ring_pull_up"
+          ]
+        },
+        {
+          "id": "rings.pull.chest_high_false_grip",
+          "name": "Chest-High False-Grip Pull",
+          "icon": "pull",
+          "difficulty_rank": 4,
+          "branch": "pull_push",
+          "family": "pull_push",
+          "naigc_stage": "F2",
+          "prerequisites": [
+            "rings.foundation.false_grip",
+            "rings.strength.pullup"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "chest_high_false_grip_pull",
+          "description": "Chest-to-rings false-grip pulling preparation.",
+          "exercise_ids": [
+            "chest_high_false_grip_pull"
+          ]
+        },
+        {
+          "id": "rings.inversion.german_hang",
+          "name": "Assisted German Hang",
+          "icon": "mobility",
+          "difficulty_rank": 3,
+          "branch": "inversion_mobility",
+          "family": "inversion_mobility",
+          "naigc_stage": "F2",
+          "prerequisites": [
+            "rings.mobility.shoulder_extension",
+            "rings.inversion.inverted_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "exercise_id": "german_hang",
+          "description": "Progressively assisted shoulder-extension position with controlled entry and exit.",
+          "exercise_ids": [
+            "german_hang"
+          ]
+        },
+        {
+          "id": "rings.control.skin_the_cat",
+          "name": "Skin the Cat",
+          "icon": "mobility",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "inversion_mobility",
+          "exercise_id": "skin_the_cat",
+          "prerequisites": [
+            "rings.inversion.inverted_hang",
+            "rings.mobility.shoulder_extension"
+          ],
+          "family": "inversion_mobility",
+          "naigc_stage": "F2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Controlled inversion and shoulder-extension drill; range is individual.",
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.inversion.basket",
+              "direction": "from"
+            }
+          ],
+          "exercise_ids": [
+            "skin_the_cat"
+          ]
+        },
+        {
+          "id": "rings.swing.rotation",
+          "name": "Correct Ring Rotation",
+          "icon": "skill",
+          "difficulty_rank": 3,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "F2",
+          "prerequisites": [
+            "rings.swing.basic"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_swing_rotation",
+          "description": "Correct ring rotation during basic swings.",
+          "exercise_ids": [
+            "ring_swing_rotation"
+          ]
+        },
+        {
+          "id": "rings.swing.to_inverted",
+          "name": "Swing to Inverted Hang",
+          "icon": "skill",
+          "difficulty_rank": 4,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "F2",
+          "prerequisites": [
+            "rings.swing.rotation",
+            "rings.inversion.inverted_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "swing_to_inverted_hang",
+          "supervision": [
+            "coach_or_spotter",
+            "appropriate_clearance"
+          ],
+          "description": "Forward swing to inverted hang; coached technical progression.",
+          "exercise_ids": [
+            "swing_to_inverted_hang"
+          ]
+        },
+        {
+          "id": "rings.support.rto_lsit",
+          "name": "Turned-Out L-Sit",
+          "icon": "core",
+          "difficulty_rank": 4,
+          "branch": "support",
+          "family": "support",
+          "naigc_stage": "F3",
+          "prerequisites": [
+            "rings.support.rto",
+            "rings.control.lsit"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "rto_l_sit",
+          "description": "Turned-out L-sit; NAIGC Foundation 3 reference target is 10–15 seconds.",
+          "exercise_ids": [
+            "rto_l_sit"
+          ]
+        },
+        {
+          "id": "rings.swing.above_horizontal",
+          "name": "Swings Above Horizontal",
+          "icon": "skill",
+          "difficulty_rank": 5,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "F3",
+          "prerequisites": [
+            "rings.swing.rotation"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_swings_above_horizontal",
+          "supervision": [
+            "qualified_coach",
+            "appropriate_clearance"
+          ],
+          "description": "Straight-arm, straight-leg swings above horizontal; coached progression.",
+          "exercise_ids": [
+            "ring_swings_above_horizontal"
+          ]
+        },
+        {
+          "id": "rings.transition.drill",
+          "name": "Muscle-Up Transition Drill",
+          "icon": "skill",
+          "difficulty_rank": 4,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "F3",
+          "prerequisites": [
+            "rings.pull.chest_high_false_grip",
+            "rings.strength.pullup",
+            "rings.strength.dip"
+          ],
+          "source_attribution": {
+            "stage_source": "Calisthenics eXperience / Overcoming Gravity muscle-up coaching consensus",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "muscle_up_transition_drill",
+          "description": "Band/assisted top-of-pull-up to bottom-of-dip transition drill; the single most commonly cited hard part of the muscle-up, trained as its own skill before the full transition.",
+          "exercise_ids": [
+            "muscle_up_transition_drill"
+          ]
+        },
+        {
+          "id": "rings.transition.assisted_muscleup",
+          "name": "Assisted Muscle-Up Transition",
+          "icon": "skill",
+          "difficulty_rank": 5,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "F3",
+          "prerequisites": [
+            "rings.transition.drill"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "assisted_muscle_up_transition",
+          "description": "Low-ring or band-assisted transition competency.",
+          "exercise_ids": [
+            "assisted_muscle_up_transition"
+          ]
+        },
+        {
+          "id": "rings.planche.lean",
+          "name": "Planche Lean",
+          "icon": "planche",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "straight_arm_strength",
+          "exercise_id": "planche_lean",
+          "prerequisites": [
+            "rings.support.rto",
+            "rings.strength.pushup"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "F3",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Progressive planche lean with controlled ring position.",
+          "exercise_ids": [
+            "planche_lean"
+          ],
+          "training_target": "3 x 20-30 s"
+        },
+        {
+          "id": "rings.planche.partial_tuck",
+          "name": "Partial Tuck Planche",
+          "icon": "planche",
+          "difficulty_rank": 4,
+          "branch": "straight_arm_strength",
+          "family": "straight_arm_strength",
+          "naigc_stage": "F3",
+          "prerequisites": [
+            "rings.support.rto",
+            "rings.planche.lean"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "exercise_id": "partial_tuck_planche",
+          "description": "Partial tuck planche with progressive assistance; NAIGC Foundation 3 reference.",
+          "exercise_ids": [
+            "partial_tuck_planche"
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "rings.backlever.tuck",
+          "name": "Tuck Back Lever",
+          "icon": "lever",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "straight_arm_strength",
+          "exercise_id": "tuck_back_lever",
+          "prerequisites": [
+            "rings.inversion.german_hang"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Tuck preparation for the Stage 2 back lever.",
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.control.skin_the_cat",
+              "direction": "from"
+            }
+          ],
+          "exercise_ids": [
+            "tuck_back_lever"
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "rings.planche.tuck",
+          "name": "Tuck Planche",
+          "icon": "planche",
+          "tier": 4,
+          "difficulty_rank": 5,
+          "branch": "straight_arm_strength",
+          "exercise_id": "tuck_planche",
+          "prerequisites": [
+            "rings.planche.partial_tuck",
+            "rings.control.lsit"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S1",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Tuck planche; NAIGC Stage 1 reference.",
+          "exercise_ids": [
+            "tuck_planche"
+          ],
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.handstand.strap_assisted",
+              "direction": "from"
+            }
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "rings.handstand.shoulder_stand",
+          "name": "Shoulder Stand",
+          "icon": "control",
+          "difficulty_rank": 4,
+          "branch": "handstand_balance",
+          "family": "handstand_balance",
+          "naigc_stage": "S1",
+          "prerequisites": [
+            "rings.foundation.support",
+            "rings.control.tucked_support_lsit"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "exercise_id": "ring_shoulder_stand",
+          "description": "Assisted shoulder stand progressing from L-sit/support.",
+          "exercise_ids": [
+            "ring_shoulder_stand"
+          ]
+        },
+        {
+          "id": "rings.handstand.strap_assisted",
+          "name": "Strap-Assisted Handstand",
+          "icon": "control",
+          "difficulty_rank": 5,
+          "branch": "handstand_balance",
+          "family": "handstand_balance",
+          "naigc_stage": "S1",
+          "prerequisites": [
+            "rings.handstand.shoulder_stand",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "strap_assisted_ring_handstand",
+          "supervision": [
+            "qualified_coach",
+            "straps"
+          ],
+          "description": "Handstand work with straps and qualified supervision.",
+          "exercise_ids": [
+            "strap_assisted_ring_handstand"
+          ]
+        },
+        {
+          "id": "rings.dismount.back_tuck",
+          "name": "Back Tuck Dismount",
+          "icon": "skill",
+          "difficulty_rank": 5,
+          "branch": "dismount",
+          "family": "dismount",
+          "naigc_stage": "S1",
+          "prerequisites": [
+            "rings.swing.basic"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_back_tuck_dismount",
+          "supervision": [
+            "qualified_coach",
+            "loose_foam_pit"
+          ],
+          "description": "Coached-only dismount progression into appropriate landing equipment.",
+          "exercise_ids": [
+            "ring_back_tuck_dismount"
+          ]
+        },
+        {
+          "id": "rings.skill.muscleup",
+          "name": "Muscle-Up",
+          "icon": "skill",
+          "tier": 3,
+          "difficulty_rank": 6,
+          "branch": "transition",
+          "exercise_id": "strict_ring_muscle_up",
+          "prerequisites": [
+            "rings.transition.assisted_muscleup"
+          ],
+          "family": "transition",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Strict muscle-up; distinguish strict from kipping execution.",
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.strength.dip",
+              "direction": "from"
+            },
+            {
+              "type": "recommended",
+              "target_id": "rings.pull.chest_high_false_grip",
+              "direction": "from"
+            }
+          ],
+          "exercise_ids": [
+            "strict_ring_muscle_up"
+          ]
+        },
+        {
+          "id": "rings.transition.backward_roll",
+          "name": "Backward Roll to Support",
+          "icon": "skill",
+          "difficulty_rank": 5,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S2",
+          "prerequisites": [
+            "rings.inversion.inverted_hang",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "backward_roll_to_support",
+          "supervision": [
+            "qualified_coach_or_spotter"
+          ],
+          "description": "Backward roll to support; Stage 2 reference.",
+          "exercise_ids": [
+            "backward_roll_to_support"
+          ]
+        },
+        {
+          "id": "rings.transition.forward_roll",
+          "name": "Forward Roll to Support",
+          "icon": "skill",
+          "difficulty_rank": 5,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S2",
+          "prerequisites": [
+            "rings.handstand.shoulder_stand",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "forward_roll_to_support",
+          "supervision": [
+            "qualified_coach_or_spotter"
+          ],
+          "description": "Forward roll to support; Stage 2 reference.",
+          "exercise_ids": [
+            "forward_roll_to_support"
+          ]
+        },
+        {
+          "id": "rings.frontlever.tuck",
+          "name": "Tuck Front Lever",
+          "icon": "lever",
+          "tier": 2,
+          "difficulty_rank": 3,
+          "branch": "straight_arm_strength",
+          "exercise_id": "tuck_front_lever",
+          "prerequisites": [
+            "rings.inversion.inverted_hang",
+            "rings.strength.row"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "PocketLog preparation for the Stage 3 front lever.",
+          "exercise_ids": [
+            "tuck_front_lever"
+          ],
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "rings.strength.pullup",
+              "direction": "from"
+            }
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "rings.backlever.advanced_tuck",
+          "name": "Advanced Tuck Back Lever",
+          "icon": "lever",
+          "tier": 3,
+          "difficulty_rank": 5,
+          "hard_gate": true,
+          "branch": "straight_arm_strength",
+          "exercise_id": "advanced_tuck_back_lever",
+          "prerequisites": [
+            "rings.backlever.tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Advanced-tuck back-lever preparation; tuck to advanced tuck is the hardest single jump in this line as the hips open and shoulder-extension torque grows fastest here.",
+          "exercise_ids": [
+            "advanced_tuck_back_lever"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.frontlever.advanced_tuck",
+          "name": "Advanced Tuck Front Lever",
+          "icon": "lever",
+          "tier": 3,
+          "difficulty_rank": 4,
+          "hard_gate": true,
+          "branch": "straight_arm_strength",
+          "exercise_id": "advanced_tuck_front_lever",
+          "prerequisites": [
+            "rings.frontlever.tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Advanced-tuck front-lever preparation; tuck to advanced tuck is the hardest single jump in this line as the hips open and shoulder-flexion torque grows fastest here.",
+          "exercise_ids": [
+            "advanced_tuck_front_lever"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.backlever.straddle",
+          "name": "Straddle Back Lever",
+          "icon": "lever",
+          "tier": 3,
+          "difficulty_rank": 6,
+          "branch": "straight_arm_strength",
+          "exercise_id": "straddle_back_lever",
+          "prerequisites": [
+            "rings.backlever.advanced_tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Straddle back-lever preparation.",
+          "exercise_ids": [
+            "straddle_back_lever"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.backlever.full",
+          "name": "Full Back Lever",
+          "icon": "lever",
+          "tier": 4,
+          "difficulty_rank": 6,
+          "branch": "straight_arm_strength",
+          "exercise_id": "full_back_lever",
+          "fig_value": "A",
+          "fig_points": 0.1,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.backlever.straddle"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Full back lever; NAIGC Stage 2 reference.",
+          "exercise_ids": [
+            "full_back_lever"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "rings.planche.advanced_tuck",
+          "name": "Advanced Tuck Planche",
+          "icon": "planche",
+          "tier": 5,
+          "difficulty_rank": 6,
+          "hard_gate": true,
+          "branch": "straight_arm_strength",
+          "exercise_id": "advanced_tuck_planche",
+          "prerequisites": [
+            "rings.planche.tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S2",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Advanced-tuck planche preparation; tuck to advanced tuck is the hardest single jump in this line as the hips open and shoulder-protraction torque grows fastest here.",
+          "exercise_ids": [
+            "advanced_tuck_planche"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.handstand.feet_in_straps",
+          "name": "Feet-in-Straps Handstand",
+          "icon": "control",
+          "difficulty_rank": 6,
+          "branch": "handstand_balance",
+          "family": "handstand_balance",
+          "naigc_stage": "S2",
+          "prerequisites": [
+            "rings.handstand.strap_assisted"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "feet_in_straps_ring_handstand",
+          "supervision": [
+            "qualified_coach",
+            "straps"
+          ],
+          "description": "Handstand with feet inside straps; Stage 2 reference.",
+          "exercise_ids": [
+            "feet_in_straps_ring_handstand"
+          ]
+        },
+        {
+          "id": "rings.dismount.back_layout",
+          "name": "Back Pike / Layout Dismount",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "dismount",
+          "family": "dismount",
+          "naigc_stage": "S2",
+          "prerequisites": [
+            "rings.swing.above_horizontal",
+            "rings.dismount.back_tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_back_layout_dismount",
+          "supervision": [
+            "qualified_coach",
+            "loose_foam_pit"
+          ],
+          "description": "Coached-only pike/layout dismount progression.",
+          "exercise_ids": [
+            "ring_back_layout_dismount"
+          ]
+        },
+        {
+          "id": "rings.swing.dislocate",
+          "name": "Dislocate",
+          "icon": "skill",
+          "difficulty_rank": 8,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.swing.above_horizontal",
+            "rings.mobility.shoulder_extension"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_dislocate",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Dynamic dislocate progression; never auto-cleared from numerical thresholds.",
+          "exercise_ids": [
+            "ring_dislocate"
+          ]
+        },
+        {
+          "id": "rings.swing.inlocate",
+          "name": "Inlocate",
+          "icon": "skill",
+          "difficulty_rank": 8,
+          "branch": "swing",
+          "family": "swing",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.swing.dislocate"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "ring_inlocate",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Dynamic inlocate progression; never auto-cleared from numerical thresholds.",
+          "exercise_ids": [
+            "ring_inlocate"
+          ]
+        },
+        {
+          "id": "rings.transition.back_uprise",
+          "name": "Back Uprise",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.swing.above_horizontal",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "back_uprise",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Back uprise; Stage 3 reference.",
+          "exercise_ids": [
+            "back_uprise"
+          ]
+        },
+        {
+          "id": "rings.transition.bent_arm_press",
+          "name": "Bent-Arm Bent-Body Press",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.handstand.shoulder_stand",
+            "rings.strength.dip"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "bent_arm_bent_body_press",
+          "description": "Bent-arm bent-body press; Stage 3 reference.",
+          "exercise_ids": [
+            "bent_arm_bent_body_press"
+          ]
+        },
+        {
+          "id": "rings.transition.forward_roll_swing",
+          "name": "Forward Roll to Swing",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.transition.forward_roll",
+            "rings.swing.above_horizontal"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "forward_roll_to_swing",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Forward roll to swing; Stage 3 reference.",
+          "exercise_ids": [
+            "forward_roll_to_swing"
+          ]
+        },
+        {
+          "id": "rings.transition.front_uprise",
+          "name": "Front Uprise to Support",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.swing.above_horizontal",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "front_uprise_to_support",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Front uprise to support; Stage 3 reference.",
+          "exercise_ids": [
+            "front_uprise_to_support"
+          ]
+        },
+        {
+          "id": "rings.transition.kip_support",
+          "name": "Kip to Support",
+          "icon": "skill",
+          "difficulty_rank": 7,
+          "branch": "transition",
+          "family": "transition",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.swing.rotation",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "kip_to_support",
+          "supervision": [
+            "qualified_coach"
+          ],
+          "description": "Kip to support; Stage 3 reference.",
+          "exercise_ids": [
+            "kip_to_support"
+          ]
+        },
+        {
+          "id": "rings.frontlever.one_leg",
+          "name": "Open Tuck Front Lever",
+          "icon": "lever",
+          "tier": 4,
+          "difficulty_rank": 5,
+          "branch": "straight_arm_strength",
+          "exercise_id": "open_tuck_front_lever",
+          "prerequisites": [
+            "rings.frontlever.advanced_tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S3",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Open-tuck/one-leg front-lever preparation.",
+          "exercise_ids": [
+            "open_tuck_front_lever"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.frontlever.straddle",
+          "name": "Straddle Front Lever",
+          "icon": "lever",
+          "tier": 5,
+          "difficulty_rank": 6,
+          "branch": "straight_arm_strength",
+          "exercise_id": "straddle_front_lever",
+          "prerequisites": [
+            "rings.frontlever.one_leg"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S3",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Straddle front-lever preparation.",
+          "exercise_ids": [
+            "straddle_front_lever"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.static.frontlever",
+          "name": "Full Front Lever",
+          "icon": "lever",
+          "tier": 6,
+          "difficulty_rank": 7,
+          "branch": "straight_arm_strength",
+          "exercise_id": "full_front_lever",
+          "fig_value": "A",
+          "fig_points": 0.1,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.frontlever.straddle"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "S3",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Full front lever; NAIGC Stage 3 reference.",
+          "exercise_ids": [
+            "full_front_lever"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "rings.handstand.independent",
+          "name": "Independent Ring Handstand",
+          "icon": "control",
+          "difficulty_rank": 8,
+          "branch": "handstand_balance",
+          "family": "handstand_balance",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.handstand.feet_in_straps"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "exercise_id": "independent_ring_handstand",
+          "supervision": [
+            "qualified_coach_or_spotter"
+          ],
+          "description": "Independent ring handstand; Stage 3 reference.",
+          "exercise_ids": [
+            "independent_ring_handstand"
+          ]
+        },
+        {
+          "id": "rings.dismount.advanced",
+          "name": "Advanced Dismount Progression",
+          "icon": "skill",
+          "difficulty_rank": 8,
+          "branch": "dismount",
+          "family": "dismount",
+          "naigc_stage": "S3",
+          "prerequisites": [
+            "rings.dismount.back_layout",
+            "rings.swing.above_horizontal"
+          ],
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "assisted"
+          ],
+          "exercise_id": "advanced_ring_dismount",
+          "supervision": [
+            "qualified_coach",
+            "competition_landing_area"
+          ],
+          "description": "Placeholder for individually coached advanced dismount progression.",
+          "exercise_ids": [
+            "advanced_ring_dismount"
+          ]
+        },
+        {
+          "id": "rings.strength.dip_rto",
+          "name": "Turned-Out Ring Dip",
+          "icon": "push",
+          "difficulty_rank": 5,
+          "branch": "pull_push",
+          "family": "pull_push",
+          "naigc_stage": "FUTURE",
+          "exercise_id": "turned_out_ring_dip",
+          "prerequisites": [
+            "rings.strength.dip",
+            "rings.support.rto"
+          ],
+          "source_attribution": {
+            "stage_source": "Steven Low, Overcoming Gravity (Iron Cross prerequisite list)",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Ring dip with rings turned out roughly 75 degrees; one of the explicit cross-training prerequisites coaches cite before serious Iron Cross work begins.",
+          "exercise_ids": [
+            "turned_out_ring_dip"
+          ]
+        },
+        {
+          "id": "rings.handstand.strap_hspu",
+          "name": "Strap-Assisted Handstand Push-Up",
+          "icon": "control",
+          "difficulty_rank": 7,
+          "branch": "handstand_balance",
+          "family": "handstand_balance",
+          "naigc_stage": "FUTURE",
+          "exercise_id": "strap_handstand_pushup",
+          "prerequisites": [
+            "rings.handstand.feet_in_straps",
+            "rings.strength.pushup"
+          ],
+          "source_attribution": {
+            "stage_source": "Steven Low, Overcoming Gravity (Iron Cross prerequisite list)",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "high",
+          "coach_required": true,
+          "training_modes": [
+            "assisted"
+          ],
+          "supervision": [
+            "qualified_coach",
+            "straps"
+          ],
+          "description": "Strap-assisted ring handstand push-up; explicitly cited by Overcoming Gravity as a cross-branch prerequisite before Iron Cross work, not a Straight-Arm Strength exercise.",
+          "exercise_ids": [
+            "strap_handstand_pushup"
+          ]
+        },
+        {
+          "id": "rings.cross.wide_support",
+          "name": "Wide Ring Support",
+          "icon": "cross",
+          "tier": 3,
+          "difficulty_rank": 4,
+          "branch": "straight_arm_strength",
+          "exercise_id": "cross_arms_45",
+          "prerequisites": [
+            "rings.support.rto",
+            "rings.strength.dip"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Assisted wide-support/cross preparation; not a clearance test.",
+          "exercise_ids": [
+            "wide_ring_support"
+          ]
+        },
+        {
+          "id": "rings.cross.assisted",
+          "name": "Assisted Iron Cross",
+          "icon": "cross",
+          "tier": 5,
+          "difficulty_rank": 6,
+          "branch": "straight_arm_strength",
+          "exercise_id": "cross_arms_60",
+          "prerequisites": [
+            "rings.cross.wide_support"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Assisted cross holds and presses with scalable load.",
+          "exercise_ids": [
+            "cross_arms_45"
+          ]
+        },
+        {
+          "id": "rings.cross.partial",
+          "name": "Partial Iron Cross",
+          "icon": "cross",
+          "tier": 6,
+          "difficulty_rank": 7,
+          "branch": "straight_arm_strength",
+          "exercise_id": "cross_arms_75",
+          "prerequisites": [
+            "rings.cross.assisted",
+            "rings.backlever.full",
+            "rings.frontlever.one_leg",
+            "rings.planche.advanced_tuck",
+            "rings.handstand.strap_hspu",
+            "rings.strength.dip_rto"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "Steven Low, Overcoming Gravity (Iron Cross prerequisite list)",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Partial-range cross preparation. Every independent coaching source agrees Iron Cross work should not start until Full Back Lever, Open-Tuck Front Lever, and Advanced Tuck Planche (Straight-Arm Strength), a Strap-Assisted Handstand Push-Up (Handstand & Balance), and a Turned-Out Ring Dip (Pull & Push) are all in place -- this is a genuine multi-branch convergence, not a single-branch strength ladder.",
+          "exercise_ids": [
+            "cross_arms_60",
+            "cross_arms_75"
+          ]
+        },
+        {
+          "id": "rings.planche.straddle",
+          "name": "Straddle Planche",
+          "icon": "planche",
+          "tier": 6,
+          "difficulty_rank": 7,
+          "branch": "straight_arm_strength",
+          "exercise_id": "straddle_planche",
+          "fig_value": "A",
+          "fig_points": 0.1,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.planche.advanced_tuck"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Future/advanced straddle planche.",
+          "exercise_ids": [
+            "straddle_planche"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "rings.static.planche",
+          "name": "Full Planche",
+          "icon": "planche",
+          "tier": 7,
+          "difficulty_rank": 8,
+          "branch": "straight_arm_strength",
+          "exercise_id": "full_planche",
+          "fig_value": "C",
+          "fig_points": 0.3,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.planche.straddle"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Future/advanced full planche.",
+          "exercise_ids": [
+            "full_planche"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "rings.static.cross",
+          "name": "Iron Cross",
+          "icon": "cross",
+          "tier": 7,
+          "difficulty_rank": 8,
+          "branch": "straight_arm_strength",
+          "exercise_id": "iron_cross",
+          "fig_value": "C",
+          "fig_points": 0.3,
+          "hold_seconds": 2,
+          "prerequisites": [
+            "rings.cross.partial"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "NAIGC developmental guide",
+            "unlock_source": "PocketLog proposed instructional dependency",
+            "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Iron cross requires specialist review; numerical thresholds alone do not unlock it.",
+          "supervision": [
+            "qualified_coach_review"
+          ],
+          "exercise_ids": [
+            "iron_cross"
+          ]
+        },
+        {
+          "id": "rings.maltese.feet_assisted",
+          "name": "Feet-Assisted Maltese",
+          "icon": "maltese",
+          "tier": 8,
+          "difficulty_rank": 9,
+          "branch": "straight_arm_strength",
+          "exercise_id": "maltese_feet_assisted",
+          "prerequisites": [
+            "rings.static.cross"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Feet-assisted Maltese preparation; not a clearance test.",
+          "exercise_ids": [
+            "maltese_feet_assisted"
+          ]
+        },
+        {
+          "id": "rings.maltese.band_assisted",
+          "name": "Band-Assisted Maltese",
+          "icon": "maltese",
+          "tier": 9,
+          "difficulty_rank": 10,
+          "branch": "straight_arm_strength",
+          "exercise_id": "maltese_band_assisted",
+          "prerequisites": [
+            "rings.maltese.feet_assisted"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Band-assisted Maltese holds with scalable support.",
+          "exercise_ids": [
+            "maltese_band_assisted"
+          ]
+        },
+        {
+          "id": "rings.maltese.reduced_lever",
+          "name": "Reduced-Lever Maltese",
+          "icon": "maltese",
+          "tier": 10,
+          "difficulty_rank": 11,
+          "branch": "straight_arm_strength",
+          "exercise_id": "maltese_reduced_lever",
+          "prerequisites": [
+            "rings.maltese.band_assisted"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Reduced-lever Maltese preparation.",
+          "exercise_ids": [
+            "maltese_reduced_lever"
+          ]
+        },
+        {
+          "id": "rings.maltese.straddle",
+          "name": "Straddle Maltese",
+          "icon": "maltese",
+          "tier": 11,
+          "difficulty_rank": 12,
+          "branch": "straight_arm_strength",
+          "exercise_id": "straddle_maltese",
+          "prerequisites": [
+            "rings.maltese.reduced_lever"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Future/advanced straddle Maltese.",
+          "exercise_ids": [
+            "straddle_maltese"
+          ]
+        },
+        {
+          "id": "rings.static.maltese",
+          "name": "Maltese",
+          "icon": "maltese",
+          "tier": 12,
+          "difficulty_rank": 13,
+          "branch": "straight_arm_strength",
+          "exercise_id": "full_maltese",
+          "prerequisites": [
+            "rings.maltese.straddle"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Maltese requires specialist review; numerical thresholds alone do not unlock it.",
+          "exercise_ids": [
+            "full_maltese"
+          ],
+          "supervision": [
+            "qualified_coach_review"
+          ]
+        },
+        {
+          "id": "rings.victorian.assisted",
+          "name": "Assisted Victorian",
+          "icon": "victorian",
+          "tier": 13,
+          "difficulty_rank": 14,
+          "branch": "straight_arm_strength",
+          "exercise_id": "victorian_assisted",
+          "prerequisites": [
+            "rings.static.maltese"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Assisted Victorian holds with substantial support.",
+          "exercise_ids": [
+            "victorian_assisted"
+          ]
+        },
+        {
+          "id": "rings.victorian.reduced_lever",
+          "name": "Reduced-Lever Victorian",
+          "icon": "victorian",
+          "tier": 14,
+          "difficulty_rank": 15,
+          "branch": "straight_arm_strength",
+          "exercise_id": "victorian_reduced_lever",
+          "prerequisites": [
+            "rings.victorian.assisted"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Reduced-lever Victorian preparation.",
+          "exercise_ids": [
+            "victorian_reduced_lever"
+          ]
+        },
+        {
+          "id": "rings.victorian.straddle",
+          "name": "Straddle Victorian",
+          "icon": "victorian",
+          "tier": 15,
+          "difficulty_rank": 16,
+          "branch": "straight_arm_strength",
+          "exercise_id": "straddle_victorian",
+          "prerequisites": [
+            "rings.victorian.reduced_lever"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Future/advanced straddle Victorian.",
+          "exercise_ids": [
+            "straddle_victorian"
+          ]
+        },
+        {
+          "id": "rings.static.victorian",
+          "name": "Victorian",
+          "icon": "victorian",
+          "tier": 16,
+          "difficulty_rank": 17,
+          "branch": "straight_arm_strength",
+          "exercise_id": "full_victorian",
+          "prerequisites": [
+            "rings.victorian.straddle"
+          ],
+          "family": "straight_arm_strength",
+          "naigc_stage": "FUTURE",
+          "source_attribution": {
+            "stage_source": "No FIG/NAIGC-published developmental stage exists for Maltese/Victorian specifically; PocketLog places these after Iron Cross based on common strength-training consensus that they demand comparable or greater shoulder horizontal-abduction strength, not a cited biomechanical study (see docs/EXERCISE_BIOMECHANICS_RESEARCH_FINDINGS.md: 'no biomechanical studies found for Maltese, Victorian').",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "assisted",
+            "full"
+          ],
+          "description": "Victorian requires specialist review; numerical thresholds alone do not unlock it.",
+          "exercise_ids": [
+            "full_victorian"
+          ],
+          "supervision": [
+            "qualified_coach_review"
+          ]
+        }
+      ],
+      "subtitle": "NAIGC stages are developmental references; PocketLog prerequisites are transparent app recommendations, not clearance or endorsement.",
+      "source_attribution": {
+        "name": "NAIGC Introduction to Men's Artistic Gymnastics: Foundations, Skill Progressions, and Basic Routines",
+        "url": "https://naigc.org/wp-content/uploads/Gymnastics-Progressions-Reformatted-1.pdf",
+        "relationship": "Developmental reference only; PocketLog is not affiliated with or endorsed by NAIGC."
+      }
+    },
+    "music": {
+      "title": "Music Creation",
+      "nodes": [
+        {
+          "id": "music.foundation.rhythm",
+          "name": "Rhythm",
+          "icon": "metronome",
+          "prerequisites": []
+        },
+        {
+          "id": "music.foundation.ear",
+          "name": "Ear Training",
+          "icon": "ear",
+          "prerequisites": []
+        },
+        {
+          "id": "music.theory.harmony",
+          "name": "Harmony",
+          "icon": "chord",
+          "prerequisites": [
+            "music.foundation.ear"
+          ]
+        },
+        {
+          "id": "music.performance.timing",
+          "name": "Performance Timing",
+          "icon": "guitar",
+          "prerequisites": [
+            "music.foundation.rhythm"
+          ]
+        },
+        {
+          "id": "music.writing.songform",
+          "name": "Song Form",
+          "icon": "notes",
+          "prerequisites": [
+            "music.theory.harmony",
+            "music.performance.timing"
+          ]
+        },
+        {
+          "id": "music.production.recording",
+          "name": "Recording",
+          "icon": "microphone",
+          "prerequisites": [
+            "music.performance.timing"
+          ]
+        },
+        {
+          "id": "music.production.mixing",
+          "name": "Mixing",
+          "icon": "mixer",
+          "prerequisites": [
+            "music.production.recording",
+            "music.theory.harmony"
+          ]
+        },
+        {
+          "id": "music.release.single",
+          "name": "Release a Single",
+          "icon": "record",
+          "prerequisites": [
+            "music.writing.songform",
+            "music.production.mixing"
+          ]
+        },
+        {
+          "id": "music.release.album",
+          "name": "Complete an EP / LP",
+          "icon": "album",
+          "prerequisites": [
+            "music.release.single"
+          ]
+        }
+      ]
+    },
+    "art": {
+      "title": "Visual Art",
+      "nodes": [
+        {
+          "id": "art.foundation.line",
+          "name": "Line Control",
+          "icon": "pencil",
+          "prerequisites": []
+        },
+        {
+          "id": "art.foundation.shape",
+          "name": "Shape & Form",
+          "icon": "shapes",
+          "prerequisites": [
+            "art.foundation.line"
+          ]
+        },
+        {
+          "id": "art.foundation.value",
+          "name": "Light & Value",
+          "icon": "value",
+          "prerequisites": [
+            "art.foundation.shape"
+          ]
+        },
+        {
+          "id": "art.color.theory",
+          "name": "Color Theory",
+          "icon": "palette",
+          "prerequisites": [
+            "art.foundation.value"
+          ]
+        },
+        {
+          "id": "art.study.perspective",
+          "name": "Perspective",
+          "icon": "grid",
+          "prerequisites": [
+            "art.foundation.shape"
+          ]
+        },
+        {
+          "id": "art.study.anatomy",
+          "name": "Anatomy",
+          "icon": "figure",
+          "prerequisites": [
+            "art.foundation.shape"
+          ]
+        },
+        {
+          "id": "art.painting.composition",
+          "name": "Composition",
+          "icon": "frame",
+          "prerequisites": [
+            "art.color.theory",
+            "art.study.perspective"
+          ]
+        },
+        {
+          "id": "art.painting.finished",
+          "name": "Finished Piece",
+          "icon": "easel",
+          "prerequisites": [
+            "art.painting.composition",
+            "art.study.anatomy"
+          ]
+        }
+      ]
+    },
+    "calisthenics": {
+      "title": "Calisthenics — Bar & Parallette Development Map",
+      "subtitle": "Lever, planche, and compression strength on fixed equipment, separate from the Rings curriculum.",
+      "presentation": {
+        "show_tier_labels": false,
+        "show_row_bands": false,
+        "bottom_padding": 220,
+        "branch_lanes": [
+          {
+            "label": "PULL (BAR)",
+            "x": 20,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "PUSH & DIP (PARALLETTES)",
+            "x": 220,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "COMPRESSION (L-SIT)",
+            "x": 420,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "FRONT LEVER (BAR)",
+            "x": 620,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "BACK LEVER (BAR)",
+            "x": 820,
+            "y": 38,
+            "width": 176
+          },
+          {
+            "label": "PLANCHE (PARALLETTES)",
+            "x": 1020,
+            "y": 38,
+            "width": 176
+          }
+        ],
+        "stage_bands": [
+          {
+            "id": "C1",
+            "label": "FOUNDATION",
+            "y": 70,
+            "height": 300,
+            "color": "7f8f57"
+          },
+          {
+            "id": "C2",
+            "label": "DEVELOPING",
+            "y": 370,
+            "height": 300,
+            "color": "5f806e"
+          },
+          {
+            "id": "C3",
+            "label": "INTERMEDIATE",
+            "y": 670,
+            "height": 400,
+            "color": "4f7480"
+          },
+          {
+            "id": "C4",
+            "label": "ADVANCED",
+            "y": 1070,
+            "height": 494,
+            "color": "59658f"
+          }
+        ],
+        "record_single_skill": true,
+        "focus_groups": [
+          {
+            "id": "pull",
+            "label": "PULL (BAR)",
+            "icon": "res://assets/ui/skill_tree/cal_pull.png",
+            "lane_x": 20
+          },
+          {
+            "id": "push",
+            "label": "PUSH & DIP",
+            "icon": "res://assets/ui/skill_tree/cal_push.png",
+            "lane_x": 220
+          },
+          {
+            "id": "compression",
+            "label": "COMPRESSION",
+            "icon": "res://assets/ui/skill_tree/cal_compression.png",
+            "lane_x": 420
+          },
+          {
+            "id": "front_lever",
+            "label": "FRONT LEVER",
+            "icon": "res://assets/ui/skill_tree/cal_frontlever.png",
+            "lane_x": 620
+          },
+          {
+            "id": "back_lever",
+            "label": "BACK LEVER",
+            "icon": "res://assets/ui/skill_tree/cal_backlever.png",
+            "lane_x": 820,
+            "id_prefixes": [
+              "calisthenics.backlever."
+            ]
+          },
+          {
+            "id": "victorian",
+            "label": "VICTORIAN",
+            "icon": "res://assets/ui/skill_tree/sub_victorian.png",
+            "lane_x": 820,
+            "id_prefixes": [
+              "calisthenics.victorian.",
+              "calisthenics.static.victorian"
+            ]
+          },
+          {
+            "id": "planche",
+            "label": "PLANCHE",
+            "icon": "res://assets/ui/skill_tree/cal_planche.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "calisthenics.planche."
+            ]
+          },
+          {
+            "id": "maltese",
+            "label": "MALTESE",
+            "icon": "res://assets/ui/skill_tree/sub_maltese.png",
+            "lane_x": 1020,
+            "id_prefixes": [
+              "calisthenics.maltese.",
+              "calisthenics.static.maltese"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "calisthenics.pull.dead_hang": [
+          20,
+          104
+        ],
+        "calisthenics.pull.chin_up": [
+          20,
+          244
+        ],
+        "calisthenics.pull.pull_up": [
+          20,
+          384
+        ],
+        "calisthenics.pull.weighted_pull_up": [
+          20,
+          524
+        ],
+        "calisthenics.pull.archer_pull_up": [
+          20,
+          664
+        ],
+        "calisthenics.push.planche_lean": [
+          220,
+          104
+        ],
+        "calisthenics.push.dip": [
+          220,
+          244
+        ],
+        "calisthenics.push.weighted_dip": [
+          220,
+          384
+        ],
+        "calisthenics.compression.l_sit": [
+          420,
+          104
+        ],
+        "calisthenics.compression.v_sit": [
+          420,
+          244
+        ],
+        "calisthenics.push.l_sit_dip": [
+          220,
+          524
+        ],
+        "calisthenics.pull.muscle_up": [
+          20,
+          804
+        ],
+        "calisthenics.pull.weighted_muscle_up": [
+          20,
+          944
+        ],
+        "calisthenics.frontlever.tuck": [
+          620,
+          104
+        ],
+        "calisthenics.frontlever.advanced_tuck": [
+          620,
+          244
+        ],
+        "calisthenics.frontlever.straddle": [
+          620,
+          384
+        ],
+        "calisthenics.frontlever.full": [
+          620,
+          524
+        ],
+        "calisthenics.frontlever.row": [
+          620,
+          664
+        ],
+        "calisthenics.backlever.tuck": [
+          820,
+          104
+        ],
+        "calisthenics.backlever.straddle": [
+          820,
+          244
+        ],
+        "calisthenics.backlever.full": [
+          820,
+          384
+        ],
+        "calisthenics.planche.tuck": [
+          1020,
+          104
+        ],
+        "calisthenics.planche.advanced_tuck": [
+          1020,
+          244
+        ],
+        "calisthenics.planche.push_up_tuck": [
+          1020,
+          384
+        ],
+        "calisthenics.planche.straddle": [
+          1020,
+          524
+        ],
+        "calisthenics.planche.full": [
+          1020,
+          664
+        ],
+        "calisthenics.push.impossible_dip": [
+          220,
+          664
+        ],
+        "calisthenics.maltese.feet_assisted": [
+          1020,
+          804
+        ],
+        "calisthenics.maltese.band_assisted": [
+          1020,
+          944
+        ],
+        "calisthenics.maltese.reduced_lever": [
+          1020,
+          1084
+        ],
+        "calisthenics.maltese.straddle": [
+          1020,
+          1224
+        ],
+        "calisthenics.static.maltese": [
+          1020,
+          1364
+        ],
+        "calisthenics.victorian.assisted": [
+          820,
+          524
+        ],
+        "calisthenics.victorian.reduced_lever": [
+          820,
+          664
+        ],
+        "calisthenics.victorian.straddle": [
+          820,
+          804
+        ],
+        "calisthenics.static.victorian": [
+          820,
+          944
+        ]
+      },
+      "nodes": [
+        {
+          "id": "calisthenics.pull.dead_hang",
+          "name": "Dead Hang",
+          "icon": "hang",
+          "difficulty_rank": 1,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Passive bar hang to build grip and shoulder-girdle tolerance.",
+          "exercise_ids": [
+            "calisthenics.dead_hang.standard"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.chin_up",
+          "name": "Chin-up",
+          "icon": "pull",
+          "difficulty_rank": 1,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C1",
+          "prerequisites": [
+            "calisthenics.pull.dead_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Supinated-grip vertical pull on a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.chin_up.standard"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.pull_up",
+          "name": "Pull-up",
+          "icon": "pull",
+          "difficulty_rank": 2,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C2",
+          "prerequisites": [
+            "calisthenics.pull.chin_up"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Pronated-grip vertical pull on a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.pull_up.standard"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.weighted_pull_up",
+          "name": "Weighted Pull-up",
+          "icon": "pull",
+          "difficulty_rank": 3,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.pull.pull_up"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Pull-up with external load added.",
+          "exercise_ids": [
+            "calisthenics.pull_up.weighted"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.archer_pull_up",
+          "name": "Archer Pull-up",
+          "icon": "pull",
+          "difficulty_rank": 3,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.pull.pull_up"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Pull-up biased almost entirely to one arm.",
+          "exercise_ids": [
+            "calisthenics.pull_up.archer"
+          ]
+        },
+        {
+          "id": "calisthenics.push.planche_lean",
+          "name": "Planche Lean",
+          "icon": "lean",
+          "difficulty_rank": 1,
+          "branch": "push",
+          "family": "push",
+          "progression_stage": "C1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Forward-leaning parallette support building shoulder protraction.",
+          "exercise_ids": [
+            "calisthenics.planche_lean.parallettes"
+          ],
+          "training_target": "3 x 20-30 s"
+        },
+        {
+          "id": "calisthenics.push.dip",
+          "name": "Parallette Dip",
+          "icon": "dip",
+          "difficulty_rank": 1,
+          "branch": "push",
+          "family": "push",
+          "progression_stage": "C1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Bent-arm dip between parallettes.",
+          "exercise_ids": [
+            "calisthenics.dip.parallettes_standard"
+          ]
+        },
+        {
+          "id": "calisthenics.push.weighted_dip",
+          "name": "Weighted Dip",
+          "icon": "dip",
+          "difficulty_rank": 3,
+          "branch": "push",
+          "family": "push",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.push.dip"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Parallette dip with external load added.",
+          "exercise_ids": [
+            "calisthenics.dip.parallettes_weighted"
+          ]
+        },
+        {
+          "id": "calisthenics.compression.l_sit",
+          "name": "L-Sit",
+          "icon": "lsit",
+          "difficulty_rank": 1,
+          "branch": "compression",
+          "family": "compression",
+          "progression_stage": "C1",
+          "prerequisites": [],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Compression hold on parallettes, legs parallel to the ground.",
+          "exercise_ids": [
+            "calisthenics.compression.l_sit_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.compression.v_sit",
+          "name": "V-Sit",
+          "icon": "lsit",
+          "difficulty_rank": 2,
+          "branch": "compression",
+          "family": "compression",
+          "progression_stage": "C2",
+          "prerequisites": [
+            "calisthenics.compression.l_sit"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Compression hold with the legs raised well above horizontal.",
+          "exercise_ids": [
+            "calisthenics.compression.v_sit_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.push.l_sit_dip",
+          "name": "L-Sit Dip",
+          "icon": "dip",
+          "difficulty_rank": 3,
+          "branch": "push",
+          "family": "push",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.push.dip",
+            "calisthenics.compression.l_sit"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Parallette dip performed while holding an L-sit leg position.",
+          "exercise_ids": [
+            "calisthenics.dip.parallettes_l_sit"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.muscle_up",
+          "name": "Strict Bar Muscle-up",
+          "icon": "muscleup",
+          "difficulty_rank": 3,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.pull.pull_up",
+            "calisthenics.push.dip"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Pull, transition over the bar, and dip into support without kipping.",
+          "exercise_ids": [
+            "calisthenics.muscle_up.strict_bar"
+          ]
+        },
+        {
+          "id": "calisthenics.pull.weighted_muscle_up",
+          "name": "Weighted Bar Muscle-up",
+          "icon": "muscleup",
+          "difficulty_rank": 5,
+          "branch": "pull",
+          "family": "pull",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.pull.muscle_up"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Strict bar muscle-up with external load added.",
+          "exercise_ids": [
+            "calisthenics.muscle_up.weighted_bar"
+          ]
+        },
+        {
+          "id": "calisthenics.frontlever.tuck",
+          "name": "Front Lever (Tuck)",
+          "icon": "frontlever",
+          "difficulty_rank": 2,
+          "branch": "frontlever",
+          "family": "frontlever",
+          "progression_stage": "C2",
+          "prerequisites": [
+            "calisthenics.pull.dead_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Tucked horizontal face-up hold beneath a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.front_lever.tuck_bar"
+          ],
+          "edges": [
+            {
+              "type": "recommended",
+              "target_id": "calisthenics.pull.pull_up",
+              "direction": "from"
+            }
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "calisthenics.frontlever.advanced_tuck",
+          "name": "Front Lever (Advanced Tuck)",
+          "icon": "frontlever",
+          "difficulty_rank": 3,
+          "branch": "frontlever",
+          "family": "frontlever",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.frontlever.tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Advanced-tuck front lever, hips extended further than a basic tuck.",
+          "exercise_ids": [
+            "calisthenics.front_lever.advanced_tuck_bar"
+          ],
+          "hard_gate": true,
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "calisthenics.frontlever.straddle",
+          "name": "Front Lever (Straddle)",
+          "icon": "frontlever",
+          "difficulty_rank": 3,
+          "branch": "frontlever",
+          "family": "frontlever",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.frontlever.advanced_tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Straddled front lever, legs split to shorten the lever arm.",
+          "exercise_ids": [
+            "calisthenics.front_lever.straddle_bar"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "calisthenics.frontlever.full",
+          "name": "Front Lever (Full)",
+          "icon": "frontlever",
+          "difficulty_rank": 5,
+          "branch": "frontlever",
+          "family": "frontlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.frontlever.straddle"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Full-body horizontal front lever beneath a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.front_lever.full_bar"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "calisthenics.frontlever.row",
+          "name": "Front Lever Row (Full)",
+          "icon": "frontlever",
+          "difficulty_rank": 5,
+          "branch": "frontlever",
+          "family": "frontlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.frontlever.full"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Row performed while maintaining a full front-lever body shape.",
+          "exercise_ids": [
+            "calisthenics.front_lever_row.full_bar"
+          ]
+        },
+        {
+          "id": "calisthenics.backlever.tuck",
+          "name": "Back Lever (Tuck)",
+          "icon": "backlever",
+          "difficulty_rank": 2,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C2",
+          "prerequisites": [
+            "calisthenics.pull.dead_hang"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Tucked horizontal face-down hold beneath a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.back_lever.tuck_bar"
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "calisthenics.backlever.straddle",
+          "name": "Back Lever (Straddle)",
+          "icon": "backlever",
+          "difficulty_rank": 3,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.backlever.tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Straddled back lever beneath a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.back_lever.straddle_bar"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "calisthenics.backlever.full",
+          "name": "Back Lever (Full)",
+          "icon": "backlever",
+          "difficulty_rank": 5,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.backlever.straddle"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Full-body horizontal back lever beneath a fixed bar.",
+          "exercise_ids": [
+            "calisthenics.back_lever.full_bar"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "calisthenics.planche.tuck",
+          "name": "Planche (Tuck)",
+          "icon": "planche",
+          "difficulty_rank": 2,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C2",
+          "prerequisites": [
+            "calisthenics.push.planche_lean"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Tucked planche on parallettes, knees drawn to the chest with straight elbows.",
+          "exercise_ids": [
+            "calisthenics.planche.tuck_parallettes"
+          ],
+          "training_target": "3 x 8-10 s"
+        },
+        {
+          "id": "calisthenics.planche.advanced_tuck",
+          "name": "Planche (Advanced Tuck)",
+          "icon": "planche",
+          "difficulty_rank": 3,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.planche.tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "standard",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Advanced-tuck planche, hips extended further than a basic tuck.",
+          "exercise_ids": [
+            "calisthenics.planche.advanced_tuck_parallettes"
+          ],
+          "hard_gate": true,
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "calisthenics.planche.push_up_tuck",
+          "name": "Planche Push-up (Tuck)",
+          "icon": "planche",
+          "difficulty_rank": 3,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C3",
+          "prerequisites": [
+            "calisthenics.planche.tuck",
+            "calisthenics.push.dip"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "elevated",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Push-up performed while maintaining a tucked planche lean.",
+          "exercise_ids": [
+            "calisthenics.planche_push_up.tuck_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.planche.straddle",
+          "name": "Planche (Straddle)",
+          "icon": "planche",
+          "difficulty_rank": 5,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.planche.advanced_tuck"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Straddled planche, legs split to shorten the lever arm.",
+          "exercise_ids": [
+            "calisthenics.planche.straddle_parallettes"
+          ],
+          "training_target": "3 x 5-8 s"
+        },
+        {
+          "id": "calisthenics.planche.full",
+          "name": "Planche (Full)",
+          "icon": "planche",
+          "difficulty_rank": 5,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.planche.straddle"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Full-body horizontal planche on parallettes.",
+          "exercise_ids": [
+            "calisthenics.planche.full_parallettes"
+          ],
+          "training_target": "3-5 s clean hold"
+        },
+        {
+          "id": "calisthenics.push.impossible_dip",
+          "name": "Impossible Dip",
+          "icon": "dip",
+          "difficulty_rank": 5,
+          "branch": "push",
+          "family": "push",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.push.weighted_dip",
+            "calisthenics.push.planche_lean"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Dip leaned dramatically forward past a standard planche-lean dip, approaching a planche-like line at the bottom.",
+          "exercise_ids": [
+            "calisthenics.dip.parallettes_impossible"
+          ]
+        },
+        {
+          "id": "calisthenics.maltese.feet_assisted",
+          "name": "Maltese (Feet-Assisted)",
+          "icon": "maltese",
+          "difficulty_rank": 5,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.planche.full"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Feet-assisted Maltese preparation on parallettes; not a clearance test.",
+          "exercise_ids": [
+            "calisthenics.maltese.feet_assisted_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.maltese.band_assisted",
+          "name": "Maltese (Band-Assisted)",
+          "icon": "maltese",
+          "difficulty_rank": 5,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.maltese.feet_assisted"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Band-assisted Maltese holds with scalable support on parallettes.",
+          "exercise_ids": [
+            "calisthenics.maltese.band_assisted_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.maltese.reduced_lever",
+          "name": "Maltese (Reduced-Lever)",
+          "icon": "maltese",
+          "difficulty_rank": 6,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.maltese.band_assisted"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Reduced-lever Maltese preparation on parallettes.",
+          "exercise_ids": [
+            "calisthenics.maltese.reduced_lever_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.maltese.straddle",
+          "name": "Maltese (Straddle)",
+          "icon": "maltese",
+          "difficulty_rank": 7,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.maltese.reduced_lever"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Straddled Maltese hold on parallettes, legs split to shorten the lever arm.",
+          "exercise_ids": [
+            "calisthenics.maltese.straddle_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.static.maltese",
+          "name": "Maltese (Full)",
+          "icon": "maltese",
+          "difficulty_rank": 8,
+          "branch": "planche",
+          "family": "planche",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.maltese.straddle"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Maltese requires specialist review; numerical thresholds alone do not unlock it.",
+          "exercise_ids": [
+            "calisthenics.maltese.full_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.victorian.assisted",
+          "name": "Victorian (Assisted)",
+          "icon": "victorian",
+          "difficulty_rank": 8,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.static.maltese"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Assisted Victorian holds on parallettes with substantial support.",
+          "exercise_ids": [
+            "calisthenics.victorian.assisted_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.victorian.reduced_lever",
+          "name": "Victorian (Reduced-Lever)",
+          "icon": "victorian",
+          "difficulty_rank": 9,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.victorian.assisted"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Reduced-lever Victorian preparation on parallettes.",
+          "exercise_ids": [
+            "calisthenics.victorian.reduced_lever_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.victorian.straddle",
+          "name": "Victorian (Straddle)",
+          "icon": "victorian",
+          "difficulty_rank": 10,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.victorian.reduced_lever"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": false,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Straddled Victorian hold on parallettes, legs split to shorten the lever arm.",
+          "exercise_ids": [
+            "calisthenics.victorian.straddle_parallettes"
+          ]
+        },
+        {
+          "id": "calisthenics.static.victorian",
+          "name": "Victorian (Full)",
+          "icon": "victorian",
+          "difficulty_rank": 10,
+          "branch": "backlever",
+          "family": "backlever",
+          "progression_stage": "C4",
+          "prerequisites": [
+            "calisthenics.victorian.straddle"
+          ],
+          "source_attribution": {
+            "stage_source": "PocketLog-authored progression (no single external governing-body standard for general calisthenics bar/parallette work; informed by common community programming practice, not a cited study)",
+            "unlock_source": "PocketLog proposed instructional dependency"
+          },
+          "risk_tier": "advanced",
+          "coach_required": true,
+          "training_modes": [
+            "full"
+          ],
+          "description": "Victorian requires specialist review; numerical thresholds alone do not unlock it.",
+          "exercise_ids": [
+            "calisthenics.victorian.full_parallettes"
+          ]
+        }
+      ],
+      "source_attribution": {
+        "name": "PocketLog-authored calisthenics progression",
+        "relationship": "No single external governing body publishes a standard calisthenics bar/parallette curriculum the way NAIGC does for ring gymnastics; this tree is informed by common community programming practice (progressive tuck -> advanced tuck -> straddle -> full lever/planche sequencing) rather than a cited study or certification body, and should be read as a reasonable default ordering, not a verified biomechanical claim."
+      }
+    }
+  }
+}

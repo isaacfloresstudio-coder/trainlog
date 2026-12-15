@@ -1,0 +1,1982 @@
+{
+  "catalog_version": "0.5.0",
+  "exercises": [
+    {
+      "id": "basic_ring_support",
+      "name": "Basic Ring Support",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 4,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 5,
+        "mobility": 2,
+        "balance": 7,
+        "control": 7,
+        "skill": 5
+      }
+    },
+    {
+      "id": "rto_support",
+      "name": "RTO Support",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 5,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 3,
+        "balance": 8,
+        "control": 8,
+        "skill": 6
+      }
+    },
+    {
+      "id": "inverted_hang",
+      "name": "Inverted Hang",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 4,
+        "power": 1,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 7,
+        "control": 7,
+        "skill": 6
+      }
+    },
+    {
+      "id": "german_hang",
+      "name": "German Hang",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 4,
+        "power": 1,
+        "endurance": 4,
+        "tendon": 7,
+        "mobility": 9,
+        "balance": 6,
+        "control": 7,
+        "skill": 7
+      }
+    },
+    {
+      "id": "skin_the_cat",
+      "name": "Skin the Cat",
+      "category": "rings_support",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 6,
+        "power": 3,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 8,
+        "balance": 7,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "ring_push_up",
+      "name": "Ring Push-up",
+      "category": "rings_push",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 5,
+        "power": 3,
+        "endurance": 6,
+        "tendon": 4,
+        "mobility": 3,
+        "balance": 6,
+        "control": 5,
+        "skill": 4
+      }
+    },
+    {
+      "id": "ring_dip",
+      "name": "Ring Dip",
+      "category": "rings_push",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 7,
+        "power": 5,
+        "endurance": 6,
+        "tendon": 5,
+        "mobility": 5,
+        "balance": 7,
+        "control": 6,
+        "skill": 6
+      }
+    },
+    {
+      "id": "turned_out_ring_dip",
+      "name": "Turned-Out Ring Dip",
+      "category": "rings_push",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "FUTURE",
+      "skill_family": "pull_push",
+      "risk_tier": "advanced",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 5,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 6,
+        "balance": 7,
+        "control": 7,
+        "skill": 7
+      }
+    },
+    {
+      "id": "bulgarian_ring_dip",
+      "name": "Bulgarian Ring Dip",
+      "category": "rings_push",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 8,
+        "power": 4,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 8,
+        "balance": 8,
+        "control": 8,
+        "skill": 8
+      }
+    },
+    {
+      "id": "ring_row",
+      "name": "Ring Row",
+      "category": "rings_pull",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 5,
+        "power": 3,
+        "endurance": 6,
+        "tendon": 4,
+        "mobility": 3,
+        "balance": 5,
+        "control": 5,
+        "skill": 4
+      }
+    },
+    {
+      "id": "ring_pull_up",
+      "name": "Ring Pull-up",
+      "category": "rings_pull",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 7,
+        "power": 5,
+        "endurance": 6,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 5,
+        "control": 6,
+        "skill": 5
+      }
+    },
+    {
+      "id": "strict_ring_muscle_up",
+      "name": "Strict Ring Muscle-Up",
+      "category": "rings_muscle_up",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 8,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 6,
+        "balance": 8,
+        "control": 8,
+        "skill": 9
+      }
+    },
+    {
+      "id": "tuck_front_lever",
+      "name": "Front Lever (Tuck)",
+      "category": "rings_front_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "front_lever",
+      "progression_rank": 1,
+      "difficulty": 4,
+      "rpg_stats": {
+        "strength": 5,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 6,
+        "mobility": 3,
+        "balance": 5,
+        "control": 7,
+        "skill": 6
+      }
+    },
+    {
+      "id": "advanced_tuck_front_lever",
+      "name": "Front Lever (Advanced Tuck)",
+      "category": "rings_front_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "front_lever",
+      "progression_rank": 2,
+      "difficulty": 6,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 4,
+        "balance": 6,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "open_tuck_front_lever",
+      "name": "Front Lever (Open Tuck)",
+      "category": "rings_front_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "front_lever",
+      "progression_rank": 3,
+      "difficulty": 7,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 4,
+        "balance": 6,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "straddle_front_lever",
+      "name": "Front Lever (Straddle)",
+      "category": "rings_front_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "front_lever",
+      "progression_rank": 4,
+      "difficulty": 8,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 8,
+        "mobility": 7,
+        "balance": 7,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "full_front_lever",
+      "name": "Front Lever (Full)",
+      "category": "rings_front_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "front_lever",
+      "progression_rank": 5,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 9,
+        "mobility": 5,
+        "balance": 7,
+        "control": 10,
+        "skill": 9
+      }
+    },
+    {
+      "id": "tuck_front_lever_raise",
+      "name": "Front Lever Raise (Tuck)",
+      "category": "rings_front_lever_dynamic",
+      "measurement_mode": "reps",
+      "progression_family": "front_lever_raise",
+      "progression_rank": 1,
+      "difficulty": 5,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 5,
+        "endurance": 5,
+        "tendon": 6,
+        "mobility": 3,
+        "balance": 5,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "advanced_tuck_front_lever_raise",
+      "name": "Front Lever Raise (Advanced Tuck)",
+      "category": "rings_front_lever_dynamic",
+      "measurement_mode": "reps",
+      "progression_family": "front_lever_raise",
+      "progression_rank": 2,
+      "difficulty": 7,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 6,
+        "tendon": 7,
+        "mobility": 4,
+        "balance": 6,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "straddle_front_lever_raise",
+      "name": "Front Lever Raise (Straddle)",
+      "category": "rings_front_lever_dynamic",
+      "measurement_mode": "reps",
+      "progression_family": "front_lever_raise",
+      "progression_rank": 3,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 7,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 6,
+        "balance": 7,
+        "control": 10,
+        "skill": 9
+      }
+    },
+    {
+      "id": "full_front_lever_raise",
+      "name": "Front Lever Raise (Full)",
+      "category": "rings_front_lever_dynamic",
+      "measurement_mode": "reps",
+      "progression_family": "front_lever_raise",
+      "progression_rank": 4,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 8,
+        "endurance": 7,
+        "tendon": 9,
+        "mobility": 5,
+        "balance": 7,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "tuck_back_lever",
+      "name": "Back Lever (Tuck)",
+      "category": "rings_back_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "back_lever",
+      "progression_rank": 1,
+      "difficulty": 4,
+      "rpg_stats": {
+        "strength": 5,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 5,
+        "control": 7,
+        "skill": 6
+      }
+    },
+    {
+      "id": "advanced_tuck_back_lever",
+      "name": "Back Lever (Advanced Tuck)",
+      "category": "rings_back_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "back_lever",
+      "progression_rank": 2,
+      "difficulty": 5,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 6,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "straddle_back_lever",
+      "name": "Back Lever (Straddle)",
+      "category": "rings_back_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "back_lever",
+      "progression_rank": 3,
+      "difficulty": 6,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 7,
+        "balance": 7,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "full_back_lever",
+      "name": "Back Lever (Full)",
+      "category": "rings_back_lever",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "back_lever",
+      "progression_rank": 4,
+      "difficulty": 7,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 9,
+        "mobility": 6,
+        "balance": 7,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "planche_lean",
+      "name": "Planche Lean",
+      "category": "rings_planche",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "planche",
+      "progression_rank": 1,
+      "difficulty": 3,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 6,
+        "balance": 6,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "tuck_planche",
+      "name": "Planche (Tuck)",
+      "category": "rings_planche",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "planche",
+      "progression_rank": 2,
+      "difficulty": 6,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 7,
+        "balance": 8,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "advanced_tuck_planche",
+      "name": "Planche (Advanced Tuck)",
+      "category": "rings_planche",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "planche",
+      "progression_rank": 3,
+      "difficulty": 7,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 9,
+        "mobility": 7,
+        "balance": 8,
+        "control": 9,
+        "skill": 9
+      }
+    },
+    {
+      "id": "straddle_planche",
+      "name": "Planche (Straddle)",
+      "category": "rings_planche",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "planche",
+      "progression_rank": 4,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 8,
+        "balance": 9,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "full_planche",
+      "name": "Planche (Full)",
+      "category": "rings_planche",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "planche",
+      "progression_rank": 5,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 8,
+        "tendon": 10,
+        "mobility": 8,
+        "balance": 10,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "cross_arms_45",
+      "name": "Iron Cross (Arms 45°)",
+      "category": "rings_cross",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "iron_cross",
+      "progression_rank": 1,
+      "difficulty": 5,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 7,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "cross_arms_60",
+      "name": "Iron Cross (Arms 60°)",
+      "category": "rings_cross",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "iron_cross",
+      "progression_rank": 2,
+      "difficulty": 7,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 6,
+        "balance": 8,
+        "control": 9,
+        "skill": 8
+      }
+    },
+    {
+      "id": "cross_arms_75",
+      "name": "Iron Cross (Arms 75°)",
+      "category": "rings_cross",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "iron_cross",
+      "progression_rank": 3,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 7,
+        "balance": 9,
+        "control": 10,
+        "skill": 9
+      }
+    },
+    {
+      "id": "iron_cross",
+      "name": "Iron Cross (Full / 90°)",
+      "category": "rings_cross",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "iron_cross",
+      "progression_rank": 4,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 8,
+        "tendon": 10,
+        "mobility": 8,
+        "balance": 9,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "ring_l_sit",
+      "name": "Ring L-Sit",
+      "category": "rings_skill",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 6,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 5,
+        "mobility": 7,
+        "balance": 8,
+        "control": 8,
+        "skill": 7
+      }
+    },
+    {
+      "id": "assisted_ring_support",
+      "name": "Feet-Assisted Support",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "support",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 3,
+        "power": 1,
+        "endurance": 3,
+        "tendon": 4,
+        "mobility": 3,
+        "balance": 4,
+        "control": 4,
+        "skill": 4
+      }
+    },
+    {
+      "id": "tucked_support_l_sit",
+      "name": "Tucked Support L-Sit",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "support",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 4,
+        "power": 2,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 5,
+        "control": 5,
+        "skill": 5
+      }
+    },
+    {
+      "id": "hanging_l_sit",
+      "name": "Hanging L-Sit",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "support",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 4,
+        "power": 2,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 5,
+        "control": 5,
+        "skill": 5
+      },
+      "description": "Hang from the rings and lift straight legs to horizontal, holding an L shape under the hang. Trains hip-flexor and lower-ab compression with active shoulders.",
+      "setup": "Start in an active hang: arms straight, shoulders pulled down away from the ears.",
+      "execution": "Raise both straight legs together to hip height and hold without swinging.",
+      "technique_cues": [
+        "Lock the knees and point the toes",
+        "Tilt the pelvis back so the lower back rounds slightly",
+        "Keep the shoulders active, not shrugged"
+      ],
+      "common_errors": [
+        "Bending the knees to reach height",
+        "Swinging into the hold",
+        "Legs drifting below horizontal"
+      ]
+    },
+    {
+      "id": "basket_position",
+      "name": "Basket Position",
+      "category": "rings_mobility",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "inversion_mobility",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 4,
+        "power": 2,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 5,
+        "balance": 4,
+        "control": 5,
+        "skill": 5
+      },
+      "description": "A folded inverted hang with the hips lowered behind the rings: the halfway point of a skin the cat. Builds comfort upside down and shoulder extension.",
+      "setup": "From an inverted hang, pike or tuck and let the hips sink back past the rings.",
+      "execution": "Hold the folded position with straight arms, then return to inverted hang under control.",
+      "technique_cues": [
+        "Keep the arms straight",
+        "Move slowly into the shoulder stretch",
+        "Keep the rings close to the hips"
+      ],
+      "common_errors": [
+        "Dropping into the position",
+        "Bending the elbows to escape the stretch"
+      ]
+    },
+    {
+      "id": "ring_shoulder_extension_mobility",
+      "name": "Shoulder Extension Mobility",
+      "category": "rings_mobility",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "inversion_mobility",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 3,
+        "power": 1,
+        "endurance": 3,
+        "tendon": 4,
+        "mobility": 4,
+        "balance": 3,
+        "control": 4,
+        "skill": 4
+      },
+      "description": "A supported stretch that takes the shoulders behind the body, the range needed for German hang, back lever and skin the cat.",
+      "setup": "Stand or sit with the rings behind you at hip height and your feet on the floor for support.",
+      "execution": "Lower the hips or walk the feet forward until the shoulders stretch, breathe, and hold.",
+      "technique_cues": [
+        "Take the weight on the feet first",
+        "Keep the chest open",
+        "Increase depth over weeks, not reps"
+      ],
+      "common_errors": [
+        "Bouncing at end range",
+        "Letting the shoulders roll forward"
+      ]
+    },
+    {
+      "id": "basic_ring_swings",
+      "name": "Basic Straight-Leg Swings",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "swing",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 4,
+        "power": 3,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 4,
+        "control": 5,
+        "skill": 5
+      },
+      "description": "Straight-body swings in hang, driven from the shoulders: the base of every dynamic ring skill.",
+      "setup": "Start in an active hang with a tight hollow body and legs together.",
+      "execution": "Swing forward and back with small amplitude, pressing the rings slightly at each end to steer the swing.",
+      "technique_cues": [
+        "Lead the front swing with the feet",
+        "Stay long through the hips",
+        "Grow amplitude gradually"
+      ],
+      "common_errors": [
+        "Kicking at the hips",
+        "Bent arms",
+        "Swinging bigger than you can control"
+      ]
+    },
+    {
+      "id": "assisted_false_grip_hang",
+      "name": "Assisted False-Grip Hang",
+      "category": "rings_pull",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F1",
+      "skill_family": "pull_push",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 4,
+        "power": 2,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 4,
+        "control": 5,
+        "skill": 5
+      },
+      "description": "A false-grip hold with the feet on the floor taking part of the weight, the entry point for the muscle-up grip.",
+      "setup": "Set the rings low, place the wrist over the ring so the ring sits in the palm crease, and keep the feet down.",
+      "execution": "Shift weight onto the hands while keeping the wrist over the ring, and hold.",
+      "technique_cues": [
+        "Ring sits deep in the palm, wrist flexed over it",
+        "Elbows straight",
+        "Add load by moving the feet, not by dropping"
+      ],
+      "common_errors": [
+        "Grip sliding back to a normal hang",
+        "Taking all weight off the feet too soon"
+      ]
+    },
+    {
+      "id": "chest_high_false_grip_pull",
+      "name": "Chest-High False-Grip Pull",
+      "category": "rings_pull",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F2",
+      "skill_family": "pull_push",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 3,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 5,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "A pull-up in false grip, taken to chest height while keeping the wrist over the ring: the muscle-up pull.",
+      "setup": "Hang in false grip with the rings close together.",
+      "execution": "Pull the rings to the lower chest, keeping elbows close and the false grip intact, then lower slowly.",
+      "technique_cues": [
+        "Keep the wrists over the rings at the top",
+        "Pull to the chest, not the chin",
+        "Elbows stay close to the ribs"
+      ],
+      "common_errors": [
+        "Losing the false grip mid-rep",
+        "Stopping at chin height"
+      ]
+    },
+    {
+      "id": "ring_swing_rotation",
+      "name": "Correct Ring Rotation",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F2",
+      "skill_family": "swing",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 5,
+        "power": 4,
+        "endurance": 4,
+        "tendon": 6,
+        "mobility": 4,
+        "balance": 4,
+        "control": 6,
+        "skill": 6
+      },
+      "description": "Turning the rings with the body during swings so the wrists aren't twisted: thumbs face forward on the front swing and turn out at the back.",
+      "setup": "Start with basic swings in hang.",
+      "execution": "Let the rings rotate in the hands as you pass under them, matching ring direction to the swing direction.",
+      "technique_cues": [
+        "Relax the grip enough for the rings to turn",
+        "Match the turn to the bottom of the swing"
+      ],
+      "common_errors": [
+        "Fighting the rings with a fixed grip",
+        "Wrist strain from late rotation"
+      ]
+    },
+    {
+      "id": "swing_to_inverted_hang",
+      "name": "Swing to Inverted Hang",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F2",
+      "skill_family": "swing",
+      "risk_tier": "elevated",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 5,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 5,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "Using the front swing to pike up into an inverted hang, instead of pulling up from a dead hang.",
+      "setup": "Build controlled swings in hang.",
+      "execution": "At the top of the front swing, pike and lift the hips over the hands, then extend to an inverted hang and hold briefly.",
+      "technique_cues": [
+        "Pike as the swing peaks",
+        "Keep the arms straight",
+        "Finish still, not swinging"
+      ],
+      "common_errors": [
+        "Bending the arms to pull",
+        "Overshooting into a skin the cat"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "rto_l_sit",
+      "name": "Turned-Out L-Sit",
+      "category": "rings_support",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F3",
+      "skill_family": "support",
+      "risk_tier": "standard",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 3,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 7,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "An L-sit in support with the rings turned out (palms forward). It's harder than a parallel-grip L-sit because the elbows and biceps take more load.",
+      "setup": "Get to support, then turn the rings out so the palms face forward and the elbows are locked.",
+      "execution": "Lift the legs to horizontal and hold while keeping the turn-out.",
+      "technique_cues": [
+        "Elbows locked, creases facing forward",
+        "Shoulders pushed down",
+        "Legs straight and together"
+      ],
+      "common_errors": [
+        "Rings drifting back to parallel",
+        "Bent elbows",
+        "Shrugged shoulders"
+      ]
+    },
+    {
+      "id": "partial_tuck_planche",
+      "name": "Planche (Partial Tuck)",
+      "category": "rings_strength",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "F3",
+      "skill_family": "straight_arm_strength",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 3,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 5,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "The entry tuck planche: knees tight to the chest, hips just reaching shoulder height, arms straight. Shorter lever than a full tuck planche.",
+      "setup": "Get to support with a strong forward lean and protracted shoulders.",
+      "execution": "Lift the feet with knees pulled tight and hold the hips level with the shoulders.",
+      "technique_cues": [
+        "Arms locked",
+        "Push the rings down and the upper back round",
+        "Lean forward until the feet float"
+      ],
+      "common_errors": [
+        "Hips dropping below the shoulders",
+        "Bending the elbows",
+        "Holding the breath"
+      ]
+    },
+    {
+      "id": "ring_swings_above_horizontal",
+      "name": "Swings Above Horizontal",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F3",
+      "skill_family": "swing",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 5,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "Big swings where the body rises above ring height at the front and the back. Needed for uprises and dismounts.",
+      "setup": "Master basic swings and ring rotation first.",
+      "execution": "Build amplitude each swing until the feet pass ring height at both ends, then reduce it gradually.",
+      "technique_cues": [
+        "Use the shoulders to steer, not the hips",
+        "Rotate the rings with the swing",
+        "Stay hollow in front, slightly arched behind"
+      ],
+      "common_errors": [
+        "Losing ring rotation as amplitude grows",
+        "Piking to get height"
+      ]
+    },
+    {
+      "id": "assisted_muscle_up_transition",
+      "name": "Assisted Muscle-Up Transition",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F3",
+      "skill_family": "transition",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 5,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 5,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "Practising the muscle-up turnover with the feet or a band helping, from the top of the pull to the bottom of the dip.",
+      "setup": "Set the rings low with the feet on the floor (or use a band) and hold a false grip.",
+      "execution": "Pull to the chest, lean the chest forward over the rings, and turn the elbows up into a deep dip.",
+      "technique_cues": [
+        "Keep the rings close to the body",
+        "Chest over the hands before pressing",
+        "Smooth, not a jump"
+      ],
+      "common_errors": [
+        "Losing the false grip",
+        "Rings drifting wide",
+        "Using only the legs"
+      ]
+    },
+    {
+      "id": "ring_shoulder_stand",
+      "name": "Shoulder Stand",
+      "category": "rings_handstand",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "S1",
+      "skill_family": "handstand_balance",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 6,
+        "power": 3,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 7,
+        "control": 7,
+        "skill": 7
+      },
+      "description": "An inverted balance on the shoulders between the rings with the arms bent and the straps against the arms. The first inversion above the rings.",
+      "setup": "From support, roll forward with bent arms and keep the straps against your upper arms.",
+      "execution": "Raise the hips and legs to vertical, balance, then lower back under control.",
+      "technique_cues": [
+        "Elbows out and the straps pressed by the arms",
+        "Stack hips over shoulders",
+        "Small, slow adjustments"
+      ],
+      "common_errors": [
+        "Rolling through too fast",
+        "Rings drifting apart"
+      ]
+    },
+    {
+      "id": "strap_assisted_ring_handstand",
+      "name": "Strap-Assisted Handstand",
+      "category": "rings_handstand",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "S1",
+      "skill_family": "handstand_balance",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 3,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 8,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "A ring handstand with the straps braced against the forearms to steady the rings. The bridge between a shoulder stand and a free handstand.",
+      "setup": "Press or kick to handstand with the straps touching the forearms.",
+      "execution": "Hold the line with straight arms, using the straps for stability rather than to hold your weight.",
+      "technique_cues": [
+        "Push tall through the shoulders",
+        "Squeeze the straps lightly",
+        "Body in one line"
+      ],
+      "common_errors": [
+        "Bent arms",
+        "Leaning the body weight on the straps",
+        "Arching the back"
+      ]
+    },
+    {
+      "id": "strap_handstand_pushup",
+      "name": "Strap-Assisted Handstand Push-Up",
+      "category": "rings_push",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "FUTURE",
+      "skill_family": "handstand_balance",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 4,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 6,
+        "balance": 8,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "A handstand push-up on rings with the straps braced against the forearms. Builds the pressing strength for a free ring handstand push-up.",
+      "setup": "From a strap-assisted ring handstand, keep the straps against the forearms.",
+      "execution": "Lower until the head is near ring height, then press back to straight arms.",
+      "technique_cues": [
+        "Elbows track forward or slightly out",
+        "Keep the straps touching the arms",
+        "Control the bottom"
+      ],
+      "common_errors": [
+        "Collapsing at the bottom",
+        "Rings flaring wide",
+        "Losing the handstand line"
+      ]
+    },
+    {
+      "id": "muscle_up_transition_drill",
+      "name": "Muscle-Up Transition Drill",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "F3",
+      "skill_family": "transition",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 4,
+        "tendon": 5,
+        "mobility": 5,
+        "balance": 6,
+        "control": 7,
+        "skill": 8
+      }
+    },
+    {
+      "id": "ring_back_tuck_dismount",
+      "name": "Back Tuck Dismount",
+      "category": "rings_dismount",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S1",
+      "skill_family": "dismount",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 5,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "A backward tucked somersault dismount: release at the end of the front swing (a flyaway). The first ring dismount.",
+      "setup": "Learn on low rings over thick mats, with a spotter.",
+      "execution": "Swing, pull the feet up on the front swing, release as the hips rise, tuck, and land on the feet.",
+      "technique_cues": [
+        "Release late, with the feet leading",
+        "Tuck tight after release",
+        "Spot the landing"
+      ],
+      "common_errors": [
+        "Releasing early (under-rotation)",
+        "Pulling with the arms instead of swinging"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "backward_roll_to_support",
+      "name": "Backward Roll to Support",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S2",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 5,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "Rolling backward around the rings and finishing in straight-arm support. Builds the shoulder path used in uprises.",
+      "setup": "Start from an inverted or piked position close to the rings.",
+      "execution": "Roll backward with the rings close to the body, turn over the hands, and press to straight-arm support.",
+      "technique_cues": [
+        "Keep the rings close",
+        "Turn over the hands before pressing",
+        "Finish with locked arms"
+      ],
+      "common_errors": [
+        "Rings drifting wide",
+        "Stalling halfway through the turnover"
+      ]
+    },
+    {
+      "id": "forward_roll_to_support",
+      "name": "Forward Roll to Support",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S2",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 6,
+        "endurance": 5,
+        "tendon": 8,
+        "mobility": 5,
+        "balance": 5,
+        "control": 8,
+        "skill": 8
+      },
+      "description": "Rolling forward around the rings and returning to straight-arm support under control. Teaches the support-roll path.",
+      "setup": "Start in a solid support with the rings close to the body.",
+      "execution": "Pike and roll forward with bent arms close to the rings, then press back to straight-arm support.",
+      "technique_cues": [
+        "Pike tight",
+        "Rings stay against the body",
+        "Slow down at the end"
+      ],
+      "common_errors": [
+        "Opening the pike early",
+        "Rings drifting wide"
+      ]
+    },
+    {
+      "id": "feet_in_straps_ring_handstand",
+      "name": "Feet-in-Straps Handstand",
+      "category": "rings_handstand",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "S2",
+      "skill_family": "handstand_balance",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 4,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 6,
+        "balance": 9,
+        "control": 9,
+        "skill": 9
+      },
+      "description": "A ring handstand with the feet resting in or against the straps for balance. Isolates the hand and shoulder work.",
+      "setup": "Hook or rest the feet against the straps above the rings, then press to straight arms.",
+      "execution": "Hold a straight, tall handstand with the feet supporting the balance.",
+      "technique_cues": [
+        "Push tall through the shoulders",
+        "Keep the rings turned slightly out",
+        "Gradually reduce foot pressure"
+      ],
+      "common_errors": [
+        "Sagging in the shoulders",
+        "Using the feet to hold your weight"
+      ]
+    },
+    {
+      "id": "ring_back_layout_dismount",
+      "name": "Back Pike / Layout Dismount",
+      "category": "rings_dismount",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S2",
+      "skill_family": "dismount",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "The flyaway in a pike or straight body. Needs a higher swing and later release than the back tuck dismount.",
+      "setup": "Only after a consistent back tuck dismount; mats and a spotter.",
+      "execution": "Swing, release at the top of the front swing, hold the pike or straight body through the rotation, and land.",
+      "technique_cues": [
+        "Big, controlled swing first",
+        "Hold the body shape until landing is in sight"
+      ],
+      "common_errors": [
+        "Opening early",
+        "Releasing low"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "independent_ring_handstand",
+      "name": "Independent Ring Handstand",
+      "category": "rings_handstand",
+      "measurement_mode": "hold_seconds",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "handstand_balance",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 5,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 7,
+        "balance": 10,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "front_uprise_to_support",
+      "name": "Front Uprise to Support",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "Using the front swing to rise from hang into support by pulling the hips up and pressing the rings down.",
+      "setup": "Build swings above horizontal first.",
+      "execution": "At the end of the front swing, pull the hips toward the rings and press the rings down to arrive in support.",
+      "technique_cues": [
+        "Time the pull with the peak of the swing",
+        "Press the rings to the hips",
+        "Arrive with straight arms"
+      ],
+      "common_errors": [
+        "Pulling too early",
+        "Muscling up with bent arms"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "back_uprise",
+      "name": "Back Uprise",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "Rising from the back swing into support by pressing the rings down and forward.",
+      "setup": "Build strong back swings above horizontal.",
+      "execution": "At the peak of the back swing, press the rings down and forward, and lift the chest over the hands into support.",
+      "technique_cues": [
+        "Press, don't pull",
+        "Chest over the hands",
+        "Keep the body tight on the back swing"
+      ],
+      "common_errors": [
+        "Late press",
+        "Arching hard to find height"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "forward_roll_to_swing",
+      "name": "Forward Roll to Swing",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "Rolling forward from support and extending into a hang swing. Links support skills to swing skills.",
+      "setup": "Start in a stable support.",
+      "execution": "Pike and roll forward, then extend the body to flow into a controlled swing in hang.",
+      "technique_cues": [
+        "Pike tight through the roll",
+        "Open the body as the shoulders pass under the rings",
+        "Keep the swing controlled"
+      ],
+      "common_errors": [
+        "Dropping into the hang",
+        "Opening too early"
+      ]
+    },
+    {
+      "id": "ring_dislocate",
+      "name": "Dislocate",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "swing",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 9,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 7,
+        "balance": 7,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "From an inverted pike, shooting the legs up and back while the arms turn out, passing the shoulders through into a back swing.",
+      "setup": "Learn from a controlled inverted pike hang with good shoulder mobility.",
+      "execution": "Extend the hips up and back as the arms spread and rotate, and swing out into hang.",
+      "technique_cues": [
+        "Shoot the legs up, not just back",
+        "Spread the arms as you pass through",
+        "Finish in a long body"
+      ],
+      "common_errors": [
+        "Forcing it without shoulder mobility",
+        "Bent arms"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "ring_inlocate",
+      "name": "Inlocate",
+      "category": "rings_swing",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "swing",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 9,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 7,
+        "balance": 7,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "From the back swing, piking and turning the shoulders forward to arrive in inverted pike. The reverse of a dislocate.",
+      "setup": "Build controlled back swings.",
+      "execution": "At the end of the back swing, pike sharply and bring the hips over the hands into an inverted pike.",
+      "technique_cues": [
+        "Pike at the peak",
+        "Keep the arms straight",
+        "Rings close to the body"
+      ],
+      "common_errors": [
+        "Piking late",
+        "Rotating through into a skin the cat"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "kip_to_support",
+      "name": "Kip to Support",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "transition",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "From an inverted pike, opening the hips sharply and pulling to support: the classic gymnastics kip on rings.",
+      "setup": "Start in a tight inverted pike hang.",
+      "execution": "Open the hips up and forward while pressing the rings down, and turn over into support.",
+      "technique_cues": [
+        "Snap the hips open",
+        "Press the rings to the hips",
+        "Finish in a straight-arm support"
+      ],
+      "common_errors": [
+        "Opening too slowly",
+        "Pulling with the arms only"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "bent_arm_bent_body_press",
+      "name": "Bent-Arm Bent-Body Press",
+      "category": "rings_transition",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "transition",
+      "risk_tier": "elevated",
+      "coach_required": false,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 8,
+        "endurance": 6,
+        "tendon": 10,
+        "mobility": 6,
+        "balance": 6,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "Pressing from support or an L-sit to a shoulder stand or handstand with bent arms and a piked body. The first press-to-handstand step.",
+      "setup": "Start in a solid support or L-sit with the rings close to the body.",
+      "execution": "Lean forward, bend the arms, lift the hips over the hands with a pike, and press up.",
+      "technique_cues": [
+        "Hips over the hands first",
+        "Rings close to the body",
+        "Slow and controlled"
+      ],
+      "common_errors": [
+        "Kicking up",
+        "Rings drifting wide"
+      ]
+    },
+    {
+      "id": "advanced_ring_dismount",
+      "name": "Advanced Dismount Progression",
+      "category": "rings_dismount",
+      "measurement_mode": "reps",
+      "discipline": "rings",
+      "naigc_stage": "S3",
+      "skill_family": "dismount",
+      "risk_tier": "high",
+      "coach_required": true,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 9,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 7,
+        "balance": 7,
+        "control": 10,
+        "skill": 10
+      },
+      "description": "A slot for dismounts beyond the flyaway (e.g. double back or full twist). Log the specific skill in the notes.",
+      "setup": "Only with qualified coaching, a spotter and landing mats.",
+      "execution": "Perform the dismount you're working on as coached, and note the skill and assistance.",
+      "technique_cues": [
+        "Master single flyaways first",
+        "Log the exact variation in notes"
+      ],
+      "common_errors": [
+        "Progressing without coaching"
+      ],
+      "safety_notes": [
+        "Learn dynamic and release skills with a coach or spotter over mats",
+        "Build swing control before adding amplitude"
+      ]
+    },
+    {
+      "id": "hanging_knee_raise",
+      "name": "Hanging Knee Raise",
+      "category": "rings_skill_dynamic",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 3,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 3,
+        "mobility": 3,
+        "balance": 3,
+        "control": 6,
+        "skill": 3
+      },
+      "description": "Hang and lift the knees above the hips. The entry compression drill before the hanging L-sit.",
+      "setup": "Start in an active hang with the shoulders pulled down.",
+      "execution": "Bring the knees up past hip height, pause, and lower slowly without swinging.",
+      "technique_cues": [
+        "Curl the pelvis up at the top",
+        "Lower in about two seconds",
+        "Keep the shoulders active"
+      ],
+      "common_errors": [
+        "Swinging the legs up",
+        "Dropping the legs"
+      ]
+    },
+    {
+      "id": "active_ring_hang",
+      "name": "Active Ring Hang",
+      "category": "rings_pull",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 3,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 5,
+        "mobility": 3,
+        "balance": 3,
+        "control": 6,
+        "skill": 3
+      }
+    },
+    {
+      "id": "ring_scapular_control",
+      "name": "Ring Scapular Control",
+      "category": "rings_pull",
+      "measurement_mode": "reps",
+      "rpg_stats": {
+        "strength": 4,
+        "power": 2,
+        "endurance": 5,
+        "tendon": 5,
+        "mobility": 4,
+        "balance": 4,
+        "control": 7,
+        "skill": 4
+      },
+      "description": "Shrugs in hang and support with straight arms, moving only the shoulder blades. Builds the shoulder control every ring skill needs.",
+      "setup": "Hang or support with straight arms.",
+      "execution": "Move the shoulder blades through their full range (down/up in hang, depress/elevate and protract/retract in support) for controlled reps.",
+      "technique_cues": [
+        "Arms stay straight",
+        "Move only the shoulder blades",
+        "Pause at each end"
+      ],
+      "common_errors": [
+        "Bending the elbows",
+        "Rushing the reps"
+      ]
+    },
+    {
+      "id": "ring_false_grip_hold",
+      "name": "Ring False-Grip Hold",
+      "category": "rings_pull",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 4,
+        "power": 1,
+        "endurance": 5,
+        "tendon": 7,
+        "mobility": 5,
+        "balance": 3,
+        "control": 7,
+        "skill": 5
+      },
+      "description": "A full-bodyweight hang in false grip. Builds the wrist and forearm tolerance for strict muscle-ups.",
+      "setup": "Place the wrists over the rings with the rings deep in the palms.",
+      "execution": "Lift the feet and hold the false grip with straight arms (or slightly bent arms as you progress).",
+      "technique_cues": [
+        "Wrists flexed over the rings",
+        "Shoulders active",
+        "Build seconds gradually"
+      ],
+      "common_errors": [
+        "Grip sliding into a normal hang",
+        "Ignoring wrist pain"
+      ]
+    },
+    {
+      "id": "wide_ring_support",
+      "name": "Wide Ring Support",
+      "category": "rings_cross",
+      "measurement_mode": "hold_seconds",
+      "rpg_stats": {
+        "strength": 8,
+        "power": 2,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 5,
+        "balance": 8,
+        "control": 9,
+        "skill": 8
+      },
+      "description": "A support with the rings slightly wider than the shoulders. The first step toward cross and Maltese width.",
+      "setup": "Start in a normal support and turn the rings out.",
+      "execution": "Move the rings a little wider while keeping the arms straight, and hold.",
+      "technique_cues": [
+        "Elbows locked",
+        "Shoulders pushed down",
+        "Widen in small steps"
+      ],
+      "common_errors": [
+        "Bending the elbows to cope",
+        "Shrugging up into the ears"
+      ]
+    },
+    {
+      "id": "maltese_feet_assisted",
+      "name": "Maltese (Feet-Assisted)",
+      "category": "rings_maltese",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "maltese",
+      "progression_rank": 1,
+      "difficulty": 8,
+      "rpg_stats": {
+        "strength": 7,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 8,
+        "mobility": 7,
+        "balance": 7,
+        "control": 8,
+        "skill": 8
+      }
+    },
+    {
+      "id": "maltese_band_assisted",
+      "name": "Maltese (Band-Assisted)",
+      "category": "rings_maltese",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "maltese",
+      "progression_rank": 2,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 8,
+        "balance": 8,
+        "control": 9,
+        "skill": 9
+      }
+    },
+    {
+      "id": "maltese_reduced_lever",
+      "name": "Maltese (Reduced-Lever)",
+      "category": "rings_maltese",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "maltese",
+      "progression_rank": 3,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 9,
+        "mobility": 8,
+        "balance": 9,
+        "control": 9,
+        "skill": 9
+      }
+    },
+    {
+      "id": "straddle_maltese",
+      "name": "Maltese (Straddle)",
+      "category": "rings_maltese",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "maltese",
+      "progression_rank": 4,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 9,
+        "balance": 9,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "full_maltese",
+      "name": "Maltese (Full)",
+      "category": "rings_maltese",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "maltese",
+      "progression_rank": 5,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 8,
+        "tendon": 10,
+        "mobility": 10,
+        "balance": 10,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "victorian_assisted",
+      "name": "Victorian (Assisted)",
+      "category": "rings_victorian",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "victorian",
+      "progression_rank": 1,
+      "difficulty": 9,
+      "rpg_stats": {
+        "strength": 8,
+        "power": 1,
+        "endurance": 6,
+        "tendon": 9,
+        "mobility": 8,
+        "balance": 8,
+        "control": 9,
+        "skill": 9
+      }
+    },
+    {
+      "id": "victorian_reduced_lever",
+      "name": "Victorian (Reduced-Lever)",
+      "category": "rings_victorian",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "victorian",
+      "progression_rank": 2,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 9,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 9,
+        "balance": 9,
+        "control": 9,
+        "skill": 10
+      }
+    },
+    {
+      "id": "straddle_victorian",
+      "name": "Victorian (Straddle)",
+      "category": "rings_victorian",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "victorian",
+      "progression_rank": 3,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 7,
+        "tendon": 10,
+        "mobility": 9,
+        "balance": 10,
+        "control": 10,
+        "skill": 10
+      }
+    },
+    {
+      "id": "full_victorian",
+      "name": "Victorian (Full)",
+      "category": "rings_victorian",
+      "measurement_mode": "hold_seconds",
+      "progression_family": "victorian",
+      "progression_rank": 4,
+      "difficulty": 10,
+      "rpg_stats": {
+        "strength": 10,
+        "power": 1,
+        "endurance": 8,
+        "tendon": 10,
+        "mobility": 10,
+        "balance": 10,
+        "control": 10,
+        "skill": 10
+      }
+    }
+  ]
+}

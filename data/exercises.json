@@ -1,0 +1,1745 @@
+{
+	"version": 2,
+	"source": "rings: pocketlog_core exercise_catalog (copied, read-only); legs/strength/core: Logbook",
+	"exercises": [
+		{
+			"name": "Basic Ring Support",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support"
+		},
+		{
+			"name": "RTO Support",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support",
+			"variation": "Foundational Support/RTO Support"
+		},
+		{
+			"name": "Wide RTO Support",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support",
+			"variation": "Foundational Support/Wide RTO Support",
+			"aliases": [
+				"Wide Turned-Out Support"
+			]
+		},
+		{
+			"name": "Inverted Hang",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "inverted_hang"
+		},
+		{
+			"name": "German Hang",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "german_hang"
+		},
+		{
+			"name": "Skin the Cat",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "skin_the_cat"
+		},
+		{
+			"name": "Ring Push-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.64,
+			"profile": "ring_push_up"
+		},
+		{
+			"name": "Ring Dip",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "ring_dip"
+		},
+		{
+			"name": "Turned-Out Ring Dip",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "ring_dip"
+		},
+		{
+			"name": "Bulgarian Ring Dip",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "ring_dip",
+			"variation": "Ring Dip/Bulgarian"
+		},
+		{
+			"name": "Ring Row",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "ring_row",
+			"note": "Feet on the floor - the body is inclined, so only part of your weight is lifted"
+		},
+		{
+			"name": "Ring Row (Feet Elevated)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "ring_row",
+			"load_bw": 0.75,
+			"aliases": [
+				"Feet Elevated Ring Row",
+				"Elevated Ring Row"
+			],
+			"note": "Feet on a box or bench - closer to horizontal, more of your weight",
+			"variation": "Ring Row/Feet-Elevated"
+		},
+		{
+			"name": "Front Lever Row (Tuck)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_lever_row",
+			"ladder": "Front Lever Row",
+			"step": 1,
+			"aliases": [
+				"Lever Row (Tuck)",
+				"Tuck Lever Row",
+				"Tuck Front Lever Row",
+				"Tucked Front Lever Row",
+				"Tucked Lever Row"
+			],
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+		},
+		{
+			"name": "Front Lever Row (L-Sit)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_lever_row",
+			"ladder": "Front Lever Row",
+			"step": 2,
+			"aliases": [
+				"Lever Row (L-Sit)",
+				"L-Sit Lever Row",
+				"L-Sit Front Lever Row"
+			],
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+		},
+		{
+			"name": "Front Lever Row (Advanced Tuck)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_lever_row",
+			"ladder": "Front Lever Row",
+			"step": 3,
+			"aliases": [
+				"Lever Row (Advanced Tuck)",
+				"Advanced Tuck Lever Row",
+				"Adv Tuck Lever Row",
+				"Advanced Tuck Front Lever Row"
+			],
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+		},
+		{
+			"name": "Front Lever Row (Full)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_lever_row",
+			"ladder": "Front Lever Row",
+			"step": 4,
+			"aliases": [
+				"Front Lever Row",
+				"Lever Row",
+				"Full Lever Row",
+				"Full Front Lever Row",
+				"Lever Row (Full)"
+			],
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+		},
+		{
+			"name": "Ring Pull-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull"
+		},
+		{
+			"name": "Strict Ring Muscle-Up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "muscle_up"
+		},
+		{
+			"name": "Front Lever (Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever (Advanced Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever (Open Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever (Straddle)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever (Full)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever Raise (Tuck)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever Raise (Advanced Tuck)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever Raise (Straddle)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Front Lever Raise (Full)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Back Lever (Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "back_lever"
+		},
+		{
+			"name": "Back Lever (Advanced Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "back_lever"
+		},
+		{
+			"name": "Back Lever (Straddle)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "back_lever"
+		},
+		{
+			"name": "Back Lever (Full)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "back_lever"
+		},
+		{
+			"name": "Planche Lean",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Planche (Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Planche (Advanced Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Planche (Straddle)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Planche (Full)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Iron Cross (Arms 45°)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "cross"
+		},
+		{
+			"name": "Iron Cross (Arms 60°)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "cross"
+		},
+		{
+			"name": "Iron Cross (Arms 75°)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "cross"
+		},
+		{
+			"name": "Iron Cross (Full / 90°)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "cross"
+		},
+		{
+			"name": "Ring L-Sit",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "compression"
+		},
+		{
+			"name": "Feet-Assisted Support",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support"
+		},
+		{
+			"name": "Tucked Support L-Sit",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "compression"
+		},
+		{
+			"name": "Hanging L-Sit",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "compression",
+			"adjust": {
+				"muscle_load": {
+					"triceps_brachii": 0,
+					"serratus_anterior": 0,
+					"anterior_deltoid": 0,
+					"lower_trapezius": 0.4,
+					"forearm_flexors": 0.7,
+					"latissimus_dorsi": 0.5
+				},
+				"tendon_load": {
+					"distal_triceps_tendon": 0,
+					"common_flexor_tendon": 0.6
+				}
+			}
+		},
+		{
+			"name": "Basket Position",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "compression"
+		},
+		{
+			"name": "Shoulder Extension Mobility",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "skill"
+		},
+		{
+			"name": "Basic Straight-Leg Swings",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Assisted False-Grip Hang",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "hang"
+		},
+		{
+			"name": "Chest-High False-Grip Pull",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "vertical_pull"
+		},
+		{
+			"name": "Correct Ring Rotation",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Swing to Inverted Hang",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "inverted_hang"
+		},
+		{
+			"name": "Turned-Out L-Sit",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "compression"
+		},
+		{
+			"name": "Planche (Partial Tuck)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "planche"
+		},
+		{
+			"name": "Swings Above Horizontal",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Assisted Muscle-Up Transition",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "muscle_up"
+		},
+		{
+			"name": "Shoulder Stand",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support",
+			"adjust": {
+				"muscle_load": {
+					"anterior_deltoid": 0.8,
+					"pectoralis_major": 0.65,
+					"biceps_brachii": 0.5
+				}
+			}
+		},
+		{
+			"name": "Strap-Assisted Handstand",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "handstand"
+		},
+		{
+			"name": "Strap-Assisted Handstand Push-Up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "handstand_push_up"
+		},
+		{
+			"name": "Muscle-Up Transition Drill",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "muscle_up"
+		},
+		{
+			"name": "Back Tuck Dismount",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Backward Roll to Support",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Forward Roll to Support",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Feet-in-Straps Handstand",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "handstand"
+		},
+		{
+			"name": "Back Pike / Layout Dismount",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Independent Ring Handstand",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "handstand"
+		},
+		{
+			"name": "Front Uprise to Support",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Back Uprise",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Forward Roll to Swing",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Dislocate",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Inlocate",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Kip to Support",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Bent-Arm Bent-Body Press",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "handstand_push_up"
+		},
+		{
+			"name": "Advanced Dismount Progression",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill"
+		},
+		{
+			"name": "Hanging Knee Raise",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "hanging_leg_raise"
+		},
+		{
+			"name": "Active Ring Hang",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "hang"
+		},
+		{
+			"name": "Ring Scapular Control",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "scapular_hang"
+		},
+		{
+			"name": "Ring False-Grip Hold",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "hang"
+		},
+		{
+			"name": "Wide Ring Support",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "support"
+		},
+		{
+			"name": "Maltese (Feet-Assisted)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "maltese"
+		},
+		{
+			"name": "Maltese (Band-Assisted)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "maltese"
+		},
+		{
+			"name": "Maltese (Reduced-Lever)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "maltese"
+		},
+		{
+			"name": "Maltese (Straddle)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "maltese"
+		},
+		{
+			"name": "Maltese (Full)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "maltese"
+		},
+		{
+			"name": "Victorian (Assisted)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "victorian"
+		},
+		{
+			"name": "Victorian (Reduced-Lever)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "victorian"
+		},
+		{
+			"name": "Victorian (Straddle)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "victorian"
+		},
+		{
+			"name": "Victorian (Full)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "victorian"
+		},
+		{
+			"name": "Back Squat",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"squat",
+				"bs",
+				"Squat",
+				"Barbell Squat",
+				"High-Bar Squat",
+				"Low-Bar Squat"
+			],
+			"kind": "barbell",
+			"bw": 0.88,
+			"profile": "back_squat"
+		},
+		{
+			"name": "Front Squat",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"fs"
+			],
+			"kind": "barbell",
+			"bw": 0.88,
+			"profile": "front_squat"
+		},
+		{
+			"name": "Goblet Squat",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "front_squat"
+		},
+		{
+			"name": "Pistol Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"pistol"
+			],
+			"kind": "bodyweight",
+			"bw": 0.94,
+			"profile": "single_leg_squat"
+		},
+		{
+			"name": "Assisted Pistol Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"assisted pistol"
+			],
+			"kind": "bodyweight",
+			"profile": "single_leg_squat"
+		},
+		{
+			"name": "Box Pistol Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"box pistol"
+			],
+			"kind": "bodyweight",
+			"profile": "single_leg_squat"
+		},
+		{
+			"name": "Shrimp Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"shrimp"
+			],
+			"kind": "bodyweight",
+			"bw": 0.94,
+			"profile": "single_leg_squat"
+		},
+		{
+			"name": "Cossack Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"cossack"
+			],
+			"kind": "bodyweight",
+			"profile": "single_leg_squat",
+			"adjust": {
+				"muscle_load": {
+					"adductors": 0.85
+				}
+			}
+		},
+		{
+			"name": "Bulgarian Split Squat",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"bss",
+				"split squat"
+			],
+			"kind": "bodyweight",
+			"profile": "split_squat",
+			"load_bw": 0.88
+		},
+		{
+			"name": "Lunge",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"kind": "bodyweight",
+			"profile": "split_squat",
+			"load_bw": 0.88
+		},
+		{
+			"name": "Reverse Lunge",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"kind": "bodyweight",
+			"profile": "split_squat",
+			"load_bw": 0.88
+		},
+		{
+			"name": "Walking Lunge",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"kind": "bodyweight",
+			"profile": "split_squat",
+			"load_bw": 0.88
+		},
+		{
+			"name": "Step-up",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"kind": "bodyweight",
+			"profile": "split_squat",
+			"load_bw": 0.88
+		},
+		{
+			"name": "Sissy Squat",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "sissy_squat"
+		},
+		{
+			"name": "Nordic Curl",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"nordic",
+				"nordics"
+			],
+			"kind": "bodyweight",
+			"profile": "nordic_curl"
+		},
+		{
+			"name": "Eccentric Nordic Curl",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"eccentric nordic"
+			],
+			"kind": "bodyweight",
+			"profile": "nordic_curl"
+		},
+		{
+			"name": "Romanian Deadlift",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"rdl"
+			],
+			"kind": "barbell",
+			"profile": "hip_hinge"
+		},
+		{
+			"name": "Single-Leg Romanian Deadlift",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"sl rdl",
+				"single leg rdl"
+			],
+			"kind": "dumbbell",
+			"profile": "hip_hinge"
+		},
+		{
+			"name": "Deadlift",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"dl",
+				"Conventional Deadlift",
+				"Barbell Deadlift"
+			],
+			"kind": "barbell",
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Hip Thrust",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "hip_thrust"
+		},
+		{
+			"name": "Glute Bridge",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "hip_thrust",
+			"load_bw": 0.5
+		},
+		{
+			"name": "Single-Leg Glute Bridge",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"sl glute bridge"
+			],
+			"kind": "bodyweight",
+			"profile": "hip_thrust",
+			"load_bw": 0.5
+		},
+		{
+			"name": "Sliding Hamstring Curl",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"slider curl",
+				"ham curl"
+			],
+			"kind": "bodyweight",
+			"profile": "nordic_curl"
+		},
+		{
+			"name": "Leg Extension",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "leg_extension"
+		},
+		{
+			"name": "Leg Curl",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "leg_curl"
+		},
+		{
+			"name": "Leg Press",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "leg_press"
+		},
+		{
+			"name": "Calf Raise",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "calf_raise",
+			"load_bw": 0.95
+		},
+		{
+			"name": "Single-Leg Calf Raise",
+			"group": "legs",
+			"measure": "reps",
+			"per_side": true,
+			"aliases": [
+				"sl calf raise"
+			],
+			"kind": "bodyweight",
+			"profile": "calf_raise",
+			"load_bw": 0.95
+		},
+		{
+			"name": "Tibialis Raise",
+			"group": "legs",
+			"measure": "reps",
+			"aliases": [
+				"tib raise"
+			],
+			"kind": "bodyweight",
+			"profile": "tibialis_raise"
+		},
+		{
+			"name": "Wall Sit",
+			"group": "legs",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "wall_sit"
+		},
+		{
+			"name": "Box Jump",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "plyometric"
+		},
+		{
+			"name": "Broad Jump",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "plyometric"
+		},
+		{
+			"name": "Jump Squat",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.88,
+			"profile": "plyometric"
+		},
+		{
+			"name": "Copenhagen Plank",
+			"group": "legs",
+			"measure": "seconds",
+			"per_side": true,
+			"aliases": [
+				"copenhagen"
+			],
+			"kind": "hold",
+			"profile": "copenhagen"
+		},
+		{
+			"name": "Push-up",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"pushup"
+			],
+			"kind": "bodyweight",
+			"bw": 0.64,
+			"profile": "ring_push_up"
+		},
+		{
+			"name": "Pike Push-up",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"pike pushup"
+			],
+			"kind": "bodyweight",
+			"profile": "handstand_push_up"
+		},
+		{
+			"name": "Handstand Push-up",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"hspu"
+			],
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "handstand_push_up"
+		},
+		{
+			"name": "Bar Dip",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"dip",
+				"dips"
+			],
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "ring_dip"
+		},
+		{
+			"name": "Pull-up",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"pullup"
+			],
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull"
+		},
+		{
+			"name": "Chin-up",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"chinup"
+			],
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "chin_up"
+		},
+		{
+			"name": "Barbell Row",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"row"
+			],
+			"kind": "barbell",
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Bench Press",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"bench",
+				"Bench",
+				"Flat Bench",
+				"BP",
+				"Barbell Bench Press"
+			],
+			"kind": "barbell",
+			"profile": "bench_press"
+		},
+		{
+			"name": "Overhead Press",
+			"group": "strength",
+			"measure": "reps",
+			"aliases": [
+				"ohp",
+				"press",
+				"Military Press",
+				"Standing Press"
+			],
+			"kind": "barbell",
+			"profile": "overhead_press"
+		},
+		{
+			"name": "Hanging Leg Raise",
+			"group": "core",
+			"measure": "reps",
+			"aliases": [
+				"hlr"
+			],
+			"kind": "bodyweight",
+			"profile": "hanging_leg_raise"
+		},
+		{
+			"name": "Toes-to-Bar",
+			"group": "core",
+			"measure": "reps",
+			"aliases": [
+				"ttb",
+				"t2b"
+			],
+			"kind": "bodyweight",
+			"profile": "hanging_leg_raise"
+		},
+		{
+			"name": "Dragon Flag",
+			"group": "core",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "anti_extension",
+			"adjust": {
+				"muscle_load": {
+					"latissimus_dorsi": 0.6
+				}
+			}
+		},
+		{
+			"name": "Plank",
+			"group": "core",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "anti_extension"
+		},
+		{
+			"name": "Hollow Hold",
+			"group": "core",
+			"measure": "seconds",
+			"aliases": [
+				"hollow"
+			],
+			"kind": "hold",
+			"profile": "anti_extension"
+		},
+		{
+			"name": "Arch Hold",
+			"group": "core",
+			"measure": "seconds",
+			"aliases": [
+				"arch"
+			],
+			"kind": "hold",
+			"profile": "arch_hold"
+		},
+		{
+			"name": "Ab Wheel Rollout",
+			"group": "core",
+			"measure": "reps",
+			"aliases": [
+				"ab wheel"
+			],
+			"kind": "bodyweight",
+			"profile": "rollout"
+		},
+		{
+			"name": "Paused Bench Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "bench_press"
+		},
+		{
+			"name": "Close-Grip Bench Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"CGBP"
+			],
+			"profile": "bench_press"
+		},
+		{
+			"name": "Spoto Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "bench_press"
+		},
+		{
+			"name": "Larsen Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "bench_press"
+		},
+		{
+			"name": "Floor Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "bench_press"
+		},
+		{
+			"name": "Incline Bench Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"Incline Bench"
+			],
+			"profile": "bench_press"
+		},
+		{
+			"name": "Sumo Deadlift",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"Sumo"
+			],
+			"profile": "sumo_deadlift"
+		},
+		{
+			"name": "Deficit Deadlift",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Block Pull",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Rack Pull",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Paused Deadlift",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Trap Bar Deadlift",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"Hex Bar Deadlift"
+			],
+			"profile": "conventional_deadlift"
+		},
+		{
+			"name": "Paused Squat",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "back_squat"
+		},
+		{
+			"name": "Box Squat",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "back_squat"
+		},
+		{
+			"name": "Pin Squat",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "back_squat"
+		},
+		{
+			"name": "Safety Bar Squat",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"SSB Squat"
+			],
+			"profile": "back_squat"
+		},
+		{
+			"name": "Good Morning",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "hip_hinge"
+		},
+		{
+			"name": "Pendlay Row",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Push Press",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "jerk"
+		},
+		{
+			"name": "Barbell Curl",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "curl"
+		},
+		{
+			"name": "Barbell Shrug",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "shrug"
+		},
+		{
+			"name": "Barbell Lunge",
+			"group": "powerlifting",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "split_squat"
+		},
+		{
+			"name": "Dumbbell Bench Press",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"Dumbbell Press",
+				"DB Bench",
+				"DB Press"
+			],
+			"profile": "bench_press"
+		},
+		{
+			"name": "Incline Dumbbell Press",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"Incline DB Press"
+			],
+			"profile": "bench_press"
+		},
+		{
+			"name": "Dumbbell Shoulder Press",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"DB Shoulder Press",
+				"Seated Dumbbell Press"
+			],
+			"profile": "overhead_press"
+		},
+		{
+			"name": "Lateral Raise",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"Side Raise"
+			],
+			"profile": "lateral_raise"
+		},
+		{
+			"name": "Rear Delt Fly",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"Reverse Fly"
+			],
+			"profile": "rear_delt_fly"
+		},
+		{
+			"name": "Dumbbell Row",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"DB Row",
+				"One-Arm Dumbbell Row"
+			],
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Dumbbell Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"DB Curl",
+				"Bicep Curl"
+			],
+			"profile": "curl"
+		},
+		{
+			"name": "Hammer Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "reverse_curl"
+		},
+		{
+			"name": "Incline Dumbbell Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "curl"
+		},
+		{
+			"name": "Dumbbell Fly",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "chest_fly"
+		},
+		{
+			"name": "Dumbbell Lunge",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "split_squat"
+		},
+		{
+			"name": "Dumbbell Shrug",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "shrug"
+		},
+		{
+			"name": "Overhead Triceps Extension",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"Overhead Extension"
+			],
+			"profile": "triceps_extension"
+		},
+		{
+			"name": "Kettlebell Swing",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"profile": "hip_hinge"
+		},
+		{
+			"name": "Dumbbell Romanian Deadlift",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "dumbbell",
+			"aliases": [
+				"DB RDL"
+			],
+			"profile": "hip_hinge"
+		},
+		{
+			"name": "Lat Pulldown",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Pulldown",
+				"Lat Pull-down"
+			],
+			"profile": "vertical_pull"
+		},
+		{
+			"name": "Seated Cable Row",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Cable Row",
+				"Seated Row"
+			],
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Cable Fly",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Cable Crossover"
+			],
+			"profile": "chest_fly"
+		},
+		{
+			"name": "Pec Deck",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "chest_fly"
+		},
+		{
+			"name": "Chest Press Machine",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Machine Chest Press"
+			],
+			"profile": "bench_press"
+		},
+		{
+			"name": "Shoulder Press Machine",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Machine Shoulder Press"
+			],
+			"profile": "overhead_press"
+		},
+		{
+			"name": "Triceps Pushdown",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Tricep Pushdown",
+				"Rope Pushdown"
+			],
+			"profile": "triceps_extension"
+		},
+		{
+			"name": "Cable Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "curl"
+		},
+		{
+			"name": "Face Pull",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "face_pull"
+		},
+		{
+			"name": "Hack Squat",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "leg_press"
+		},
+		{
+			"name": "Smith Machine Squat",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"aliases": [
+				"Smith Squat"
+			],
+			"profile": "leg_press"
+		},
+		{
+			"name": "Seated Calf Raise",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "calf_raise"
+		},
+		{
+			"name": "Hip Abduction",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "hip_abduction"
+		},
+		{
+			"name": "Hip Adduction",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "hip_adduction"
+		},
+		{
+			"name": "Cable Crunch",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "spinal_flexion"
+		},
+		{
+			"name": "T-Bar Row",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Chest-Supported Row",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Machine Row",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "barbell_row"
+		},
+		{
+			"name": "Preacher Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "curl"
+		},
+		{
+			"name": "Assisted Pull-up Machine",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "vertical_pull"
+		},
+		{
+			"name": "Back Extension Machine",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "back_extension"
+		},
+		{
+			"name": "Glute Kickback Machine",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "machine",
+			"profile": "hip_thrust"
+		},
+		{
+			"name": "Skull Crusher",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "barbell",
+			"aliases": [
+				"Lying Triceps Extension"
+			],
+			"profile": "skull_crusher"
+		},
+		{
+			"name": "EZ Bar Curl",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "curl"
+		},
+		{
+			"name": "Landmine Press",
+			"group": "gym",
+			"measure": "reps",
+			"kind": "barbell",
+			"profile": "landmine_press"
+		},
+		{
+			"name": "Inverted Deadlift",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull"
+		},
+		{
+			"name": "Back Lever Raise",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "back_lever"
+		},
+		{
+			"name": "False Grip Pull-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "vertical_pull",
+			"bw": 0.95,
+			"aliases": [
+				"False Grip Pullup",
+				"FG Pull-up"
+			],
+			"variation": "Ring Pull-up/False-Grip"
+		},
+		{
+			"name": "Back Extension",
+			"group": "legs",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "back_extension",
+			"aliases": [
+				"Hyperextension",
+				"Hyper Extension",
+				"Hyperextensions",
+				"Hyper Extensions",
+				"Reverse Hyper"
+			]
+		}
+	],
+	"bw_sources": "bw = estimated share of body mass moved (EFFECTIVE ratio only). Push-ups 0.64: measured with force plates, top position (Ebben et al. 2011, J Strength Cond Res). Others are segment-model estimates from Winter's anthropometric tables (hand 0.6%, forearm 1.6%, foot 1.45%, shank 4.65% of body mass): pull-ups/dips/HSPU 0.95 (both hands+forearms excluded), pistol/shrimp 0.94 (one shank+foot), squats 0.88 (both shanks+feet). Exercises without bw use the EXACT ratio.",
+	"kinds": {
+		"bodyweight": "body is the load; @ +10kg / @ 10kg is added on top",
+		"hold": "static hold: load depends on leverage, only added weight is shown (% of bodyweight)",
+		"skill": "skills, swings, jumps: no strength ratio",
+		"barbell": "@ 100kg is the bar",
+		"dumbbell": "@ 30kg is one dumbbell; @ 2x30kg a pair",
+		"machine": "@ 60kg is the stack"
+	}
+}

@@ -1,0 +1,33 @@
+; TrainLog - plain-text workout notebook
+config_version=5
+
+[application]
+
+config/name="TrainLog"
+config/version="0.1.0"
+; Keep recent libraries in the original Godot user data directory.
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Logbook"
+run/main_scene="res://scenes/app.tscn"
+config/description="TrainLog - plain-text workout notebook"
+config/icon="res://assets/icon/icon_192.png"
+config/windows_native_icon="res://assets/icon/icon.ico"
+boot_splash/bg_color=Color(0.2196, 0.1529, 0.1647, 1)
+boot_splash/image="res://assets/icon/splash.png"
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="disabled"
+window/size/resizable=true
+window/handheld/orientation=1
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0

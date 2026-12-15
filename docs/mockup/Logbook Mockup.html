@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Logbook mockup</title>
+<style>
+@font-face{font-family:px;src:url(fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:ah;src:url(fonts/AtkinsonHyperlegible-Regular.ttf)}
+:root{--ink:#211810;--text:#49382f;--muted:#755445;--head:#573527;--paper:#f0dfb5;--hi:#fff6da;--card:#ead7a5;--border:#c49a58;--wood:#68452f;--woodhi:#805637;--shade:#4a3122;--dark:#38272a;--menu:#2a1d1a;--gold:#d2a35e;--goldl:#f4d58a;--onwood:#f7e5ae;--leaf:#637947;--rec:#c8453a;--plum:#8c3b5e}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1311;font-family:ah,sans-serif;color:var(--text);padding:24px}
+h1{font:16px px;color:var(--goldl);margin:0 0 6px}
+.sub{color:#cdb48a;font-size:14px;margin:0 0 20px}
+.grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.frame{background:var(--menu);border:2px solid var(--ink);box-shadow:4px 4px 0 #000}
+.cap{font:10px px;color:var(--goldl);margin:0 0 10px}
+.cap small{font-family:ah;font-size:13px;color:#cdb48a;margin-left:8px}
+.px{font-family:px}
+.top{background:var(--wood);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:12px;padding:10px 14px}
+.logo{font:16px px;color:var(--goldl);background:var(--shade);border:2px solid var(--ink);padding:7px 10px;box-shadow:2px 2px 0 var(--ink)}
+.crumb{font:9px px;color:var(--goldl)}
+.sp{flex:1}
+.btn{font:8px px;padding:9px 12px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:var(--shade);color:var(--onwood);white-space:nowrap}
+.btn.gold{background:var(--gold);color:var(--ink)} .btn.paper{background:var(--paper);color:var(--ink)} .btn.red{background:#a0372e;color:var(--onwood)}
+.timer{font:10px px;color:var(--ink);background:var(--goldl);border:2px solid var(--ink);padding:7px 10px}
+/* shelf */
+.shelfwrap{display:flex;gap:10px;padding:10px;height:520px}
+.case{flex:1;position:relative;background:var(--dark)}
+.plank{position:absolute;left:0;right:0;height:12px;background:var(--wood);border:2px solid var(--ink);border-left:0;border-right:0;box-shadow:inset 0 2px 0 var(--woodhi)}
+.books{position:absolute;left:10px;display:flex;gap:8px;align-items:flex-end}
+.spine{width:56px;border:2px solid var(--ink);position:relative;display:flex;align-items:center;justify-content:center}
+.spine:before,.spine:after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--goldl)}
+.spine:before{top:10px}.spine:after{bottom:12px}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:8px px;color:#fff7e0;text-shadow:-1px 1px 0 rgba(33,24,16,.45)}
+.spine.sel{outline:4px solid var(--goldl)}
+.spine.scratch{background:repeating-linear-gradient(var(--paper) 0 6px,#ddc690 6px 8px)}
+.spine.scratch span{color:var(--ink);text-shadow:none}
+.add{width:56px;height:150px;border:2px dashed rgba(247,229,174,.6);background:rgba(33,24,16,.12);display:flex;align-items:center;justify-content:center;font:16px px;color:rgba(247,229,174,.7)}
+.cardp{width:400px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 #000;display:flex;flex-direction:column}
+.strip{height:6px}
+.cin{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ct{font:16px px;color:var(--head)}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.badge{font:8px px;color:var(--ink);background:var(--goldl);border:2px solid var(--ink);padding:4px 6px;margin-left:auto}
+.row{background:var(--hi);border:2px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 10px;height:40px;font-size:15px;color:var(--head)}
+.row.last{background:var(--goldl)}
+.row .n{font:8px px;color:var(--muted);width:24px}
+.row .r{margin-left:auto;font-size:13px;color:var(--muted)}
+.week{border:2px solid var(--border);background:var(--card);padding:8px 10px;font-size:13px;color:var(--muted);display:flex;gap:14px}
+.week b{font:10px px;color:var(--head);display:block;margin-top:4px}
+.btns{display:flex;gap:6px;margin-top:auto}.btns .btn{flex:1;text-align:center;padding:12px 4px}
+.foot{background:var(--wood);border-top:2px solid var(--ink);display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:13px;color:var(--onwood)}
+.foot .px{font-size:8px;color:var(--goldl)}
+/* page */
+.pagewrap{display:flex;height:560px}
+.side{width:230px;background:#2f2124;border-right:2px solid var(--ink);padding:12px 10px;color:var(--onwood);font-size:14px}
+.side .h{font:8px px;color:var(--goldl);margin:10px 0 6px}
+.side .it{padding:6px 8px}
+.side .it.on{background:var(--goldl);color:var(--ink);border:2px solid var(--ink)}
+.side .pg{padding:5px 8px 5px 22px;color:#e8d3a2;font-size:13px}
+.side .pg.on{color:var(--goldl);text-decoration:underline}
+.center{flex:1;padding:14px;display:flex;gap:12px}
+.paperp{flex:1;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 #000;display:flex;flex-direction:column}
+.ttl{display:flex;align-items:center;gap:10px;padding:14px 18px 8px}
+.ttl .dot{width:14px;height:14px;border:2px solid var(--ink);background:var(--goldl)}
+.ttl .t{font:16px px;color:var(--head)}
+.ttl .rt{margin-left:auto;font-size:13px;color:var(--muted)}
+.lines{flex:1;padding:4px 0 0;background:repeating-linear-gradient(transparent 0 35px,rgba(158,115,77,.25) 35px 36px)}
+.ln{display:grid;grid-template-columns:78px 14px 1fr 60px;align-items:center;height:36px;font-size:17px}
+.ln .g{font-size:12px;color:var(--muted);text-align:right;padding-right:8px}
+.ln .m{height:36px;border-left:2px solid rgba(200,69,58,.45)}
+.ln .tx{color:var(--text);white-space:nowrap}
+.ln .tag{color:var(--plum)}
+.ln .note{color:var(--muted);font-style:italic}
+.ln .num{color:var(--ink);font-weight:bold}
+.ln .ld{color:#3d5a80}
+.ln .c{font:9px px;text-align:center}
+.up{color:var(--leaf)}.eq{color:#9b8a78}.dn{color:#a78a73}.pr{color:#b07a1e}
+.ghost{color:rgba(117,84,69,.55)}
+.key{display:inline-block;font-size:11px;border:1px solid rgba(117,84,69,.6);color:var(--muted);padding:1px 5px;margin-left:8px;vertical-align:2px}
+.caret{display:inline-block;width:2px;height:20px;background:var(--ink);vertical-align:-4px}
+.ftr{border-top:2px solid var(--border);padding:8px 18px;font-size:13px;color:var(--muted);display:flex}
+.ftr b{margin-left:auto;font:8px px;color:var(--leaf)}
+.last{width:270px;background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 #000;padding:12px;font-size:14px}
+.last .h{font:8px px;color:var(--muted)}
+.last .ex{font:10px px;color:var(--head);margin:8px 0 10px;line-height:1.5}
+.last .s{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)}
+.last .s span:first-child{color:var(--muted)}
+.best{margin-top:10px;background:var(--goldl);border:2px solid var(--ink);padding:6px 8px;font-size:13px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:12px}
+.spark i{display:block;width:14px;background:var(--leaf);border:2px solid var(--ink)}
+/* dialog */
+.dlg{width:520px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 #000;padding:18px;display:flex;flex-direction:column;gap:12px}
+.dlg .lab{font:8px px;color:var(--muted)}
+.opt{border:2px solid var(--ink);background:var(--hi);padding:10px 12px;font-size:15px;color:var(--head)}
+.opt small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.opt.on{background:var(--goldl)}
+/* phone */
+.phone{width:390px;height:844px;background:var(--menu);border:2px solid var(--ink);display:flex;flex-direction:column}
+.phone .top{padding:10px}
+.phone .paperp{margin:8px;box-shadow:none}
+.phone .ln{grid-template-columns:62px 10px 1fr 34px;font-size:16px}
+.qbar{background:var(--wood);border-top:2px solid var(--ink);display:flex;gap:5px;padding:6px;flex-wrap:wrap}
+.qbar span{font:9px px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:9px 0;min-width:40px;text-align:center}
+.qbar span.w{flex:1}.qbar span.g{background:var(--gold)}
+.kbd{height:250px;background:#3a3a3e;display:flex;align-items:center;justify-content:center;color:#888;font-size:13px}
+.label{font-size:12px;color:#cdb48a;margin-top:8px;max-width:640px}
+</style></head><body>
+<h1>LOGBOOK</h1>
+<p class="sub">Write workouts like on paper; the margins do the math. Built from InkWell. Sample data only.</p>
+<div class="grid">
+
+<!-- A: shelf -->
+<div><p class="cap">A · SHELF <small>same layout as InkWell / TapeDeck</small></p>
+<div class="frame" id="A" style="width:1100px">
+ <div class="top"><div class="logo">LOGBOOK</div><span class="crumb">/ SHELF</span><span class="sp"></span><span class="btn">IMPORT</span><span class="btn">SETTINGS</span></div>
+ <div class="shelfwrap">
+  <div class="case">
+   <div class="books" style="top:10px">
+    <div class="spine scratch" style="height:150px"><span>SCRATCH</span></div>
+    <div class="spine sel" style="height:160px;background:#2f6f5e"><span>TRAINING</span></div>
+    <div class="spine" style="height:146px;background:#8a5a2b"><span>ROUTINES</span></div>
+    <div class="spine" style="height:154px;background:#3d5a80"><span>RINGS CYCLE 2</span></div>
+    <div class="add">+</div>
+   </div>
+   <div class="plank" style="top:170px"></div><div class="plank" style="top:362px"></div>
+  </div>
+  <div class="cardp"><div class="strip" style="background:#2f6f5e"></div><div class="cin">
+   <div class="ct">TRAINING</div>
+   <div class="meta">Last session Tue, Dec 8<span class="badge">LOG - 46 DAYS</span></div>
+   <div class="week"><div>THIS WEEK<b>3 sessions</b></div><div>SETS<b>58 ▲</b></div><div>UNDER LOAD<b>7:40</b></div></div>
+   <div class="row last"><span class="n">1.</span>Tue, Dec 8 · Pull<span class="r">21 sets</span></div>
+   <div class="row"><span class="n">2.</span>Mon, Dec 7 · Push<span class="r">19 sets</span></div>
+   <div class="row"><span class="n">3.</span>Sat, Dec 5 · Skills<span class="r">18 sets</span></div>
+   <div class="row"><span class="n">4.</span>Thu, Dec 3 · Pull<span class="r">20 sets</span></div>
+   <div class="btns"><span class="btn gold">TODAY</span><span class="btn">+ PAGE</span><span class="btn">EDIT</span><span style="width:10px"></span><span class="btn red">DELETE</span></div>
+  </div></div>
+ </div>
+ <div class="foot"><span class="px">SAVED IN</span>C:\Users\you\Documents\Logbook<span class="sp"></span><span class="btn">OPEN FOLDER</span></div>
+</div>
+<p class="label">Click a book → its card. TODAY (or double-click / Enter) opens today's workout, creating it from your choice in C. Dashed + = new book.</p></div>
+
+<!-- B: page -->
+<div><p class="cap">B · WORKOUT PAGE <small>margins: total · vs last time · best</small></p>
+<div class="frame" id="B" style="width:1100px">
+ <div class="top"><div class="logo">LOGBOOK</div><span class="crumb">/ SHELF / TRAINING</span><span class="sp"></span><span class="timer">REST 1:24</span><span class="btn">FIND</span><span class="btn">LAST TIME</span><span class="btn">...</span></div>
+ <div class="pagewrap">
+  <div class="side"><div class="it">Scratch</div><div class="h">BOOKS</div><div class="it on">Training</div>
+   <div class="pg on">Wed, Dec 9</div><div class="pg">Tue, Dec 8</div><div class="pg">Mon, Dec 7</div><div class="pg">Sat, Dec 5</div>
+   <div class="it">Routines</div><div class="it">Rings cycle 2</div></div>
+  <div class="center">
+   <div class="paperp">
+    <div class="ttl"><span class="dot"></span><span class="t">WED, DEC 9</span><span class="rt">from routine: Pull day</span></div>
+    <div class="lines">
+     <div class="ln"><span class="g">4:10</span><span class="m"></span><span class="tx tag">[Pull]</span><span></span></div>
+     <div class="ln"><span class="g">50 s</span><span class="m"></span><span class="tx">Front lever adv tuck &nbsp; <span class="num">5x10s</span></span><span class="c up">▲ +5s</span></div>
+     <div class="ln"><span class="g">36 · +10kg</span><span class="m"></span><span class="tx">Ring row &nbsp; <span class="num">3x12</span> <span class="ld">@ +10kg</span> &nbsp;t3-1-1</span><span class="c pr">★ BEST</span></div>
+     <div class="ln"><span class="g">22</span><span class="m"></span><span class="tx">Ring pull-up &nbsp; <span class="num">8, 8, 6f</span></span><span class="c eq">=</span></div>
+     <div class="ln"><span class="g"></span><span class="m"></span><span class="tx note">- left elbow a bit cranky, keep row tempo slow</span><span></span></div>
+     <div class="ln"><span class="g"></span><span class="m"></span><span class="tx"></span><span></span></div>
+     <div class="ln"><span class="g">32 s</span><span class="m"></span><span class="tx tag">[Core]</span><span></span></div>
+     <div class="ln"><span class="g">32 s</span><span class="m"></span><span class="tx">L-sit &nbsp; <span class="num">12s, 10s, 10s</span></span><span class="c dn">▼ -4s</span></div>
+     <div class="ln"><span class="g"></span><span class="m"></span><span class="tx">Ring dip<span class="caret"></span><span class="ghost"> &nbsp;3x10 @ +5kg</span><span class="key">Tab</span><span class="ghost" style="font-size:12px;margin-left:8px">last time's numbers</span></span><span></span></div>
+    </div>
+    <div class="ftr">5 exercises · 17 sets · 58 reps · 1:22 under load<b>SAVED</b></div>
+   </div>
+   <div class="last"><div class="h">LAST TIME</div><div class="ex">RING DIP</div>
+    <div class="s"><span>Mon, Dec 7</span><span>3x10 @ +5kg</span></div>
+    <div class="s"><span>Fri, Dec 4</span><span>10, 10, 9 @ +5kg</span></div>
+    <div class="s"><span>Tue, Dec 1</span><span>3x10</span></div>
+    <div class="s"><span>Sat, Nov 28</span><span>10, 9, 8</span></div>
+    <div class="best">★ Best set: 10 @ +7.5kg (Nov 20)</div>
+    <div class="spark"><i style="height:18px"></i><i style="height:22px"></i><i style="height:20px"></i><i style="height:28px"></i><i style="height:30px"></i><i style="height:34px"></i><i style="height:40px"></i></div>
+   </div>
+  </div>
+ </div>
+</div>
+<p class="label">Left gutter: line total (reps, seconds, load). Right gutter: vs the last time you did it — ▲ more, = same, ▼ less (never red), ★ new best. Tab after a name fills last time's numbers; Tab mid-name finishes the name.</p></div>
+
+<!-- C: new workout -->
+<div><p class="cap">C · NEW WORKOUT <small>Ctrl+N / TODAY on an empty day</small></p>
+<div class="frame" id="C" style="padding:24px;background:rgba(33,24,16,.6)">
+ <div class="dlg"><div class="px" style="font-size:16px;color:var(--head)">WED, DEC 9</div>
+  <div class="lab">START FROM</div>
+  <div class="opt on">Same as last Pull day<small>Tue, Dec 8 — 5 exercises, numbers greyed until you change or Tab them</small></div>
+  <div class="opt">Routine…<small>Pull day · Push day · Skills · Legs</small></div>
+  <div class="opt">Blank page</div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btn paper">CANCEL</span><span class="btn gold">START</span></div>
+ </div>
+</div></div>
+
+<!-- D: phone -->
+<div><p class="cap">D · PHONE (PHASE 4) <small>S25, same files</small></p>
+<div class="frame phone" id="D">
+ <div class="top"><span class="logo" style="font-size:10px;padding:6px">≡</span><span class="crumb">WED, DEC 9</span><span class="sp"></span><span class="timer" style="font-size:9px">1:24</span><span class="btn">...</span></div>
+ <div class="paperp" style="flex:1">
+  <div class="lines">
+   <div class="ln"><span class="g">4:10</span><span class="m"></span><span class="tx tag">[Pull]</span><span></span></div>
+   <div class="ln"><span class="g">50 s</span><span class="m"></span><span class="tx">FL adv tuck <span class="num">5x10s</span></span><span class="c up">▲</span></div>
+   <div class="ln"><span class="g">36</span><span class="m"></span><span class="tx">Ring row <span class="num">3x12</span> <span class="ld">@+10</span></span><span class="c pr">★</span></div>
+   <div class="ln"><span class="g">22</span><span class="m"></span><span class="tx">Pull-up <span class="num">8, 8, 6f</span></span><span class="c eq">=</span></div>
+   <div class="ln"><span class="g"></span><span class="m"></span><span class="tx">Ring dip<span class="caret"></span><span class="ghost"> 3x10</span></span><span></span></div>
+  </div>
+ </div>
+ <div class="qbar"><span>x</span><span>,</span><span>s</span><span>@</span><span>kg</span><span>f</span><span class="g">TAB</span><span class="w">SAME AS LAST</span></div>
+ <div class="kbd">phone keyboard</div>
+</div></div>
+
+</div></body></html>
