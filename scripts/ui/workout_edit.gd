@@ -22,7 +22,7 @@ const GUTTER_TOTAL := 0
 const RIGHT_W := 92.0
 const RIGHT_W_PHONE := 58.0
 const TAG_NAMES := ["Warm-up", "Skills", "Strength", "Push", "Pull", "Legs", "Core", "Compound", "Conditioning", "Mobility", "Accessories", "Finisher", "Cool-down"]
-const MARK_COLOURS := {"up": Color("637947"), "same": Color("9b8a78"), "down": Color("a78a73"), "best": Color("b07a1e"), "new": Color("8c3b5e")}
+const MARK_COLOURS := {"short": Color("a0372e"), "up": Color("637947"), "same": Color("9b8a78"), "down": Color("a78a73"), "best": Color("b07a1e"), "new": Color("8c3b5e")}
 
 var index: LogIndex
 var page_id := ""
@@ -46,7 +46,7 @@ class Highlighter extends SyntaxHighlighter:
 		if ed.is_planned(line):
 			return {0: {"color": Color(LogUI.MUTED, 0.55)}}
 		var s := t.strip_edges()
-		if s.begins_with("["):
+		if s.begins_with("[") or ed.line_info(line).get("type", "") == "count":
 			return {0: {"color": LogUI.PLUM}}
 		if s.begins_with("-") or s.begins_with("#") or s.begins_with("//"):
 			return {0: {"color": LogUI.MUTED}}
@@ -140,45 +140,43 @@ func planned_left() -> Array:
 # ---------------------------------------------------------------- reading the lines
 
 func refresh() -> void:
-	info.clear()
-	var block := -1
-	var compound := false     # under a [Compound] tag
-	var group: Array = []     # line numbers of the compound group being read
-	var groups: Array = []
+	var lines: Array = []
 	for i in get_line_count():
-		var e := LogParse.parse_line(get_line(i)) if workout_tools else {"type": "note"}
-		if e.type == "note" and e.has("name") and index != null and _is_my_name(str(e.name)):
-			# one of your own exercises, just the name so far
-			e = {"type": "exercise", "name": str(e.name), "key": str(e.key), "sets": [], "total": 0, "unit": "reps",
-				"load_kg": 0.0, "load_text": "", "per_side": false, "numbers": "", "known": false}
-		if e.type == "exercise" and index != null:
-			index.resolve_pct(e, page_date)   # "@ 80%" -> a weight from your estimated max
-		e["planned"] = is_planned(i)
+		lines.append(get_line(i))
+	if not workout_tools:
+		info = lines.map(func(_l): return {"type": "note", "planned": false, "set_count": 0, "block_sets": 0, "rest_key": "", "rest_name": ""})
+		_fit_gutter()
+		queue_redraw()
+		return
+	# The whole page at once: a [Compound] 5x1 multiplies the lines under it (LogParse.parse_page).
+	info = LogParse.parse_page(lines, planned, _is_my_name if index != null else Callable())
+	var block := -1
+	for i in info.size():
+		var e: Dictionary = info[i]
 		e["block_sets"] = 0
 		e["rest_key"] = str(e.get("key", ""))
 		e["rest_name"] = str(e.get("name", ""))
-		if e.type in ["tag", "blank"]:
-			if group.size() > 0:
-				groups.append(group)
-			group = []
-			compound = false   # a compound is only the lines right under its tag
 		if e.type == "tag":
 			block = i
-			var tn := str(e.name).to_lower()
-			compound = tn.begins_with("compound") or tn.begins_with("superset")
-		if e.type == "exercise" and compound:
-			group.append(i)
+		if e.type == "exercise" and index != null:
+			index.resolve_pct(e, page_date)   # "@ 80%" -> a weight from your estimated max
 		if e.type == "exercise" and not e.planned and not e.sets.is_empty():
-			if block >= 0 and (compound or not str(info[block].name).to_lower().begins_with("compound") and not str(info[block].name).to_lower().begins_with("superset")):
-				info[block].block_sets += e.sets.size()   # (a compound tag counts only its own group)
+			if block >= 0:
+				var bt: Dictionary = info[block]
+				if not LogParse.is_compound_tag(str(bt.name)):
+					bt.block_sets += e.sets.size()
+				elif not bool(bt.get("counted", false)) and (bt.get("members", []) as Array).has(i):
+					bt.block_sets += e.sets.size()   # (a compound tag counts only its own group)
 			if index != null:
 				var prev := index.sessions(e.key, page_id, page_date)
 				e["cmp"] = LogParse.compare(e, prev[0] if not prev.is_empty() else {}, LogIndex.best_of(prev), units)
-		info.append(e)
-	if group.size() > 0:
-		groups.append(group)
 	# A compound group of 2+ shares one rest key (its exercises, in order) and rests after the last.
-	for g in groups:
+	for t in info:
+		if not bool(t.get("compound", false)):
+			continue
+		if bool(t.get("counted", false)):
+			t.block_sets = int(t.set_count)
+		var g: Array = t.members
 		if g.size() < 2:
 			continue
 		var keys: Array = g.map(func(l): return str(info[l].key))
@@ -193,15 +191,38 @@ func refresh() -> void:
 	queue_redraw()
 
 
+## Margin text for a line: [main, second] (second: rep-equivalents under a line with holds).
+func margin_text(line: int) -> Array:
+	var e := line_info(line)
+	var ty := str(e.get("type", ""))
+	if ty == "exercise" and not e.planned and not (e.sets as Array).is_empty():
+		var sub := ""
+		if LogParse.held_seconds(e) > 0:
+			sub = "= %s rep-eq" % LogParse.fmt_eq(LogParse.rep_eq(e))
+		elif LogParse.short_hold(e):
+			sub = "not counted"
+		return [LogParse.total_text(e), sub]
+	if ty == "tag" and bool(e.get("counted", false)):
+		var n := int(e.set_count)
+		return ["%d set%s · %d chain%s" % [n, "" if n == 1 else "s", int(e.chains), "" if int(e.chains) == 1 else "s"],
+			"≈%s a set" % LogParse.format_time(roundi(float(e.longest_s)))]
+	if ty == "tag" and int(e.get("block_sets", 0)) > 0:
+		return ["%d set%s" % [e.block_sets, "" if e.block_sets == 1 else "s"], ""]
+	if ty == "count":
+		return ["↑ count", ""]
+	return ["", ""]
+
+
 ## The left margin is as wide as its longest total (holds and loads make them long).
 func _fit_gutter() -> void:
 	var font := get_theme_font("font")
 	var fs := maxi(12, get_theme_font_size("font_size") - 6)
 	var phone := AppPhone.is_phone()
 	var w := 104.0 if not phone else 72.0
-	for e in info:
-		if e.get("type", "") == "exercise" and not e.planned and not (e.sets as Array).is_empty():
-			w = maxf(w, font.get_string_size(LogParse.total_text(e), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0)
+	for i in info.size():
+		var mt := margin_text(i)
+		if not str(mt[0]).is_empty():
+			w = maxf(w, font.get_string_size(str(mt[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0)
 	w = minf(w, 220.0 if not phone else 112.0)
 	if absf(get_gutter_width(GUTTER_TOTAL) - w) > 1.0:
 		set_gutter_width(GUTTER_TOTAL, int(w))
@@ -232,20 +253,24 @@ func current_exercise() -> Dictionary:
 	return {}
 
 
-## Page totals: {exercises, sets, reps, seconds}
+## Page totals (LogParse.page_totals): {exercises, sets, reps, seconds, rep_eq, compounds, chains,
+## load_s, longest_s}
 func totals() -> Dictionary:
-	var t := {"exercises": 0, "sets": 0, "reps": 0, "seconds": 0}
-	var keys := {}
-	for e in info:
-		if e.type != "exercise" or e.planned or e.sets.is_empty():
-			continue
-		keys[e.key] = true
-		t.sets += e.sets.size()
-		t.seconds += LogParse.held_seconds(e)
-		if e.unit != "s":
-			t.reps += int(e.total) * (2 if e.per_side else 1)
-	t.exercises = keys.size()
-	return t
+	return LogParse.page_totals(info) if workout_tools else {"exercises": 0, "sets": 0, "reps": 0, "seconds": 0,
+		"rep_eq": 0.0, "compounds": 0, "chains": 0, "load_s": 0.0, "longest_s": 0.0}
+
+
+## The compound the caret is in (its tag line, a member, or its count line); {} if none.
+func current_compound() -> Dictionary:
+	var e := line_info(get_caret_line())
+	if e.get("type", "") == "count":
+		return line_info(int(e.tag))
+	if e.get("type", "") == "tag":
+		return e if bool(e.get("compound", false)) else {}
+	for t in info:
+		if bool(t.get("compound", false)) and (t.get("members", []) as Array).has(get_caret_line()):
+			return t
+	return {}
 
 
 func _on_caret() -> void:
@@ -264,29 +289,42 @@ func _on_caret() -> void:
 
 func _draw_total(line: int, _gutter: int, area: Rect2) -> void:
 	var e := line_info(line)
-	var text := ""
+	var mt := margin_text(line)
+	var text := str(mt[0])
+	var sub := str(mt[1])
 	var col := LogUI.MUTED
-	if e.get("type", "") == "exercise" and not e.planned and not (e.sets as Array).is_empty():
-		text = LogParse.total_text(e)
+	var ty := str(e.get("type", ""))
+	if ty == "exercise":
 		col = LogUI.HEADING
-	elif e.get("type", "") == "tag" and int(e.block_sets) > 0:
-		text = "%d set%s" % [e.block_sets, "" if e.block_sets == 1 else "s"]
+	elif ty in ["tag", "count"]:
 		col = LogUI.PLUM
 	elif e.get("planned", false):
 		text = "planned"
 		col = Color(LogUI.MUTED, 0.6)
-	elif e.get("type", "") == "bodyweight":
+	elif ty == "bodyweight":
 		text = "weigh-in"
 		col = LogUI.LEAF
 	if text.is_empty():
 		return
 	var font := get_theme_font("font")
 	var fs := maxi(12, get_theme_font_size("font_size") - 6)
-	while text.length() > 4 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > area.size.x - 20:
-		text = text.left(text.length() - 2) + "."
+	var sfs := maxi(10, fs - 3)
+	text = _fit(font, text, fs, area.size.x - 20)
+	var mid := area.position.y + (area.size.y + font.get_ascent(fs) - font.get_descent(fs)) / 2.0
+	var y := mid if sub.is_empty() else mid - font.get_height(sfs) * 0.5
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var y := area.position.y + (area.size.y + font.get_ascent(fs) - font.get_descent(fs)) / 2.0
 	draw_string(font, Vector2(area.end.x - 18 - w, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+	if not sub.is_empty():
+		sub = _fit(font, sub, sfs, area.size.x - 20)
+		var sw := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs).x
+		var scol := LogUI.REC if sub == "not counted" else Color(LogUI.MUTED, 0.9)
+		draw_string(font, Vector2(area.end.x - 18 - sw, y + font.get_height(sfs) + 1), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs, scol)
+
+
+func _fit(font: Font, text: String, fs: int, room: float) -> String:
+	while text.length() > 4 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		text = text.left(text.length() - 2) + "."
+	return text
 
 
 func _draw() -> void:
@@ -307,16 +345,18 @@ func _draw() -> void:
 	var mfs := maxi(12, fsize - 6)
 	# compound groups: a bracket just left of the red margin line
 	var bx := float(get_total_gutter_width()) - 12.0
-	for e in info:
-		if not e.has("group") or int(e.group_pos) != 0:
+	for t in info:
+		if not bool(t.get("compound", false)) or (t.members as Array).size() < 2:
 			continue
-		var g: Array = e.group
+		var g: Array = (t.members as Array).duplicate()
+		if t.has("count_line"):
+			g.append(int(t.count_line))
 		if g[g.size() - 1] < get_first_visible_line() or g[0] > get_last_full_visible_line() + 1:
 			continue
 		var top := get_rect_at_line_column(g[0], 0)
 		var bot := get_rect_at_line_column(g[g.size() - 1], 0)
 		var y1 := float(top.position.y) + 6.0 if top.position.y >= 0 else 0.0
-		var y2 := float(bot.end.y) - 6.0 if bot.position.y >= 0 else size.y
+		var y2 := minf(float(bot.end.y) - 6.0 if bot.position.y >= 0 else size.y, size.y - 2.0)
 		var col := Color(LogUI.PLUM, 0.75)
 		draw_rect(Rect2(bx, y1, 3, y2 - y1), col)
 		draw_rect(Rect2(bx, y1, 7, 3), col)
@@ -324,12 +364,15 @@ func _draw() -> void:
 	# right margin: vs last time
 	for line in range(get_first_visible_line(), mini(get_last_full_visible_line() + 2, get_line_count())):
 		var e := line_info(line)
-		if not e.has("cmp"):
+		var short: bool = e.get("type", "") == "exercise" and not (e.get("sets", []) as Array).is_empty() and LogParse.short_hold(e)
+		if not e.has("cmp") and not short:
 			continue
 		var r := get_rect_at_line_column(line, 0)
 		if r.position.y < 0:
 			continue
-		var c: Dictionary = e.cmp
+		var c: Dictionary = e.get("cmp", {})
+		if short:   # a hold under 2 s isn't a hold: say so instead of vs last time
+			c = {"mark": "short", "text": "under %d s" % LogParse.HOLD_MIN_S}
 		var txt := str(c.text)
 		var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, mfs).x
 		var baseline := float(r.position.y) + (float(r.size.y) + font.get_ascent(mfs) - font.get_descent(mfs)) / 2.0

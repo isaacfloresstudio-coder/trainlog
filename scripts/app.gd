@@ -35,6 +35,7 @@ var page: Dictionary = {}      # the open page (LogStore.load_page) while screen
 var dirty := false
 var focus_writing := false
 var show_last := true          # the LAST TIME panel beside the page (Ctrl+R)
+var side_tab := "last"         # what that panel shows: "last" (LAST TIME) or "ref" (REFERENCE, Ctrl+E)
 var delete_armed := ""         # "page" / "book" while a delete waits for its second click
 var drag_page := ""
 var shelf_book := ""           # the book selected on the shelf (its card shows on the right)
@@ -662,6 +663,17 @@ func delete_page_dialog() -> void:
 	v.add_child(row)
 
 
+## Switch the side panel between LAST TIME and REFERENCE (showing it if it was hidden).
+func set_side_tab(which: String) -> void:
+	if screen != "page" or editor == null or not editor.workout_tools:
+		return
+	if which == side_tab and show_last:
+		return
+	side_tab = which
+	show_last = true
+	_save_caret_then(func(): open_page(book_id, str(page.id)))
+
+
 func toggle_last() -> void:
 	if screen != "page":
 		return
@@ -760,6 +772,11 @@ func _handle_key(event: InputEvent) -> bool:
 			KEY_BACKSLASH: toggle_sidebar(); return true
 			KEY_J: jot(); return true
 			KEY_R: toggle_last(); return true
+			KEY_E:
+				if screen == "page":
+					set_side_tab("last" if side_tab == "ref" and show_last else "ref")
+					return true
+				return false
 			KEY_S: save_now(); return true
 			KEY_COMMA: settings_dialog(); return true
 			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD: step_ui_scale(1); return true
@@ -1640,6 +1657,7 @@ func _find_actions() -> Array:
 		acts.insert(2, ["Focus", "F11", toggle_focus])
 		if editor != null and editor.workout_tools:
 			acts.insert(3, ["LAST TIME panel on / off", "Ctrl+R", toggle_last])
+			acts.insert(4, ["Exercise reference (side panel)", "Ctrl+E", func(): set_side_tab("ref")])
 			acts.insert(4, ["Start / stop the rest timer", "", rest_toggle])
 	if screen in ["page", "book"] and book_id != LogStore.SCRAPS_ID:
 		acts.append(["Book settings", "", func(): book_dialog(current_book())])

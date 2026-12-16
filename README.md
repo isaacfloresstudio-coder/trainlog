@@ -20,7 +20,18 @@ Back squat  5x5 @ 185lb  rest 3:00
 - **Pause on every rep:** `(16s hold)`, `(hold 16s)` or `16s pause`, e.g. `Pistol Squat 5x1 (16s hold) @ +28kg` (5 reps, each with a 16 s pause at the bottom). The margin shows `5 · +28kg · 16s hold`; a longer pause at the same reps and load shows `▲ +2s hold`, and the pause counts toward time held.
 - **Other:** tempo `t3-1-1`; per side `/side` (only when you write it: `Pistol squat 5x1` is 5 in total); rest `rest 2:00`.
 - **Blocks:** `[Pull]`, `[Legs]`, `[Core]`... The tag line shows the block's sets.
-- **Compounds:** `[Compound]` (or `[Superset]`) ties the exercises written right under it, one after another, into one compound, done back to back. A blank line or a new tag ends it, and lines after a blank are ordinary again, so blank lines are free for spacing. Give each compound its own `[Compound]` tag; a compound can hold any number of exercises. A bracket in the margin ties it, the tag line counts only its sets, the rest chip shows its rest (`Back Lever Raises + Inverted Deadlifts`), and the countdown starts after its last exercise.
+- **Compounds:** `[Compound]` (or `[Superset]`) ties the exercises written right under it, one after another, into one chain, done back to back. A blank line or a new tag ends it, and lines after a blank are ordinary again, so blank lines are free for spacing. A compound can hold any number of exercises. A bracket in the margin ties it, the rest chip shows its rest (`Back Lever Raises + Inverted Deadlifts`), and the countdown starts after its last exercise.
+  - **Counting a compound:** write one pass of the chain under the tag, and how many times you did it on the tag:
+    ```
+    [Compound] 5x1
+    Muscle-up 1
+    L-sit RTO support 5s
+    Bulgarian ring dip 1 (5s hold)
+    ```
+    is 5 sets of 1 chain: 5 muscle-ups, 25 s of L-sit and 5 paused dips. `[Compound] 3x3` is 3 sets of 3 unbroken chains; `[Compound] 3, 3, 2f` gives the chains set by set; `rest 3:00` and `· 3s transitions` can go on the tag too. You can also leave the tag bare and write the count (`5x1`) on its own line right after the chain. The tag's margin shows `5 sets · 5 chains` and about how long a set lasts; each exercise's margin, history and bests count every chain.
+  - **Without a count**, each line keeps its own sets, as before.
+- **Rep-equivalents:** holds and reps on one scale, **1 rep-equivalent per 2 s held** (a paused rep counts the rep and its pause). A hold under 2 s isn't a hold: it adds nothing and is marked `under 2 s`. It's a bookkeeping convention for comparing days, not a claim that a 2 s hold loads you like one rep.
+- **Time under load (estimate):** on pages with a counted compound, the footer adds the estimated time under load: holds as written, about 3 s a rep (or your tempo), and 2 s per switch between exercises.
 - **Notes in quotes:** a line in quotes (`"Good session, elbows fine"`) or a quote at the end of an exercise line (`Lever Rows 2x8 "last set shaky"`). Quoted text is plum and doesn't affect the numbers. On the calendar, the first click on a logged day previews its exercises and notes; a second click or OPEN opens it. The workout list shows each day's first note.
 - **Notes:** lines starting with `-` (or anything without numbers).
 
@@ -32,7 +43,11 @@ The margins:
   - **▼** less;
   - **★ BEST** a new best set;
   - `new` the first time.
-- **Footer:** exercises, sets, reps and seconds held for the page.
+- **Footer:** exercises, sets, reps, seconds held and rep-equivalents for the page; with compounds, also chains and the estimated time under load (hover for the longest set).
+
+## The side panel
+- **LAST TIME** (Ctrl+R shows or hides the panel): the last sessions of the exercise on the caret line, its best set and a volume chart.
+- **REFERENCE** (Ctrl+E): which built-in exercise TrainLog matched (`L-sit RTO support` is the Turned-Out L-Sit), the muscles and tendons it loads (the same profile the Progress book uses, with its evidence note), related exercises or its progression ladder, how to write it, and your history. On a `[Compound]` tag it shows the chain: reps, holds and rep-equivalents per chain, and the time-under-load estimate.
 
 ## Tab
 - **Part of a name:** `pis` + Tab gives `Pistol squat`. Your own exercise names come first, then the built-in list of 131: rings, legs, general strength and core.

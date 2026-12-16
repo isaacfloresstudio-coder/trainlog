@@ -193,22 +193,26 @@ static func notes_of(body: String) -> Array:
 
 
 ## Exercise lines with sets that are done (not planned), one per line, with their line number.
+## Read as a whole page (LogParse.parse_page), so a counted [Compound]'s lines carry every chain.
 static func parse_lines(body: String, planned: Array = []) -> Array:
 	var skip := {}
 	for t in planned:
 		skip[str(t).strip_edges()] = true
 	var out: Array = []
-	var lines := body.split("\n")
+	var page := LogParse.parse_page(Array(body.split("\n")), skip)
 	var block := ""
-	for i in lines.size():
-		if skip.has(lines[i].strip_edges()):
+	var block_line := -1
+	for i in page.size():
+		var e: Dictionary = page[i]
+		if bool(e.planned):
 			continue
-		var e := LogParse.parse_line(lines[i])
 		if e.type == "tag":
 			block = str(e.name)
+			block_line = i
 		if e.type == "exercise" and not e.sets.is_empty():
 			e["line"] = i
 			e["block"] = block
+			e["block_line"] = block_line
 			out.append(e)
 	return out
 
@@ -220,12 +224,11 @@ static func parse_body(body: String, planned: Array = []) -> Array:
 	var skip := {}
 	for t in planned:
 		skip[str(t).strip_edges()] = true
-	for line in body.split("\n"):
-		if skip.has(line.strip_edges()):
+	for e in LogParse.parse_page(Array(body.split("\n")), skip):
+		if bool(e.planned) or e.type != "exercise" or e.sets.is_empty():
 			continue
-		var e := LogParse.parse_line(line)
-		if e.type != "exercise" or e.sets.is_empty():
-			continue
+		if not e.has("hard_sets"):
+			e["hard_sets"] = (e.sets as Array).size()
 		if not by_key.has(e.key):
 			by_key[e.key] = e.duplicate(true)
 			order.append(e.key)
@@ -233,6 +236,9 @@ static func parse_body(body: String, planned: Array = []) -> Array:
 			var m: Dictionary = by_key[e.key]
 			m.sets.append_array(e.sets)
 			m.total = int(m.total) + int(e.total)
+			m.set_count = int(m.set_count) + int(e.set_count)
+			m.hard_sets = int(m.hard_sets) + int(e.hard_sets)
+			m.erase("shown")
 			if float(e.load_kg) > float(m.load_kg):
 				m.load_kg = e.load_kg
 				m.load_text = e.load_text
@@ -340,6 +346,15 @@ static func best_text(best: Array, e: Dictionary) -> String:
 	return t
 
 
+## Sets of each counted compound on a page (its exercises add none themselves): one per compound.
+static func _compound_sets(raw: Array) -> Array:
+	var seen := {}
+	for e in raw:
+		if bool(e.get("in_compound", false)):
+			seen[str(e.get("block_line", ""))] = int(e.hard_sets)
+	return seen.values()
+
+
 ## Monday of the week a date (yyyy-mm-dd) is in.
 static func week_start(date: String) -> String:
 	var u := Time.get_unix_time_from_datetime_string(date + "T12:00:00")
@@ -361,8 +376,10 @@ func week_totals(monday: String) -> Dictionary:
 		if str(p.date) < monday or str(p.date) >= end or p.lines.is_empty():
 			continue
 		t.sessions += 1
+		for s in _compound_sets(p.raw):
+			t.sets += s
 		for e in p.lines:
-			t.sets += e.sets.size()
+			t.sets += int(e.get("set_count", e.sets.size()))
 			t.seconds += LogParse.held_seconds(e)   # holds + the pause on every rep
 			if e.unit != "s":
 				t.reps += int(e.total) * (2 if e.per_side else 1)
@@ -436,8 +453,10 @@ func day_summaries(book: Dictionary) -> Dictionary:
 		if p.book_id != str(book.id):
 			continue
 		var sets := 0
+		for s in _compound_sets(p.raw):
+			sets += s
 		for e in p.lines:
-			sets += e.sets.size()
+			sets += int(e.get("set_count", e.sets.size()))
 		out[p.page_id] = {"sets": sets, "exercises": p.lines.size(), "notes": p.get("notes", []), "date": p.date,
 			"lines": p.lines.map(func(e): return {"name": e.name, "text": LogParse.total_text(e)})}
 	return out

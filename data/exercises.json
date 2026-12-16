@@ -179,6 +179,7 @@
 		},
 		{
 			"name": "Strict Ring Muscle-Up",
+			"aliases": ["Muscle-Up", "Ring Muscle-Up", "Strict Muscle-Up"],
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
@@ -341,6 +342,7 @@
 		},
 		{
 			"name": "Ring L-Sit",
+			"aliases": ["L-Sit", "L-Sit Hold", "L-Sit Support"],
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
@@ -429,6 +431,7 @@
 		},
 		{
 			"name": "Turned-Out L-Sit",
+			"aliases": ["RTO L-Sit", "L-Sit RTO", "L-Sit RTO Support", "RTO L-Sit Support", "Turned-Out L-Sit Support"],
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",

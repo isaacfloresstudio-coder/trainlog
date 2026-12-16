@@ -130,7 +130,7 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 			# the exact variation you wrote (Wide RTO, Bulgarian dips, false grip...) unless you ASSIGNed one
 			if not prof.is_empty() and not overrides.has(str(e.get("key", ""))):
 				prof = adjusted(prof, match_entry(str(e.name)))
-			var n_sets: int = (e.sets as Array).size()
+			var n_sets: int = int(e.get("hard_sets", (e.sets as Array).size()))   # (a compound: its sets, not its chains)
 			out.sets += n_sets
 			if prof.is_empty():
 				var bucket := "skills" if str(e.get("kind", "")) == "skill" else "uncounted"
@@ -145,8 +145,8 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 			var ex := {"muscle_load": prof.get("muscle_load", {}), "tendon_load": prof.get("tendon_load", {}),
 				"bodyweight_fraction": 0.0 if str(e.get("kind", "")) in LogParse.EXTERNAL else share}
 			for s in e.sets:
-				# hard sets per muscle
-				if not warm:
+				# hard sets per muscle (once per set: a compound set's chains are one set)
+				if not warm and bool(s.get("set_start", true)):
 					for m in ex.muscle_load:
 						var w := float(ex.muscle_load[m])
 						var c := 1.0 if w >= FULL_SET else (0.5 if w >= HALF_SET else 0.0)

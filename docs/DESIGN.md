@@ -93,6 +93,10 @@ The parser is forgiving: anything it can't read is just a note.
 | `6f` / `6!` | A failed or not-clean set (the number still counts) |
 | `- text` or any line without numbers | A note; no margin numbers |
 | `rest 2:00` | Rest between sets (shown, not totalled) |
+| `[Compound] 5x1` + one pass per line | A chain done back to back, 5 sets of 1 chain (`3x3`, `3, 3, 2f`, `rest 3:00`, `· 3s transitions`; or a bare `5x1` line after the chain). Each line's numbers are one pass; history counts every chain (`LogParse.parse_page`) |
+
+- **Rep-equivalents:** 1 per 2 s held (`HOLD_S_PER_REP`), holds under 2 s count nothing (`HOLD_MIN_S`). A convention for comparing days, not a load model.
+- **Time under load:** an estimate (holds as written + 3 s a rep or the written tempo + 2 s per switch), shown only for pages with a counted compound. The Progress book's load index still comes from pocketlog_core per bout; transitions aren't in it.
 
 - **Exercise names:** the text before the first number. Names match the 81-exercise rings list from `pocketlog_core` (copied in, read-only), plus every name you've already written. Matching ignores case and punctuation, and has aliases such as "adv tuck FL" → Front Lever (Advanced Tuck).
 - **Unknown names** are fine. They become your own exercises, and you get "use the name you wrote before?" suggestions.

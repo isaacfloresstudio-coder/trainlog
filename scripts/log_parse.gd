@@ -17,6 +17,11 @@ extends RefCounted
 ##   Bodyweight 76.4kg                   a weigh-in (also "BW 168lb", "Weight 76.4")
 ##   rest 2:00   (or "... rest 90s" at the end of an exercise line)
 ##   - note / any line without numbers
+## Compounds (parse_page): the lines under a [Compound] tag are one chain, done back to back;
+##   [Compound] 5x1          5 sets of 1 chain      [Compound] 3x3   3 sets of 3 chains
+##   [Compound] 3, 3, 2f     chains per set         [Compound] 4x2 rest 3:00 · 3s transitions
+## or the count on its own line right after the chain ("5x1"). Without a count the lines keep
+## their own sets (the old meaning). Holds: 1 rep-equivalent per 2 s held; under 2 s isn't a hold.
 ## parse_line() never stores anything: the text is the only truth, parsing is recomputed.
 
 const LB_TO_KG := 0.45359237
@@ -132,6 +137,7 @@ static var _re_rpe: RegEx
 static var _re_pct: RegEx
 static var _re_pair: RegEx
 static var _re_wxr: RegEx
+static var _re_times: RegEx
 
 
 static func _compile() -> void:
@@ -155,6 +161,8 @@ static func _compile() -> void:
 	_re_pair = RegEx.create_from_string("(?i)@?\\s*2\\s*[x×]\\s*(\\d+(?:\\.\\d+)?)\\s*(kg|lbs?)\\b|@?\\s*(\\d+(?:\\.\\d+)?)\\s*(kg|lbs?)\\s*(?:dbs?|dumbbells?)\\b")
 	# weight x reps (x sets): 100x5, 102.5kg x 3, 225lb x 5 x 3, 120x1f
 	_re_wxr = RegEx.create_from_string("(?i)(?<![\\d.])(\\d+(?:\\.\\d+)?)\\s*(kg|lbs?)?\\s*[x×]\\s*(\\d+)(?:\\s*[x×]\\s*(\\d+))?(?!\\s*(?:s\\b|sec|:|\\d|\\.|kg|lb))([f!])?")
+	# "Muscle-up x 1" / "Dips x1": a name, then x and a count = that many
+	_re_times = RegEx.create_from_string("(?i)(?<![\\d.]kg)(?<![\\d.]lb)(?<![\\d.]lbs)(?<!\\d)(?<=[a-z)])\\s+[x×]\\s*(?=\\d+(?:s|sec)?\\b)")
 	_re_side = RegEx.create_from_string("(?i)/\\s*side\\b|\\b(each|ea|per side)\\b")
 
 
@@ -184,6 +192,7 @@ static func parse_line(line: String) -> Dictionary:
 		var lb := bwm.get_string(2).to_lower().begins_with("lb") or (bwm.get_string(2).is_empty() and default_unit == "lb")
 		return {"type": "bodyweight", "kg": bwm.get_string(1).to_float() * (LB_TO_KG if lb else 1.0),
 			"text": bwm.get_string(1) + ("lb" if lb else "kg")}
+	t = _re_times.sub(t, " ", true)
 	if t.to_lower().begins_with("rest"):
 		var rm := _re_rest.search(t)
 		if rm != null:
@@ -315,6 +324,16 @@ static func parse_line(line: String) -> Dictionary:
 		if raw.contains(":") or im.get_string(2) != "":
 			any_time = true
 		out.sets.append({"v": v, "fail": im.get_string(3) != ""})
+	# A hold exercise written as a count with a pause - "RTO L-sit 1 (5s hold)" - is that many holds
+	# of the pause's length.
+	if out.unit == "s" and not any_time and hold_s > 0:
+		var holds: Array = []
+		for st in out.sets:
+			for k in clampi(int(st.v), 0, 50):
+				holds.append({"v": hold_s, "fail": bool(st.fail) and k == int(st.v) - 1})
+		out.sets = holds
+		out.hold_s = 0
+		any_time = true
 	seconds = any_time or out.unit == "s"
 	out.unit = "s" if seconds else "reps"
 	if seconds and not out.known and out.kind == "bodyweight":
@@ -359,10 +378,254 @@ static func better(a: Array, b: Array) -> bool:
 	return (a[2] if a.size() > 2 else 0) > (b[2] if b.size() > 2 else 0)
 
 
-## Seconds under load on a line: holds, plus the pause on every rep; both sides when /side.
+## Seconds held on a line: holds, plus the pause on every rep; both sides when /side. Holds (and
+## pauses) under HOLD_MIN_S aren't holds and count nothing.
 static func held_seconds(e: Dictionary) -> int:
-	var s := int(e.total) if e.get("unit", "reps") == "s" else int(e.total) * int(e.get("hold_s", 0))
+	var s := 0
+	if e.get("unit", "reps") == "s":
+		for x in e.get("sets", []):
+			if int(x.v) >= HOLD_MIN_S:
+				s += int(x.v)
+	elif int(e.get("hold_s", 0)) >= HOLD_MIN_S:
+		s = int(e.total) * int(e.hold_s)
 	return s * (2 if bool(e.get("per_side", false)) else 1)
+
+
+## Reps plus holds on one scale: 1 rep-equivalent = HOLD_S_PER_REP seconds held (Isaac's rule:
+## 2 s is the shortest valid hold). A paused rep counts the rep and its pause. A bookkeeping
+## convention for comparing days - not a claim that a 2 s hold loads you like one rep.
+static func rep_eq(e: Dictionary) -> float:
+	var reps := 0 if e.get("unit", "reps") == "s" else int(e.total) * (2 if bool(e.get("per_side", false)) else 1)
+	return reps + held_seconds(e) / HOLD_S_PER_REP
+
+
+## A hold (or a pause on each rep) written shorter than HOLD_MIN_S.
+static func short_hold(e: Dictionary) -> bool:
+	if e.get("unit", "reps") == "s":
+		return (e.get("sets", []) as Array).any(func(x): return int(x.v) < HOLD_MIN_S)
+	return int(e.get("hold_s", 0)) > 0 and int(e.hold_s) < HOLD_MIN_S
+
+
+## "35" / "17.5"
+static func fmt_eq(v: float) -> String:
+	return ("%.1f" % v).trim_suffix(".0")
+
+
+## Estimated seconds per rep: the tempo written (t3-1-1 = 5 s), else REP_TEMPO_S.
+static func rep_seconds(e: Dictionary) -> float:
+	var t := str(e.get("tempo", ""))
+	if t.is_empty():
+		return REP_TEMPO_S
+	var s := 0.0
+	for p in t.split("-"):
+		s += float(p)
+	return s if s > 0.0 else REP_TEMPO_S
+
+
+## Estimated seconds of one bout (a set, or one exercise's part of a chain): holds as written,
+## reps x (tempo + pause). Both sides when /side.
+static func bout_seconds(e: Dictionary, v: int) -> float:
+	var s := float(v) if e.get("unit", "reps") == "s" else v * (rep_seconds(e) + int(e.get("hold_s", 0)))
+	return s * (2.0 if bool(e.get("per_side", false)) else 1.0)
+
+
+# ---------------------------------------------------------------- whole pages, compounds
+
+const HOLD_MIN_S := 2           # the shortest hold that counts
+const HOLD_S_PER_REP := 2.0     # 1 rep-equivalent per 2 s held
+const REP_TEMPO_S := 3.0        # estimate per rep when no tempo is written
+const TRANSITION_S := 2         # estimate per switch between exercises in a compound
+
+static var _re_countline: RegEx
+static var _re_trans: RegEx
+
+
+static func is_compound_tag(name: String) -> bool:
+	var n := name.to_lower()
+	return n.begins_with("compound") or n.begins_with("superset")
+
+
+## What's written after a compound tag (or on its count line): "5x1", "3, 3, 2f", "4x2 rest 3:00",
+## "5x1 · 3s transitions" -> {sets: [{v = chains, fail}], rest_s, transition_s (-1 = default)}.
+static func compound_count(text: String) -> Dictionary:
+	_compile_page()
+	var t := text.replace("·", " ").strip_edges()
+	var trans := -1
+	var tm := _re_trans.search(t)
+	if tm != null:
+		trans = int(tm.get_string(1))
+		t = (t.left(tm.get_start()) + " " + t.substr(tm.get_end())).strip_edges()
+	var out := {"sets": [], "rest_s": -1, "transition_s": trans}
+	if t.is_empty():
+		return out
+	var e := parse_line("Compound " + t)
+	if e.get("type", "") == "exercise":
+		out.sets = (e.sets as Array).filter(func(s): return int(s.v) > 0)
+		out.rest_s = int(e.rest_s)
+	return out
+
+
+static func _compile_page() -> void:
+	if _re_countline != null:
+		return
+	_re_trans = RegEx.create_from_string("(?i)(\\d+)\\s*(?:s|sec|secs|seconds)?\\s*transitions?\\b")
+	_re_countline = RegEx.create_from_string("(?i)^(\\d+\\s*x\\s*\\d+[f!]?|\\d+[f!]?(\\s*,\\s*\\d+[f!]?)*)(\\s+rest\\s+[\\d:]+\\s*(s|sec)?)?(\\s*·?\\s*\\d+\\s*(s|sec)?\\s*transitions?)?$")
+
+
+## Every line of a page, read together, so compounds can count: parse_line() per line, plus
+##   every line:   planned (copied in, not done), set_count (sets it adds to the page)
+##   compound tag: compound, members (line numbers), counted, chain_sets, chains, transition_s,
+##                 chain_s / set_s / total_s / longest_s (estimates), rep_eq
+##   members of a counted compound: sets = one bout per chain, total = per chain x chains,
+##                 per_chain, chains, hard_sets (= the compound's sets), shown ("1 × 5 chains")
+##   the count line after a chain: type "count"
+## planned: stripped line texts that are planned; is_name: Callable(name) -> true for your own
+## exercise names (a name with no numbers yet still counts as an exercise).
+static func parse_page(lines: Array, planned := {}, is_name := Callable()) -> Array:
+	_compile_page()
+	var out: Array = []
+	var groups: Array = []
+	var cur := {}
+	for i in lines.size():
+		var raw := str(lines[i])
+		var e := parse_line(raw)
+		if e.type == "note" and e.has("name") and is_name.is_valid() and is_name.call(str(e.name)):
+			e = {"type": "exercise", "name": str(e.name), "key": str(e.key), "sets": [], "total": 0, "unit": "reps",
+				"load_kg": 0.0, "load_text": "", "per_side": false, "numbers": "", "known": false, "hold_s": 0}
+		e["planned"] = planned.has(raw.strip_edges())
+		e["set_count"] = (e.sets as Array).size() if e.type == "exercise" else 0
+		var s := raw.strip_edges()
+		if not cur.is_empty() and not (cur.lines as Array).is_empty() and (cur.count.sets as Array).is_empty() \
+				and _re_countline.search(s) != null:
+			var c := compound_count(s)
+			if c.transition_s < 0:
+				c.transition_s = cur.count.transition_s
+			cur.count = c
+			out.append({"type": "count", "planned": false, "set_count": 0, "tag": cur.tag})
+			out[cur.tag]["count_line"] = i
+			groups.append(cur)
+			cur = {}
+			continue
+		if e.type in ["tag", "blank"]:
+			if not cur.is_empty() and not (cur.lines as Array).is_empty():
+				groups.append(cur)
+			cur = {}
+		if e.type == "tag" and is_compound_tag(str(e.name)):
+			cur = {"tag": i, "lines": [], "count": compound_count(raw.substr(raw.find("]") + 1) if raw.contains("]") else "")}
+		elif e.type == "exercise" and not cur.is_empty():
+			cur.lines.append(i)
+		out.append(e)
+	if not cur.is_empty() and not (cur.lines as Array).is_empty():
+		groups.append(cur)
+	for g in groups:
+		_apply_compound(out, g)
+	return out
+
+
+static func _apply_compound(out: Array, g: Dictionary) -> void:
+	var tag: Dictionary = out[g.tag]
+	var members: Array = g.lines
+	var count: Dictionary = g.count
+	tag["compound"] = true
+	tag["members"] = members
+	tag["transition_s"] = int(count.transition_s) if int(count.transition_s) >= 0 else TRANSITION_S
+	var sets: Array = count.sets
+	tag["counted"] = not sets.is_empty()
+	if sets.is_empty():
+		return
+	var chains := 0
+	for s in sets:
+		chains += int(s.v)
+	tag["chain_sets"] = sets
+	tag["chains"] = chains
+	tag["set_count"] = sets.size()
+	if int(count.rest_s) > 0:
+		tag["rest_s"] = int(count.rest_s)
+		var last: Dictionary = out[members[members.size() - 1]]
+		if int(last.get("rest_s", -1)) <= 0:
+			last["rest_s"] = int(count.rest_s)
+	var chain_s := float(tag.transition_s) * maxi(0, members.size() - 1)
+	var eq := 0.0
+	var reps := 0
+	var held := 0
+	for l in members:
+		var e: Dictionary = out[l]
+		if (e.sets as Array).is_empty():
+			continue
+		var one: Array = e.sets
+		for x in one:
+			chain_s += bout_seconds(e, int(x.v))
+		var per_chain := int(e.total)
+		var bouts: Array = []
+		for s in sets:
+			for c in int(s.v):
+				for k in one.size():
+					var b: Dictionary = one[k].duplicate()
+					b["fail"] = bool(b.get("fail", false)) or (bool(s.fail) and c == int(s.v) - 1 and k == one.size() - 1)
+					b["set_start"] = c == 0 and k == 0
+					bouts.append(b)
+		e["per_chain"] = per_chain
+		e["chains"] = chains
+		e["sets"] = bouts
+		e["total"] = per_chain * chains
+		e["hard_sets"] = sets.size()
+		e["set_count"] = 0   # (the tag counts the compound's sets once)
+		e["in_compound"] = true
+		e["shown"] = "%s × %d chain%s" % [str(e.numbers), chains, "" if chains == 1 else "s"]
+		if not bool(e.get("planned", false)):
+			eq += rep_eq(e)
+			held += held_seconds(e)
+			if e.unit != "s":
+				reps += int(e.total) * (2 if bool(e.per_side) else 1)
+	var set_s: Array = []
+	var total_s := 0.0
+	for s in sets:
+		var t := int(s.v) * chain_s + maxi(0, int(s.v) - 1) * float(tag.transition_s)
+		set_s.append(t)
+		total_s += t
+	tag["chain_s"] = chain_s
+	tag["set_s"] = set_s
+	tag["total_s"] = total_s
+	tag["longest_s"] = set_s.max()
+	tag["rep_eq"] = eq
+	tag["reps"] = reps
+	tag["held"] = held
+
+
+## Page totals from parse_page(): {exercises, sets, reps, seconds (held), rep_eq, compounds,
+## chains, load_s, longest_s (estimates; only when the page has a counted compound)}.
+static func page_totals(info: Array) -> Dictionary:
+	var t := {"exercises": 0, "sets": 0, "reps": 0, "seconds": 0, "rep_eq": 0.0, "compounds": 0, "chains": 0,
+		"load_s": 0.0, "longest_s": 0.0}
+	var keys := {}
+	for e in info:
+		if bool(e.get("planned", false)):
+			continue
+		if e.get("type", "") == "tag" and bool(e.get("counted", false)):
+			t.compounds += 1
+			t.chains += int(e.chains)
+			t.sets += int(e.set_count)
+			t.load_s += float(e.total_s)
+			t.longest_s = maxf(t.longest_s, float(e.longest_s))
+			continue
+		if e.get("type", "") != "exercise" or (e.sets as Array).is_empty():
+			continue
+		keys[e.key] = true
+		t.sets += int(e.set_count)
+		t.seconds += held_seconds(e)
+		t.rep_eq += rep_eq(e)
+		if e.unit != "s":
+			t.reps += int(e.total) * (2 if e.per_side else 1)
+		if not bool(e.get("in_compound", false)):
+			for s in e.sets:
+				var b := bout_seconds(e, int(s.v))
+				t.load_s += b
+				t.longest_s = maxf(t.longest_s, b)
+	t.exercises = keys.size()
+	if t.compounds == 0:
+		t.load_s = 0.0
+		t.longest_s = 0.0
+	return t
 
 
 ## Margin text for a line's total: "36", "50 s", "24/side", "36 · +10kg", "5 · +28kg · 16s hold".

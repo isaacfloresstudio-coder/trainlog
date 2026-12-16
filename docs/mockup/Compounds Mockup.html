@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TrainLog: compounds, rep-equivalents and reference</title>
+<style>
+@font-face{font-family:px;src:url(fonts/PressStart2P-Regular.ttf)}
+@font-face{font-family:ah;src:url(fonts/AtkinsonHyperlegible-Regular.ttf)}
+:root{--ink:#211810;--text:#49382f;--muted:#755445;--paper:#f0dfb5;--hi:#f6e6bb;--card:#ead7a5;--border:#c49a58;--wood:#68452f;--shade:#4a3122;--dark:#38272a;--menu:#2f2124;--gold:#d2a35e;--goldl:#f4d58a;--onwood:#f7e5ae;--plum:#8c3b5e;--est:#3d5a80;--warn:#a0372e}
+*{box-sizing:border-box}
+body{margin:0;background:#1a1311;font-family:ah,sans-serif;color:var(--text);padding:20px 24px 40px}
+h1{font:14px px;color:var(--goldl);margin:0 0 8px}
+.sub{color:#cdb48a;font-size:15px;margin:0 0 14px;max-width:980px;line-height:1.45}
+.tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{font:9px px;padding:10px 12px;border:2px solid var(--ink);box-shadow:2px 2px 0 #000;background:var(--shade);color:var(--onwood);cursor:pointer}
+.tabs button.on{background:var(--gold);color:var(--ink)}
+.app{width:1240px;background:var(--menu);border:2px solid var(--ink);box-shadow:4px 4px 0 #000}
+.top{background:var(--wood);border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:12px;padding:9px 12px}
+.logo{font:14px px;color:var(--goldl);background:var(--shade);border:2px solid var(--ink);padding:7px 10px}
+.crumb{font:8px px;color:var(--goldl)}
+.sp{flex:1}
+.btn{font:8px px;padding:9px 11px;border:2px solid var(--ink);background:var(--shade);color:var(--onwood);white-space:nowrap}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.timer{font:8px px;color:var(--ink);background:var(--goldl);border:2px solid var(--ink);padding:9px 10px}
+.body{display:flex;height:640px}
+.side{width:200px;padding:12px 8px;color:var(--onwood);font-size:15px;border-right:2px solid var(--ink)}
+.side .h{font:7px px;color:var(--goldl);margin:4px 6px 10px}
+.side .it{padding:6px 8px}
+.side .pg{padding:6px 8px 6px 24px;color:#e8d3a2;font-size:14px}
+.side .pg.on{background:var(--gold);color:var(--ink);border:2px solid var(--ink)}
+.page{flex:1;margin:14px;background:var(--paper);border:2px solid var(--ink);display:flex;flex-direction:column}
+.page h2{font:15px px;color:var(--ink);margin:18px 18px 10px}
+.lines{flex:1}
+.ln{display:grid;grid-template-columns:150px 12px 1fr 118px;align-items:center;min-height:40px;border-bottom:1px solid #dcc58f;font-size:19px;cursor:pointer}
+.ln:hover{background:var(--hi)}
+.ln.cur{background:#f3dfa8}
+.ln .g{font-size:13px;color:var(--muted);text-align:right;padding-right:20px;line-height:1.25}
+.ln .g b{color:var(--plum);font-weight:normal}
+.ln .g i{font-style:normal;color:var(--est)}
+.ln .m{align-self:stretch;border-left:2px solid rgba(200,69,58,.5);position:relative}
+.ln .tx{padding-left:6px;white-space:nowrap;color:var(--text)}
+.ln .tag{color:var(--plum)}
+.ln .cnt{color:var(--plum);font-weight:bold}
+.ln .r{font-size:13px;text-align:right;padding-right:12px;color:var(--plum)}
+.ln .r.warn{color:var(--warn)}
+.br{position:absolute;left:-12px;top:6px;bottom:6px;width:8px;border:3px solid var(--plum);border-right:0}
+.br.mid{top:0;bottom:0;border-top:0;border-bottom:0}.br.first{bottom:0;border-bottom:0}.br.last{top:0;border-top:0}
+.foot{border-top:2px solid var(--gold);padding:10px 18px;font-size:15px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.foot .est{color:var(--est)}
+.foot .saved{margin-left:auto;font:7px px;color:#637947}
+.panel{width:330px;margin:14px 14px 14px 0;background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column;overflow:auto}
+.ptabs{display:flex;border-bottom:2px solid var(--ink)}
+.ptabs span{flex:1;text-align:center;font:7px px;padding:10px 4px;color:var(--muted);cursor:pointer}
+.ptabs span.on{background:var(--gold);color:var(--ink)}
+.pbody{padding:12px 14px;font-size:14px;line-height:1.45}
+.pbody .k{font:7px px;color:var(--muted);margin:12px 0 5px}
+.pbody .k:first-child{margin-top:2px}
+.pbody .name{font-size:18px;color:var(--ink)}
+.pbody .small{font-size:12.5px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:118px 1fr;gap:6px;align-items:center;font-size:12.5px;margin:2px 0}
+.bar div{height:8px;background:var(--plum)}
+.bar.t div{background:var(--est)}
+.code{font-family:Consolas,monospace;font-size:12px;overflow-x:auto;background:var(--paper);border:1px solid var(--border);padding:6px 8px;white-space:pre;margin:4px 0}
+.eq{font-size:13px;margin:2px 0}
+.eq b{color:var(--ink)}
+.notes{width:1240px;margin-top:16px;color:#e8d3a2;font-size:14.5px;line-height:1.5;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.notes h3{font:8px px;color:var(--goldl);margin:6px 0}
+.notes p{margin:0}
+.k2{color:#9fb6d8}
+.pbody .k2{color:var(--est)}
+</style></head>
+<body>
+<h1>TRAINLOG · COMPOUNDS MOCKUP</h1>
+<p class="sub">Your Dec 16 page in the new notation. Click any line to see the reference panel for it. Blue numbers are estimates (rep tempo and transitions); everything else comes straight from what you wrote. Holds count as <b>1 rep per 2 s</b>, and holds under 2 s don't count.</p>
+<div class="tabs" id="tabs"></div>
+<div class="app">
+  <div class="top"><span class="logo">TRAINLOG</span><span class="crumb">/ SHELF / TRAINING / WEDNESDAY, DECEMBER 16, 2026</span><span class="sp"></span><span class="btn">FIND  CTRL+K</span><span class="btn gold">LAST TIME</span><span class="timer">REST 2:00</span><span class="btn">...</span></div>
+  <div class="body">
+    <div class="side"><div class="h">BOOKS</div><div class="it">■ Training</div><div class="pg on">Wed, Dec 16</div><div class="pg">Sun, Dec 13</div><div class="pg">Sat, Dec 12</div><div class="pg">Fri, Dec 11</div><div class="it">■ Notes</div><div class="it">■ Progress</div></div>
+    <div class="page"><h2>WEDNESDAY, DECEMBER 16, 2026</h2><div class="lines" id="lines"></div><div class="foot" id="foot"></div></div>
+    <div class="panel"><div class="ptabs"><span id="tLast">LAST TIME</span><span id="tRef" class="on">REFERENCE  CTRL+E</span></div><div class="pbody" id="pbody"></div></div>
+  </div>
+</div>
+<div class="notes">
+  <div><h3>MARGIN</h3><p>The tag line counts <b>sets · chains</b> (5 · 5 here), not 15 sets. Each exercise line shows its own totals for the whole compound, so the muscle-up's history gets 5 reps, not 1.</p></div>
+  <div><h3>REP-EQUIVALENTS (YOUR RULE)</h3><p>1 rep = 2 s of hold. A hold under 2 s isn't a valid hold and adds nothing. Paused reps count both: the rep, plus the pause as hold time. It's a way to put holds and reps on one scale, not a claim that they load you equally.</p></div>
+  <div><h3>TIME UNDER LOAD</h3><p>Written holds (measured) + reps × tempo (estimate, from the catalogue, ~3 s) + 2 s per switch between exercises (estimate). Override per compound: <code>[Compound] 5x1 · 3s transitions</code>.</p></div>
+  <div><h3>LONGEST CONTINUOUS LOAD</h3><p>One set from first grip to letting go: the number to watch for tendons. Shown beside the totals, no invented multiplier.</p></div>
+</div>
+<script>
+const EX={
+ mu:{name:"Strict Ring Muscle-Up",wrote:"Muscle-up",match:"alias “muscle-up”",type:"Reps",muscles:[["Latissimus dorsi",.9],["Pectoralis major",.85],["Triceps",.85],["Biceps",.8]],tendons:[["Distal biceps",.55],["Distal triceps",.55],["Rotator cuff",.5]],ev:"Muscle-up EMG separates the pull and push phases; whole-rep estimate, not tendon-calibrated.",rel:"Muscle-Up Transition Drill · Assisted Muscle-Up Transition",write:["Muscle-up 5x1","[Compound] 5x1\nMuscle-up 1"],hist:"First time logged."},
+ lsit:{name:"Turned-Out L-Sit",wrote:"L-sit RTO support",match:"“RTO” = rings turned out",type:"Hold (seconds)",muscles:[["Hip flexors",1],["Rectus abdominis",.85],["Triceps",.6],["Quadriceps",.5]],tendons:[["Distal triceps",.4],["Rotator cuff",.4],["Common flexor",.35]],ev:"Anatomical inference; the weights aren't validated.",rel:"Tucked Support L-Sit · Ring L-Sit · Hanging L-Sit",write:["Turned-out L-sit 3x10s","[Compound] 5x1\nL-sit RTO support 5s","Holds count from 2 s (1 rep per 2 s)."],hist:"First time logged."},
+ dip:{name:"Bulgarian Ring Dip",wrote:"Bulgarian ring dip",match:"exact name",type:"Reps (+ pause)",muscles:[["Pectoralis major",1],["Triceps",1],["Anterior deltoid",.8],["Biceps",.45]],tendons:[["Pectoralis",.85],["Distal triceps",.8],["Biceps long head",.65]],ev:"Ring-dip study (ring vs bar vs bench); Bulgarian width adds pec and biceps-long-head stretch. Weights are ordinal.",rel:"Ring Dip · Turned-Out Ring Dip",write:["Bulgarian ring dip 3x5","Bulgarian ring dip 1 (5s hold)  ← pause at the bottom"],hist:"Last time Sat, Dec 12: 3x6. Best: 8 reps."},
+ pu:{name:"Ring Pull-up",wrote:"Pull-up",match:"alias “pull-up”",type:"Reps",muscles:[["Latissimus dorsi",1],["Biceps",.75],["Lower trapezius",.6]],tendons:[["Distal biceps",.6],["Common flexor",.45]],ev:"Vertical-pull EMG literature; weights ordinal.",rel:"Ring Chin-up · Ring Row",write:["Pull-up 4x8"],hist:"Last time Fri, Dec 11: 4x8."},
+ rdip:{name:"Ring Dip",wrote:"Ring dip",match:"exact name",type:"Reps",muscles:[["Triceps",1],["Pectoralis major",.9],["Anterior deltoid",.7]],tendons:[["Distal triceps",.8],["Pectoralis",.7],["Rotator cuff",.55]],ev:"Ring-dip study (ring vs bar vs bench); weights ordinal.",rel:"Bulgarian Ring Dip · Turned-Out Ring Dip",write:["Ring dip 3x10"],hist:"Last time Sat, Dec 12: 3x10."}
+};
+const tagCalc=(sets,chains,extra)=>({g:`<b>${sets} sets · ${chains} chains</b>`,r:extra||""});
+const STATES={
+ page:{label:"YOUR WORKOUT",lines:[
+  {t:'<span class="tag">[Compound]</span> <span class="cnt">5x1</span>',...tagCalc(5,5,"set ≈ 20 s"),tag:1},
+  {t:"Muscle-up 1",g:"5 reps<br><i>= 5 rep-eq</i>",ex:"mu",r:"new",br:"first"},
+  {t:"L-sit RTO support 5s",g:"25 s held<br><i>= 12.5 rep-eq</i>",ex:"lsit",r:"new",br:"mid"},
+  {t:"Bulgarian ring dip 1 (5s hold)",g:"5 reps · 25 s held<br><i>= 17.5 rep-eq</i>",ex:"dip",r:"▼ -7",br:"last"},
+  {t:""},{t:""},{t:""}],
+  foot:'1 compound · 5 sets · 5 chains · 10 reps · 50 s held · <b>35 rep-eq</b> · <span class="est">≈100 s under load · longest ≈20 s</span>',cur:2},
+ big:{label:"BIGGER CHAIN (3x3)",lines:[
+  {t:'<span class="tag">[Compound]</span> <span class="cnt">3x3</span>',...tagCalc(3,9,"set ≈ 61 s"),tag:1},
+  {t:"Pull-up 2",g:"18 reps",ex:"pu",r:"",br:"first"},
+  {t:"Muscle-up 1",g:"9 reps",ex:"mu",r:"",br:"mid"},
+  {t:"Ring dip 2",g:"18 reps",ex:"rdip",r:"",br:"last"},
+  {t:""},{t:""},{t:""}],
+  foot:'1 compound · 3 sets · 9 chains · 45 reps · <b>45 rep-eq</b> · <span class="est">≈183 s under load · longest ≈61 s</span>',cur:1},
+ after:{label:"COUNT WRITTEN AFTER",lines:[
+  {t:'<span class="tag">[Compound]</span>',...tagCalc(5,5,"set ≈ 20 s"),tag:1},
+  {t:"Muscle-up 1",g:"5 reps<br><i>= 5 rep-eq</i>",ex:"mu",r:"new",br:"first"},
+  {t:"L-sit RTO support 5s",g:"25 s held<br><i>= 12.5 rep-eq</i>",ex:"lsit",r:"new",br:"mid"},
+  {t:"Bulgarian ring dip 1 (5s hold)",g:"5 reps · 25 s held<br><i>= 17.5 rep-eq</i>",ex:"dip",r:"▼ -7",br:"mid"},
+  {t:'<span class="cnt">5x1</span>',g:"<b>↑ count for the compound</b>",r:"",br:"last"},
+  {t:""},{t:""}],
+  foot:'Same page as “Your workout”, logged after the fact: 35 rep-eq · <span class="est">≈100 s under load</span>',cur:5},
+ short:{label:"HOLD UNDER 2 S",lines:[
+  {t:'<span class="tag">[Compound]</span> <span class="cnt">5x1</span>',...tagCalc(5,5),tag:1},
+  {t:"Muscle-up 1",g:"5 reps<br><i>= 5 rep-eq</i>",ex:"mu",r:"",br:"first"},
+  {t:"L-sit RTO support 1s",g:"<span style='color:var(--warn)'>5 s held<br>not counted</span>",ex:"lsit",r:"under 2 s",warn:1,br:"last"},
+  {t:""},{t:""},{t:""},{t:""}],
+  foot:'1 compound · 5 sets · 5 reps · <b>5 rep-eq</b> · holds under 2 s aren’t valid holds and add nothing',cur:2}
+};
+let state="page",cur=2,ptab="ref";
+const $=id=>document.getElementById(id);
+function bars(list,cls){return list.map(([n,v])=>`<div class="bar ${cls}"><span>${n}</span><div style="width:${v*100}%"></div></div>`).join("")}
+function panel(){
+  $("tLast").className=ptab=="last"?"on":"";$("tRef").className=ptab=="ref"?"on":"";
+  const L=STATES[state].lines[cur]; let h="";
+  if(ptab=="last"){const e=L&&L.ex?EX[L.ex]:null;h=e?`<div class="k">LAST TIME</div><div class="name">${e.name}</div><p>${e.hist}</p>`:`<div class="k">LAST TIME</div><p class="small">Put the cursor on an exercise.</p>`}
+  else if(L&&L.tag){const s=STATES[state];h=`<div class="k">THIS COMPOUND</div><div class="name">${state=="big"?"3 sets of 3 chains":"5 sets of 1 chain"}</div>
+   <div class="k">ONE CHAIN</div>${state=="big"?`<div class="eq">Reps: 2 + 1 + 2 = <b>5</b></div><div class="eq">Rep-eq: <b>5</b></div><div class="eq k2">Time: 5 reps × 3 s + 2 switches × 2 s ≈ 19 s</div><div class="eq k2">One set: 3 chains + 2 resets ≈ 61 s</div>`:`<div class="eq">Reps: 1 + 1 = <b>2</b> · held: 5 + 5 = <b>10 s</b></div><div class="eq">Rep-eq: 2 + 10 s ÷ 2 = <b>7</b> (×5 = 35)</div><div class="eq k2">Time: 10 s held + 2 reps × 3 s + 2 switches × 2 s ≈ 20 s</div>`}
+   <div class="k">HOW TO WRITE IT</div><div class="code">[Compound] 5x1        5 sets of 1 chain
+[Compound] 3x3        3 sets of 3 chains
+[Compound] 3, 3, 2f   per-set counts
+[Compound] 4x2 rest 3:00
+[Compound] 5x1 · 3s transitions</div><p class="small">Or leave the tag bare and write the count on the line after the group.</p>`}
+  else if(L&&L.ex){const e=EX[L.ex];h=`<div class="k">MATCHED</div><div class="name">${e.name}</div><div class="small">You wrote “${e.wrote}” (${e.match}) · ${e.type}</div>
+   <div class="k">MUSCLES</div>${bars(e.muscles,"")}<div class="k">TENDONS</div>${bars(e.tendons,"t")}<div class="small" style="margin-top:6px">${e.ev}</div>
+   <div class="k">RELATED</div><div>${e.rel}</div><div class="k">HOW TO WRITE IT</div>${e.write.map(w=>w.includes("\n")||w.length<40&&!w.endsWith(".")?`<div class="code">${w}</div>`:`<div class="small">${w}</div>`).join("")}
+   <div class="k">YOUR HISTORY</div><div>${e.hist}</div>`}
+  else h=`<div class="k">REFERENCE</div><p class="small">Put the cursor on an exercise or a [Compound] tag.</p>`;
+  $("pbody").innerHTML=h;
+}
+function render(){
+  const s=STATES[state];
+  $("tabs").innerHTML=Object.entries(STATES).map(([k,v])=>`<button class="${k==state?"on":""}" data-k="${k}">${v.label}</button>`).join("");
+  $("lines").innerHTML=s.lines.map((l,i)=>`<div class="ln ${i==cur?"cur":""}" data-i="${i}"><div class="g">${l.g||""}</div><div class="m">${l.br?`<span class="br ${l.br}"></span>`:""}</div><div class="tx">${l.t}</div><div class="r ${l.warn?"warn":""}">${l.r||""}</div></div>`).join("");
+  $("foot").innerHTML=s.foot+'<span class="saved">SAVED</span>';
+  panel();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){state=b.dataset.k;cur=STATES[state].cur;render()}
+ const l=e.target.closest(".ln");if(l){cur=+l.dataset.i;render()}
+ if(e.target.id=="tLast"){ptab="last";panel()} if(e.target.id=="tRef"){ptab="ref";panel()}});
+const q=new URLSearchParams(location.search);if(q.get("s")){state=q.get("s");cur=+(q.get("c")??STATES[state].cur)}
+render();
+</script>
+</body></html>

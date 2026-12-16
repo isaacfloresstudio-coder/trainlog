@@ -163,9 +163,24 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		else:
 			side.custom_minimum_size.x = 300
 			main.add_child(side)
+		var side_col := LogUI.vbox(10)
+		side.add_child(side_col)
+		var tabs := LogUI.hbox(6)
+		for tb in [["last", "LAST TIME", "SideTabLast", "The last times you did this exercise (Ctrl+R hides the panel)"],
+				["ref", "REFERENCE", "SideTabRef", "What TrainLog reads on this line: muscles, tendons, how to write it (Ctrl+E)"]]:
+			var b := LogUI.button(str(tb[1]), "gold" if app.side_tab == tb[0] else "dark")
+			b.name = str(tb[2])
+			b.tooltip_text = str(tb[3])
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.custom_minimum_size.x = 0
+			var which: String = tb[0]
+			b.pressed.connect(func(): app.set_side_tab(which))
+			tabs.add_child(b)
+		side_col.add_child(tabs)
 		var scroll := ScrollContainer.new()
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		side.add_child(scroll)
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		side_col.add_child(scroll)
 		app.last_box = LogUI.vbox(8)
 		app.last_box.name = "LastBox"
 		app.last_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -278,11 +293,23 @@ static func _refresh_status(app: LogApp) -> void:
 		app.status_label.text = "%d word%s" % [words, "" if words == 1 else "s"]
 		return
 	var t := app.editor.totals()
-	var parts: PackedStringArray = ["%d exercise%s" % [t.exercises, "" if t.exercises == 1 else "s"], "%d set%s" % [t.sets, "" if t.sets == 1 else "s"]]
+	var parts: PackedStringArray = []
+	if t.compounds > 0:   # (then the compounds say more than the exercise count)
+		parts.append("%d compound%s" % [t.compounds, "" if t.compounds == 1 else "s"])
+	else:
+		parts.append("%d exercise%s" % [t.exercises, "" if t.exercises == 1 else "s"])
+	parts.append("%d set%s" % [t.sets, "" if t.sets == 1 else "s"])
+	if t.chains > 0:
+		parts.append("%d chain%s" % [t.chains, "" if t.chains == 1 else "s"])
 	if t.reps > 0:
 		parts.append("%d reps" % t.reps)
 	if t.seconds > 0:
 		parts.append("%s held" % LogParse.format_time(t.seconds))
+		parts.append("%s rep-eq" % LogParse.fmt_eq(t.rep_eq))
+	if t.load_s > 0.0:
+		parts.append("≈%s under load" % LogParse.format_time(roundi(t.load_s)))
+	app.status_label.tooltip_text = ("Longest continuous set ≈%s.\n" % LogParse.format_time(roundi(t.longest_s)) if t.load_s > 0.0 else "") + "Rep-eq: reps + seconds held ÷ %d (holds under %d s don't count).\nUnder load: holds as written + about %d s a rep + %d s per switch in a compound - an estimate." % [
+		int(LogParse.HOLD_S_PER_REP), LogParse.HOLD_MIN_S, int(LogParse.REP_TEMPO_S), LogParse.TRANSITION_S]
 	var planned := app.editor.planned_left().size()
 	if planned > 0:
 		parts.append("%d planned" % planned)
@@ -295,9 +322,12 @@ static func _refresh_last(app: LogApp) -> void:
 	var box := app.last_box
 	if box == null or app.editor == null or not is_instance_valid(box):
 		return
+	if app.side_tab == "ref":
+		LogReference.refresh(app, box)
+		return
 	var e := app.editor.current_exercise()
 	var key := str(e.get("key", ""))
-	var sig := key + "|" + str(app.index._scanned_ms)
+	var sig := "last|" + key + "|" + str(app.index._scanned_ms)
 	if box.has_meta("sig") and box.get_meta("sig") == sig:
 		return
 	box.set_meta("sig", sig)
@@ -324,7 +354,7 @@ static func _refresh_last(app: LogApp) -> void:
 		var row := LogUI.hbox(8)
 		row.name = "LastRow%d" % (box.get_child_count())
 		row.add_child(LogUI.label(LogJournal.short_date(str(s.date)), 14, LogUI.MUTED))
-		var n := LogUI.label(str(s.numbers), 14, LogUI.TEXT)
+		var n := LogUI.label(str(s.get("shown", s.numbers)), 14, LogUI.TEXT)
 		n.clip_text = true
 		n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
