@@ -144,7 +144,7 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 				share = float(prof.get("bodyweight_fraction", 1.0))
 			# a shorter lever loads the same tissues less (tuck planche 0.31 of a full one's shoulder
 			# moment). Muscles: it lowers the effective load in the core's index (which grows with its
-			# square root, as for added weight). Tendons (Isaac's call): linear, because tendon force
+			# square root, as for added weight). Tendons: linear, because tendon force
 			# follows the joint moment - tendon points are the full rung's times the factor.
 			# Hard-set counts don't change (a hard set is a hard set for you).
 			var lever := float(entry.get("load_factor", 1.0))

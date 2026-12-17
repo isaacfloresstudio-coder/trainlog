@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## The audited push/press progression (data/exercises.json, written by tools/apply_audit.py from the
-## audit Isaac approved): every rung resolves, prerequisites exist and never loop, steps are in order,
+## approved audit): every rung resolves, prerequisites exist and never loop, steps are in order,
 ## names people write find the new rungs, the load factor lowers load points but not hard sets, and
 ## REFERENCE shows rank, what to have first and what it leads to.
 
@@ -113,7 +113,7 @@ func run() -> void:
 	check(tuck.muscle_sets == full.muscle_sets, "hard sets are the same for tuck and full planche: %s vs %s" % [tuck.muscle_sets, full.muscle_sets])
 	var tk := float(tuck.tendon_load.get("biceps_long_head_tendon", 0.0))
 	var fl := float(full.tendon_load.get("biceps_long_head_tendon", 0.0))
-	# tendons: linear in the lever (Isaac's call); muscles: the core's square-root index
+	# tendons: linear in the lever (by design); muscles: the core's square-root index
 	var lf := float(by["Planche (Tuck)"].load_factor)
 	check(fl > 0.0 and absf(tk / fl - lf) < 0.01, "tuck planche tendon load %.2f × full: %.3f / %.3f" % [lf, tk, fl])
 	var mt := float(tuck.muscle_load.get("anterior_deltoid", 0.0))

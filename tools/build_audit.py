@@ -1,4 +1,4 @@
-"""Builds docs/audit/push_audit.html (the push/press audit sheet Isaac reviews row by row).
+"""Builds docs/audit/push_audit.html (the push/press audit sheet, reviewed row by row).
 
 Data below is the DRAFT: rungs, prerequisites, rank sources, external load, tissue profile.
 Every number has a grade: M = measured (study), Mo = model (tools/lever_model.py), I = inference,
@@ -135,7 +135,7 @@ fam("straight", "Cross, Maltese, Victorian", "Harder by arm angle (cross: model 
 ])
 
 
-# ------------------------------------------------------------------ PULL (draft for Isaac's review)
+# ------------------------------------------------------------------ PULL
 LV = {k: LM.lever(p)[0] for k, p in {"tuck": ("tuck", 0), "adv": ("adv_tuck", 0), "open": ("open_tuck", 0), "one": ("one_leg", 0),
                                      "str": ("straddle", 45), "half": ("half_lay", 0), "full": ("line", 0)}.items()}
 
@@ -209,7 +209,7 @@ fam("flrow", "Front lever rows", "A row from the lever position: needs the hold 
     ("Front Lever Row (Full)", "Front Lever Row (Full)", ["Front Lever (Full)", "Front Lever Row (Straddle)"], "OG L10", "", lv("full"), "Mo", "deLeva", "", "reference rung"),
 ], PULL)
 fam("crosspull", "Pulls into the cross and back lever", "Strength pulls between hang, back lever and cross (all FIG Element Group II). Overcoming Gravity shades the full back lever and the half-lay / one-leg front lever as recommended before cross work; the approved push ladder already needs the back lever for the full cross - proposal: add Front Lever (Half-Lay) too. No kinetics exist for a strength pull into the cross (only swings: Honma peaks at 120% BW on the cables).", [
-    ("Cross to Back Lever", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "OG L11", "FIG II.56 B", "-", "S", "FIG", "", "add; above the full cross (Isaac: each position held 2 s, so harder than the cross alone)"),
+    ("Cross to Back Lever", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "OG L11", "FIG II.56 B", "-", "S", "FIG", "", "add; above the full cross (each position is held 2 s, so harder than the cross alone)"),
     ("Straight-Arm Pull to Back Lever", None, ["Back Lever (Full)", "German Hang Pull-out"], "OG L14 ('Hang Pull to Back Lever')", "FIG II.51 C", "-", "S", "FIG", "", "add"),
     ("Hang Pull to Cross", None, ["Iron Cross (Full / 90°)", "Straight-Arm Pull to Back Lever"], "OG L13 ('Iron Cross Pullouts', interp.)", "FIG II.64 D", "-", "S", "FIG", "", "add"),
     ("Azarian", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "-", "FIG II.52 D", "slow roll backward from support to cross", "S", "FIG", "", "add"),
@@ -229,7 +229,7 @@ def tissue(cat_name):
     return txt, ("identical to: " + ", ".join(same[:4]) + (" +%d" % (len(same) - 4) if len(same) > 4 else "")) if same else ""
 
 
-APPROVED = "2026-12-17: Isaac approved every row and proposal as drafted (\"aligned with all\")"
+APPROVED = "Reviewed and approved 2026-12-17: every row and proposal as drafted"
 
 GRADE = {"M": ("MEASURED", "#5f7a3a"), "Mo": ("MODEL", "#3f6a8a"), "I": ("INFERENCE", "#c0853e"), "S": ("SOURCED RANK", "#68452f"), "-": ("NOTHING", "#a89878")}
 
@@ -261,7 +261,7 @@ def write_sheet(fams=None, out_name="push_audit.html", title="PUSH / PRESS", key
     print("wrote docs/audit/%s: %d rows in %d families" % (out_name, sum(len(f["rows"]) for f in out), len(out)))
 
 
-APPROVED_PULL = "2026-12-17: Isaac approved the pull sheet: front lever order as drafted (model), bar muscle-up after ring, cross to back lever above the full cross, and a half-lay front lever before the full cross"
+APPROVED_PULL = "Reviewed and approved 2026-12-17: front lever order as drafted (model), bar muscle-up after ring, cross to back lever above the full cross, and a half-lay front lever before the full cross"
 
 
 if __name__ == "__main__":
