@@ -70,13 +70,13 @@ NEW = {
     "Planche Push-up (Advanced Tuck)": {**R, "profile": "planche_push_up", "aliases": ["Advanced Tuck Planche Push-up"]},
     "Planche Push-up (Straddle)": {**R, "profile": "planche_push_up", "aliases": ["Straddle Planche Push-up"]},
     "Planche Push-up (Full)": {**R, "profile": "planche_push_up", "aliases": ["Full Planche Push-up", "Planche Push-up"]},
-    "L-Sit Ring Dip": {**R, "bw": 0.95, "profile": "ring_dip", "adjust": {"hip_flexors": 0.55, "rectus_abdominis": 0.5}, "aliases": ["L-Sit Dip", "L Dip"],
+    "L-Sit Ring Dip": {**R, "bw": 0.95, "profile": "ring_dip", "adjust": {"muscle_load": {"hip_flexors": 0.55, "rectus_abdominis": 0.5}}, "aliases": ["L-Sit Dip", "L Dip"],
                        "note": "Hip flexor / abs weights copied from the L-sit pull-up variation (inference)."},
     "Wide Ring Dip": {**R, "bw": 0.95, "profile": "ring_dip"},
     "RTO Ring Dip (90° + Lean)": {**R, "bw": 0.95, "profile": "ring_dip", "variation": "Ring Dip/RTO",
                                   "note": "Overcoming Gravity's 'RTO 90 + 30' ... '90 + 88' dips: write the forearm lean in a note."},
     "Weighted Dip": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "ring_dip",
-                     "adjust": {"latissimus_dorsi": 0.35, "biceps_brachii": 0.25}, "aliases": ["Weighted Dips"],
+                     "adjust": {"muscle_load": {"latissimus_dorsi": 0.35, "biceps_brachii": 0.25}}, "aliases": ["Weighted Dips"],
                      "note": "Bar dip with added weight: rank it by (body weight + added) / body weight."},
     "Korean Dip": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "ring_dip", "note": "No published ladder: unranked; profile is an inference."},
     "Impossible Dip": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "ring_dip",
@@ -130,7 +130,7 @@ NEW.update({
 # existing entries that get a correction from the audit
 FIX = {
     "Turned-Out Ring Dip": {"variation": "Ring Dip/RTO"},
-    "Bar Dip": {"adjust": {"pectoralis_major": 0.8, "latissimus_dorsi": 0.35, "biceps_brachii": 0.25},
+    "Bar Dip": {"adjust": {"muscle_load": {"pectoralis_major": 0.8, "latissimus_dorsi": 0.35, "biceps_brachii": 0.25}},
                 "note": "Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."},
 }
 LADDER = {"pushup": "Ring Push-ups", "dip": "Dips", "vertical": "Handstand Push-ups & Presses", "planche": "Planche", "straight": "Cross, Maltese & Victorian",
@@ -166,6 +166,8 @@ def main():
             e = {"name": n, **spec}
             d["exercises"].append(e)
             by[n] = e
+        else:
+            by[n].update(spec)   # re-running applies corrected specs too
     for n, fx in FIX.items():
         by[n].update(fx)
     rungs = 0

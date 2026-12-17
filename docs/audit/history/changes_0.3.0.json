@@ -1,0 +1,1092 @@
+{
+ "from": "0.2.0",
+ "to": "0.3.0",
+ "changes": [
+  {
+   "exercise": "Basic Ring Support",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 1,
+   "needs": [],
+   "reason": "100% BW (only contact) (lever model)"
+  },
+  {
+   "exercise": "RTO Support",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 2,
+   "needs": [
+    "Basic Ring Support"
+   ],
+   "reason": "variation Foundational Support/RTO Support; 100% BW (lever model)"
+  },
+  {
+   "exercise": "Wide RTO Support",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 1,
+   "needs": [
+    "RTO Support"
+   ],
+   "reason": "variation Foundational Support/Wide RTO Support; 100% BW (lever model)"
+  },
+  {
+   "exercise": "German Hang",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 1,
+   "needs": [
+    "Inverted Hang"
+   ],
+   "reason": ""
+  },
+  {
+   "exercise": "Skin the Cat",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 2,
+   "needs": [
+    "German Hang"
+   ],
+   "reason": ""
+  },
+  {
+   "exercise": "Ring Push-up",
+   "what": "placed on a ladder",
+   "ladder": "Ring Push-ups",
+   "step": 2,
+   "needs": [
+    "Push-up"
+   ],
+   "reason": "≈ floor push-up hand load (statics); EMG: triceps/serratus/core up on straps (measured); sources: Snarr, Calatayud"
+  },
+  {
+   "exercise": "Ring Dip",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 4,
+   "needs": [
+    "Basic Ring Support",
+    "Bar Dip"
+   ],
+   "reason": "ring vs bar: more pec, lats, biceps; less shoulder extension (61.7°) (measured); sources: McKenzie"
+  },
+  {
+   "exercise": "Turned-Out Ring Dip",
+   "what": "muscle",
+   "tissue": "biceps_brachii",
+   "from": 0.35,
+   "to": 0.5,
+   "reason": "variation Ring Dip/RTO"
+  },
+  {
+   "exercise": "Turned-Out Ring Dip",
+   "what": "tendon",
+   "tissue": "distal_biceps_tendon",
+   "from": 0.0,
+   "to": 0.55,
+   "reason": "variation Ring Dip/RTO"
+  },
+  {
+   "exercise": "Turned-Out Ring Dip",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 7,
+   "needs": [
+    "Ring Dip",
+    "RTO Support"
+   ],
+   "reason": "variation Ring Dip/RTO"
+  },
+  {
+   "exercise": "Bulgarian Ring Dip",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 9,
+   "needs": [
+    "Ring Dip"
+   ],
+   "reason": "variation Ring Dip/Bulgarian"
+  },
+  {
+   "exercise": "Ring Row",
+   "what": "placed on a ladder",
+   "ladder": "Rows",
+   "step": 1,
+   "needs": [],
+   "reason": "37 / 53 / 68 / 79% body mass at 30 / 45 / 60 / 75° from vertical (straight arms, TRX) (measured); sources: Melrose; Feet on the floor - the body is inclined, so only part of your weight is lifted"
+  },
+  {
+   "exercise": "Ring Row (Feet Elevated)",
+   "what": "placed on a ladder",
+   "ladder": "Rows",
+   "step": 2,
+   "needs": [
+    "Ring Row"
+   ],
+   "reason": "variation Ring Row/Feet-Elevated; 69-76% BW with the body horizontal, feet on the floor or in straps (measured); sources: Vural; Feet on a box or bench - closer to horizontal, more of your weight"
+  },
+  {
+   "exercise": "Front Lever Row (Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.31,
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva; Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Front Lever Row (Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Row",
+   "step": 1,
+   "needs": [
+    "Front Lever (Tuck)"
+   ],
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva; Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Front Lever Row (L-Sit)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Row",
+   "step": 2,
+   "needs": [
+    "Front Lever Row (Tuck)"
+   ],
+   "reason": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Front Lever Row (Advanced Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.67,
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva; Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Front Lever Row (Advanced Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Row",
+   "step": 3,
+   "needs": [
+    "Front Lever (Advanced Tuck)",
+    "Front Lever Row (L-Sit)"
+   ],
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva; Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Front Lever Row (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Row",
+   "step": 5,
+   "needs": [
+    "Front Lever (Full)",
+    "Front Lever Row (Straddle)"
+   ],
+   "reason": "model 4.05 N·m/kg (1.00 of full) (lever model); sources: deLeva; Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+  },
+  {
+   "exercise": "Ring Pull-up",
+   "what": "placed on a ladder",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "step": 3,
+   "needs": [
+    "Pull-up"
+   ],
+   "reason": "EMG: bar vs strap handles vs towel (straps, not rings) (measured); sources: Snarr17"
+  },
+  {
+   "exercise": "Strict Ring Muscle-Up",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 6,
+   "needs": [
+    "Assisted Muscle-Up Transition"
+   ],
+   "reason": "EMG ring vs bar (n=10, kipped; ratios to a manual test, not %MVIC) (measured); sources: Walker"
+  },
+  {
+   "exercise": "Front Lever (Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.31,
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever",
+   "step": 1,
+   "needs": [
+    "Inverted Hang",
+    "Ring Row"
+   ],
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Advanced Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.67,
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Advanced Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever",
+   "step": 2,
+   "needs": [
+    "Front Lever (Tuck)"
+   ],
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Open Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.84,
+   "reason": "model 3.40 N·m/kg (0.84 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Open Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever",
+   "step": 4,
+   "needs": [
+    "Front Lever (One Leg)"
+   ],
+   "reason": "model 3.40 N·m/kg (0.84 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Straddle)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.91,
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva, FIGage"
+  },
+  {
+   "exercise": "Front Lever (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever",
+   "step": 5,
+   "needs": [
+    "Front Lever (Open Tuck)"
+   ],
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva, FIGage"
+  },
+  {
+   "exercise": "Front Lever (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever",
+   "step": 7,
+   "needs": [
+    "Front Lever (Half-Lay)"
+   ],
+   "reason": "model 4.05 N·m/kg (1.00 of full) (lever model); sources: deLeva, FIG"
+  },
+  {
+   "exercise": "Front Lever Raise (Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.31,
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Raises",
+   "step": 1,
+   "needs": [
+    "Front Lever (Tuck)"
+   ],
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Advanced Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.67,
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Advanced Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Raises",
+   "step": 2,
+   "needs": [
+    "Front Lever (Advanced Tuck)",
+    "Front Lever Raise (Tuck)"
+   ],
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Straddle)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.91,
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Raises",
+   "step": 3,
+   "needs": [
+    "Front Lever (Straddle)",
+    "Front Lever Raise (Advanced Tuck)"
+   ],
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever Raise (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Front Lever Raises",
+   "step": 4,
+   "needs": [
+    "Front Lever (Full)",
+    "Front Lever Raise (Straddle)"
+   ],
+   "reason": "model 4.05 N·m/kg (1.00 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever (Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.31,
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever (Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 3,
+   "needs": [
+    "Skin the Cat"
+   ],
+   "reason": "model 1.26 N·m/kg (0.31 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever (Advanced Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.67,
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever (Advanced Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 4,
+   "needs": [
+    "Back Lever (Tuck)"
+   ],
+   "reason": "model 2.73 N·m/kg (0.67 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever (Straddle)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.91,
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva, FIGage"
+  },
+  {
+   "exercise": "Back Lever (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 5,
+   "needs": [
+    "Back Lever (Advanced Tuck)"
+   ],
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva, FIGage"
+  },
+  {
+   "exercise": "Back Lever (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Back Lever",
+   "step": 7,
+   "needs": [
+    "Back Lever (Half-Lay)"
+   ],
+   "reason": "model 4.05 N·m/kg (1.00 of full) (lever model); sources: deLeva, FIG"
+  },
+  {
+   "exercise": "Planche Lean",
+   "what": "placed on a ladder",
+   "ladder": "Planche",
+   "step": 1,
+   "needs": [
+    "RTO Support",
+    "Ring Push-up"
+   ],
+   "reason": "depends on lean; feet carry the rest (lever model)"
+  },
+  {
+   "exercise": "Planche (Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.31,
+   "reason": "model 1.26 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Planche",
+   "step": 2,
+   "needs": [
+    "Planche Lean",
+    "Ring L-Sit"
+   ],
+   "reason": "model 1.26 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Advanced Tuck)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.67,
+   "reason": "model 2.73 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Advanced Tuck)",
+   "what": "placed on a ladder",
+   "ladder": "Planche",
+   "step": 3,
+   "needs": [
+    "Planche (Tuck)"
+   ],
+   "reason": "model 2.73 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Straddle)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.91,
+   "reason": "model 3.69 N·m/kg (legs 45° each) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Planche",
+   "step": 4,
+   "needs": [
+    "Planche (Advanced Tuck)"
+   ],
+   "reason": "model 3.69 N·m/kg (legs 45° each) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Planche",
+   "step": 6,
+   "needs": [
+    "Planche (Half-Lay)"
+   ],
+   "reason": "model 4.05 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 45°)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.71,
+   "reason": "model 3.91 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 45°)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 2,
+   "needs": [
+    "Wide RTO Support",
+    "Ring Dip"
+   ],
+   "reason": "model 3.91 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 60°)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.87,
+   "reason": "model 4.79 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 60°)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 3,
+   "needs": [
+    "Iron Cross (Arms 45°)"
+   ],
+   "reason": "model 4.79 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 75°)",
+   "what": "load factor",
+   "from": 1.0,
+   "to": 0.97,
+   "reason": "model 5.35 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Arms 75°)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 4,
+   "needs": [
+    "Iron Cross (Arms 60°)"
+   ],
+   "reason": "model 5.35 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Iron Cross (Full / 90°)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 5,
+   "needs": [
+    "Iron Cross (Arms 75°)",
+    "Back Lever (Full)",
+    "Front Lever (Half-Lay)",
+    "Planche (Advanced Tuck)"
+   ],
+   "reason": "model 5.54 N·m/kg; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts) (measured); sources: Bernasconi, deLeva"
+  },
+  {
+   "exercise": "Chest-High False-Grip Pull",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 3,
+   "needs": [
+    "False Grip Pull-up"
+   ],
+   "reason": ""
+  },
+  {
+   "exercise": "Assisted Muscle-Up Transition",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 5,
+   "needs": [
+    "Muscle-Up Transition Drill"
+   ],
+   "reason": "sources: GymCan"
+  },
+  {
+   "exercise": "Strap-Assisted Handstand Push-Up",
+   "what": "placed on a ladder",
+   "ladder": "Handstand Push-ups & Presses",
+   "step": 6,
+   "needs": [
+    "Handstand Push-up",
+    "Feet-in-Straps Handstand"
+   ],
+   "reason": "≈100% BW (lever model)"
+  },
+  {
+   "exercise": "Muscle-Up Transition Drill",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 4,
+   "needs": [
+    "Chest-High False-Grip Pull",
+    "Ring Dip"
+   ],
+   "reason": ""
+  },
+  {
+   "exercise": "Bent-Arm Bent-Body Press",
+   "what": "placed on a ladder",
+   "ladder": "Handstand Push-ups & Presses",
+   "step": 8,
+   "needs": [
+    "Ring Dip",
+    "Shoulder Stand"
+   ],
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Ring False-Grip Hold",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 1,
+   "needs": [
+    "Active Ring Hang"
+   ],
+   "reason": "sources: NAIGC"
+  },
+  {
+   "exercise": "Maltese (Band-Assisted)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 7,
+   "needs": [
+    "Planche (Full)",
+    "Iron Cross (Full / 90°)"
+   ],
+   "reason": "assistance removes an unknown share (inference)"
+  },
+  {
+   "exercise": "Maltese (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 8,
+   "needs": [
+    "Maltese (Band-Assisted)"
+   ],
+   "reason": "shorter lever than full (model needs a straddle Maltese pose) (lever model)"
+  },
+  {
+   "exercise": "Maltese (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 9,
+   "needs": [
+    "Maltese (Straddle)"
+   ],
+   "reason": "model 5.54 N·m/kg net shoulder moment; Schärer: device force 63% / 94% BW (concentric / eccentric) (lever model); sources: Scharer, deLeva"
+  },
+  {
+   "exercise": "Victorian (Straddle)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 12,
+   "needs": [
+    "Back Lever (Full)",
+    "Maltese (Straddle)"
+   ],
+   "reason": "sources: OGs"
+  },
+  {
+   "exercise": "Victorian (Full)",
+   "what": "placed on a ladder",
+   "ladder": "Cross, Maltese & Victorian",
+   "step": 13,
+   "needs": [
+    "Victorian (Straddle)"
+   ],
+   "reason": "model 5.54 N·m/kg (as Maltese, moment in extension) (lever model); sources: FIG, deLeva"
+  },
+  {
+   "exercise": "Push-up",
+   "what": "placed on a ladder",
+   "ladder": "Ring Push-ups",
+   "step": 1,
+   "needs": [],
+   "reason": "67-69% BW static top; 64% peak (Ebben) (measured); sources: Suprak, Mier, Ebben"
+  },
+  {
+   "exercise": "Pike Push-up",
+   "what": "placed on a ladder",
+   "ladder": "Handstand Push-ups & Presses",
+   "step": 1,
+   "needs": [
+    "Push-up"
+   ],
+   "reason": "no force study (no evidence)"
+  },
+  {
+   "exercise": "Handstand Push-up",
+   "what": "placed on a ladder",
+   "ladder": "Handstand Push-ups & Presses",
+   "step": 3,
+   "needs": [
+    "Wall Headstand Push-up"
+   ],
+   "reason": "≈100% BW (lever model)"
+  },
+  {
+   "exercise": "Bar Dip",
+   "what": "muscle",
+   "tissue": "biceps_brachii",
+   "from": 0.35,
+   "to": 0.25,
+   "reason": "EMG vs bench/ring dips (raw mV) (measured); sources: McKenzie; Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."
+  },
+  {
+   "exercise": "Bar Dip",
+   "what": "muscle",
+   "tissue": "latissimus_dorsi",
+   "from": 0.45,
+   "to": 0.35,
+   "reason": "EMG vs bench/ring dips (raw mV) (measured); sources: McKenzie; Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."
+  },
+  {
+   "exercise": "Bar Dip",
+   "what": "muscle",
+   "tissue": "pectoralis_major",
+   "from": 0.9,
+   "to": 0.8,
+   "reason": "EMG vs bench/ring dips (raw mV) (measured); sources: McKenzie; Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."
+  },
+  {
+   "exercise": "Bar Dip",
+   "what": "placed on a ladder",
+   "ladder": "Dips",
+   "step": 3,
+   "needs": [
+    "Basic Ring Support"
+   ],
+   "reason": "EMG vs bench/ring dips (raw mV) (measured); sources: McKenzie; Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."
+  },
+  {
+   "exercise": "Pull-up",
+   "what": "placed on a ladder",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "step": 2,
+   "needs": [
+    "Chin-up",
+    "Ring Row"
+   ],
+   "reason": "peak 148% BW (pronated) (measured); sources: Emerson"
+  },
+  {
+   "exercise": "Chin-up",
+   "what": "placed on a ladder",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "step": 1,
+   "needs": [],
+   "reason": "100% BW at rest; peak 154% BW with acceleration (supinated) (measured); sources: Emerson"
+  },
+  {
+   "exercise": "False Grip Pull-up",
+   "what": "placed on a ladder",
+   "ladder": "Muscle-ups",
+   "step": 2,
+   "needs": [
+    "Ring False-Grip Hold",
+    "Ring Pull-up"
+   ],
+   "reason": "variation Ring Pull-up/False-Grip; sources: NAIGC"
+  },
+  {
+   "exercise": "RTO Ring Push-up",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "variation Ring Push-up/RTO; hand load as ring push-up (inference)"
+  },
+  {
+   "exercise": "Feet-Elevated Ring Push-up (30 cm)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "70% BW peak (Ebben, floor); model 78% static (measured); sources: Ebben; Hand load 0.70 BW measured on the floor at 30 cm (Ebben 2011, peak)."
+  },
+  {
+   "exercise": "Feet-Elevated Ring Push-up (60 cm)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "74% BW peak (Ebben); model 84% static (measured); sources: Ebben; Hand load 0.74 BW measured on the floor at 61 cm (Ebben 2011, peak)."
+  },
+  {
+   "exercise": "RTO Archer Ring Push-up",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "variation Ring Push-up/RTO"
+  },
+  {
+   "exercise": "RTO Pseudo-Planche Push-up (40°)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "variation Ring Push-up/Pseudo-Planche; model 1.65 N·m/kg at the top with hands 0.2 m back (84% BW on hands) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "RTO Pseudo-Planche Push-up (60°)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "variation Ring Push-up/Pseudo-Planche; longer lever than 40° (model needs the lean as input) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "RTO Maltese Push-up",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "variation Ring Push-up/Pseudo-Planche"
+  },
+  {
+   "exercise": "Bulgarian Ring Push-up",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "No published ladder: unranked."
+  },
+  {
+   "exercise": "Planche Push-up (Tuck)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "top = tuck planche: model 1.26 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche Push-up (Advanced Tuck)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "model 2.73 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche Push-up (Straddle)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "model 3.69 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche Push-up (Full)",
+   "what": "added",
+   "ladder": "Ring Push-ups",
+   "reason": "model 4.05 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "L-Sit Ring Dip",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "Hip flexor / abs weights copied from the L-sit pull-up variation (inference)."
+  },
+  {
+   "exercise": "Wide Ring Dip",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "RTO Ring Dip (90° + Lean)",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "variation Ring Dip/RTO; Overcoming Gravity's 'RTO 90 + 30' ... '90 + 88' dips: write the forearm lean in a note."
+  },
+  {
+   "exercise": "Weighted Dip",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "added load is the number written (measured); Bar dip with added weight: rank it by (body weight + added) / body weight."
+  },
+  {
+   "exercise": "Korean Dip",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "No published ladder: unranked; profile is an inference."
+  },
+  {
+   "exercise": "Impossible Dip",
+   "what": "added",
+   "ladder": "Dips",
+   "reason": "sources: OGs; Overcoming Gravity sheet stages: shoulder in front of the wrist (L4), behind the wrist (L7), above the elbow (L8), behind the elbow (L10). Profile is an inference."
+  },
+  {
+   "exercise": "Wall Headstand Push-up",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "≈100% BW on hands at the top (lever model)"
+  },
+  {
+   "exercise": "Freestanding Handstand Push-up",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "≈100% BW (lever model)"
+  },
+  {
+   "exercise": "Deficit Handstand Push-up",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "No published ladder: unranked."
+  },
+  {
+   "exercise": "Ring Handstand Push-up (Freestanding)",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "≈100% BW (lever model)"
+  },
+  {
+   "exercise": "Bent-Arm Straight-Body Press",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "90° Push-up",
+   "what": "added",
+   "ladder": "Handstand Push-ups & Presses",
+   "reason": "sources: blogs; Coaching sources only; prerequisites disputed. Profile is an inference."
+  },
+  {
+   "exercise": "Planche (Half-Lay)",
+   "what": "added",
+   "ladder": "Planche",
+   "reason": "model 3.77 N·m/kg (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Planche Press to Handstand",
+   "what": "added",
+   "ladder": "Planche",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Inverted Cross",
+   "what": "added",
+   "ladder": "Cross, Maltese & Victorian",
+   "reason": "model as cross (arms horizontal, body inverted) (lever model); sources: FIG"
+  },
+  {
+   "exercise": "Cross to Maltese",
+   "what": "added",
+   "ladder": "Cross, Maltese & Victorian",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Maltese Press to Handstand",
+   "what": "added",
+   "ladder": "Cross, Maltese & Victorian",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Maltese to Inverted Cross",
+   "what": "added",
+   "ladder": "Cross, Maltese & Victorian",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Wide Ring Row",
+   "what": "added",
+   "ladder": "Rows",
+   "reason": "variation Ring Row/Wide"
+  },
+  {
+   "exercise": "Archer Ring Row",
+   "what": "added",
+   "ladder": "Rows",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "One-Arm Ring Row",
+   "what": "added",
+   "ladder": "Rows",
+   "reason": "the whole row load on one arm (statics) (lever model)"
+  },
+  {
+   "exercise": "L-Sit Ring Pull-up",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "variation Ring Pull-up/L-Sit"
+  },
+  {
+   "exercise": "Wide Ring Pull-up",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "model: rotator cuff share of muscle stress 20% (wide) vs 25% (pronated) vs 30% (supinated) (lever model); sources: Urbanczyk"
+  },
+  {
+   "exercise": "Archer Ring Pull-up",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "Weighted Pull-up",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "1RM 1.5x body mass in 82 trained men; rank by (BW + added) / BW (measured); sources: MunozLopez; Rank it by (body weight + added) / body weight: Overcoming Gravity levels 1.18x (L4) to 2.1x (L11)."
+  },
+  {
+   "exercise": "One-Arm Chin-up (Eccentric)",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "One-Arm Chin-up",
+   "what": "added",
+   "ladder": "Pull-ups & One-Arm Chin-up",
+   "reason": "100% BW on one arm (statics); no study (lever model)"
+  },
+  {
+   "exercise": "Bar Muscle-up",
+   "what": "added",
+   "ladder": "Muscle-ups",
+   "reason": "EMG ring vs bar (measured); sources: Walker"
+  },
+  {
+   "exercise": "L-Sit Ring Muscle-up",
+   "what": "added",
+   "ladder": "Muscle-ups",
+   "reason": "variation Ring Muscle-up/L-Sit; sources: FIG"
+  },
+  {
+   "exercise": "Back Lever (Half-Lay)",
+   "what": "added",
+   "ladder": "Back Lever",
+   "reason": "model 3.77 N·m/kg (0.93 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Back Lever Pull-out",
+   "what": "added",
+   "ladder": "Back Lever",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "German Hang Pull-out",
+   "what": "added",
+   "ladder": "Back Lever",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "Bent-Arm Pull to Back Lever",
+   "what": "added",
+   "ladder": "Back Lever",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Handstand Lower to Back Lever",
+   "what": "added",
+   "ladder": "Back Lever",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Front Lever (One Leg)",
+   "what": "added",
+   "ladder": "Front Lever",
+   "reason": "model 3.12 N·m/kg (0.77 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever (Half-Lay)",
+   "what": "added",
+   "ladder": "Front Lever",
+   "reason": "model 3.77 N·m/kg (0.93 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Front Lever to Inverted Hang",
+   "what": "added",
+   "ladder": "Front Lever",
+   "reason": "new exercise"
+  },
+  {
+   "exercise": "Front Lever Row (Straddle)",
+   "what": "added",
+   "ladder": "Front Lever Row",
+   "reason": "model 3.69 N·m/kg (0.91 of full) (lever model); sources: deLeva"
+  },
+  {
+   "exercise": "Cross to Back Lever",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Straight-Arm Pull to Back Lever",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Hang Pull to Cross",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "sources: FIG"
+  },
+  {
+   "exercise": "Azarian",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "slow roll backward from support to cross (sourced rank); sources: FIG"
+  },
+  {
+   "exercise": "Nakayama",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "from back lever, pull to cross (sourced rank); sources: FIG"
+  },
+  {
+   "exercise": "Butterfly Mount",
+   "what": "added",
+   "ladder": "Cross & Back Lever Pulls",
+   "reason": "not a FIG element (sourced rank)"
+  }
+ ],
+ "method": ""
+}

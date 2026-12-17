@@ -42,6 +42,10 @@ func run() -> void:
 		var f := float(c.load_factor)
 		check(f > 0.0 and f <= 1.0, "%s load factor %s in (0, 1]" % [c.name, f])
 		check(str(c.evidence.get("grade", "")) in ["M", "Mo", "I", "S", "-"], "%s has an evidence grade" % c.name)
+	for c in cat:
+		for k in (c.get("adjust", {}) as Dictionary):
+			check(k in ["muscle_load", "tendon_load", "bodyweight_fraction"], "%s: adjust key '%s' is ignored by the core (use muscle_load / tendon_load)" % [c.name, k])
+	check(LogBody.adjusted(LogBody.profile("ring_dip"), by["Bar Dip"]).muscle_load.get("pectoralis_major", 0.0) == 0.8, "bar dip adjustment applied")
 	check(rungs == 113, "113 audited rungs (57 push + 56 pull): %d" % rungs)
 	check(ladders.keys().size() == 13, "13 ladders: %s" % [ladders.keys()])
 	for l in ladders:

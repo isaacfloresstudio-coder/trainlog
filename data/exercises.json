@@ -1845,9 +1845,11 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"pectoralis_major": 0.8,
-				"latissimus_dorsi": 0.35,
-				"biceps_brachii": 0.25
+				"muscle_load": {
+					"pectoralis_major": 0.8,
+					"latissimus_dorsi": 0.35,
+					"biceps_brachii": 0.25
+				}
 			},
 			"note": "Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1.",
 			"ladder": "Dips",
@@ -2898,8 +2900,10 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"hip_flexors": 0.55,
-				"rectus_abdominis": 0.5
+				"muscle_load": {
+					"hip_flexors": 0.55,
+					"rectus_abdominis": 0.5
+				}
 			},
 			"aliases": [
 				"L-Sit Dip",
@@ -2972,8 +2976,10 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"latissimus_dorsi": 0.35,
-				"biceps_brachii": 0.25
+				"muscle_load": {
+					"latissimus_dorsi": 0.35,
+					"biceps_brachii": 0.25
+				}
 			},
 			"aliases": [
 				"Weighted Dips"

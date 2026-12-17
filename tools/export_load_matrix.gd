@@ -15,7 +15,7 @@ func _init() -> void:
 			"measure": str(e.get("measure", "")), "profile": pid, "variation": str(e.get("variation", "")),
 			"aliases": e.get("aliases", []), "muscle": {}, "tendon": {}, "evidence": "", "sources": [], "movement": "",
 			"ladder": str(e.get("ladder", "")), "step": int(e.get("step", 0)), "rank": e.get("rank", {}), "needs": e.get("needs", []),
-			"load_factor": float(e.get("load_factor", 1.0)), "audit": e.get("evidence", {})}
+			"load_factor": float(e.get("load_factor", 1.0)), "audit": e.get("evidence", {}), "adjust_note": str(e.get("note", ""))}
 		if not pid.is_empty():
 			var p := LogBody.adjusted(LogBody.profile(pid), e)
 			for k in (p.get("muscle_load", {}) as Dictionary):
