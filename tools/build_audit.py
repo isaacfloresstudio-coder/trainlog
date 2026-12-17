@@ -42,14 +42,28 @@ SRC = {
     "Scharer": "Schärer C et al. (ring strength elements: required device force, regression model)",
     "deLeva": "de Leva P 1996. J Biomech 29(9):1223-1230 (segment parameters used by the lever model)",
     "blogs": "Coaching blogs/vendors only (Berg Movement, calisthenics.com, Coach Bachmann) - disagree",
+    "Melrose": "Melrose D, Dawes J 2015. Resistance characteristics of the TRX Suspension Training System at different angles. J Athl Enhancement 4(1) (kg tables read from secondary text)",
+    "Vural": "Vural F et al. 2023. Can different variations of suspension exercises provide adequate loads...? PLoS One 18(9):e0291608",
+    "Emerson": "Emerson T et al. 2014. Peak force during assisted and unassisted pull-ups. ISBS Proceedings 32:633-636",
+    "Snarr17": "Snarr RL et al. 2017. EMG of traditional, suspension device and towel pull-ups. J Hum Kinet 58:5-13",
+    "Urbanczyk": "Urbanczyk CA et al. 2020. Rotator cuff loading in three pull-up techniques (musculoskeletal model). Scand J Med Sci Sports 30(11):2205-14",
+    "Walker": "Walker CW et al. 2023. Muscle activity in ring vs bar muscle-ups. Int J Exerc Sci 16(1):1451-60 (n=10, kipped)",
+    "Jukes": "Jukes C et al. 2022. Mechanism of distal biceps tendon rupture: video analysis of 57 ruptures. Bone Jt Open 3(10):826-31",
+    "Takeuchi": "Takeuchi/Gendre case series: rings were the onset for 10 of 27 SLAP lesions; 12 of 30 operated shoulders",
+    "MunozLopez": "Munoz-Lopez M et al. 2017. Load-, force-, and power-velocity relationships in the prone pull-up. Int J Sports Physiol Perform 12(9):1249-55 (abstract only)",
+    "NAIGC": "NAIGC Introduction to Men's Artistic Gymnastics: Foundations, Skill Progressions, and Basic Routines",
+    "FIGage": "FIG MAG Age Group Development and Competition Program, ed. 1 (2021)",
+    "USAG": "USA Gymnastics Men's Development Program, Junior Competition Manual 2025-2028 (Aug 2026)",
+    "GymCan": "Gymnastics Canada, Provincial 1-2 MAG Coaches and Judges Manual (Oct 2024)",
 }
 
 # family, rows: (name, catalog name or None, prereqs, OG level, FIG, load text, load grade, load src, tissue note, proposal)
-FAM = []
+FAM = []    # push / press (approved Dec 17)
+PULL = []   # pull (draft)
 
 
-def fam(key, title, why, rows):
-    FAM.append({"key": key, "title": title, "why": why, "rows": rows})
+def fam(key, title, why, rows, into=None):
+    (FAM if into is None else into).append({"key": key, "title": title, "why": why, "rows": rows})
 
 
 fam("pushup", "Ring push-ups", "Harder by: less stable support (rings), rings turned out (more biceps/elbow flexor work, inference), feet raised (more weight on the hands), hands further back (longer lever at the shoulder).", [
@@ -121,6 +135,89 @@ fam("straight", "Cross, Maltese, Victorian", "Harder by arm angle (cross: model 
 ])
 
 
+# ------------------------------------------------------------------ PULL (draft for Isaac's review)
+LV = {k: LM.lever(p)[0] for k, p in {"tuck": ("tuck", 0), "adv": ("adv_tuck", 0), "open": ("open_tuck", 0), "one": ("one_leg", 0),
+                                     "str": ("straddle", 45), "half": ("half_lay", 0), "full": ("line", 0)}.items()}
+
+
+def lv(k):
+    return "model %s (%.2f of full)" % (mo(LV[k]), LV[k] / LV["full"])
+
+
+fam("rows", "Rows", "Harder by: a lower body angle (more of you on the hands: measured 37% of body mass at 30° from vertical up to 79% at 75°), then a wider grip, then one arm.", [
+    ("Ring Row", "Ring Row", [], "OG L2", "", "37 / 53 / 68 / 79% body mass at 30 / 45 / 60 / 75° from vertical (straight arms, TRX)", "M", "Melrose", "", "write the body angle as a modifier"),
+    ("Ring Row (Feet Elevated)", "Ring Row (Feet Elevated)", ["Ring Row"], "-", "", "69-76% BW with the body horizontal, feet on the floor or in straps", "M", "Vural", "load 0.75 BW (inside the measured range)", "keep 0.75"),
+    ("Wide Ring Row", None, ["Ring Row (Feet Elevated)"], "OG L3", "", "-", "-", "", "variation 'Ring Row/Wide' raises rear delt, rhomboids 0.85", "add"),
+    ("Archer Ring Row", None, ["Wide Ring Row"], "OG L4", "", "-", "-", "", "", "add"),
+    ("One-Arm Ring Row", None, ["Archer Ring Row"], "OG L7 (straddle one-arm L6)", "", "the whole row load on one arm (statics)", "Mo", "", "", "add"),
+], PULL)
+fam("pullups", "Pull-ups and the one-arm chin-up", "Harder by: grip (chin-up → pull-up), rings, an L-sit, a wide grip, one arm doing most of the work (archer), added weight, then one arm.", [
+    ("Chin-up", "Chin-up", [], "-", "", "100% BW at rest; peak 154% BW with acceleration (supinated)", "M", "Emerson", "", ""),
+    ("Pull-up", "Pull-up", ["Chin-up", "Ring Row"], "OG L3", "", "peak 148% BW (pronated)", "M", "Emerson", "", ""),
+    ("Ring Pull-up", "Ring Pull-up", ["Pull-up"], "-", "", "EMG: bar vs strap handles vs towel (straps, not rings)", "M", "Snarr17", "", ""),
+    ("L-Sit Ring Pull-up", None, ["Ring Pull-up", "Ring L-Sit"], "OG L4", "", "-", "-", "", "variation 'Ring Pull-up/L-Sit' adds hip flexors 0.60, abs 0.55", "add"),
+    ("Wide Ring Pull-up", None, ["L-Sit Ring Pull-up"], "OG L5", "", "model: rotator cuff share of muscle stress 20% (wide) vs 25% (pronated) vs 30% (supinated)", "Mo", "Urbanczyk", "", "add"),
+    ("Archer Ring Pull-up", None, ["Wide Ring Pull-up"], "OG L7", "", "-", "-", "", "", "add"),
+    ("Weighted Pull-up", None, ["Pull-up"], "OG L3-L11 (1x → 2.1x BW)", "", "1RM 1.5x body mass in 82 trained men; rank by (BW + added) / BW", "M", "MunozLopez", "", "add"),
+    ("One-Arm Chin-up (Eccentric)", None, ["Archer Ring Pull-up", "Weighted Pull-up"], "OG L8", "", "-", "-", "", "", "add"),
+    ("One-Arm Chin-up", None, ["One-Arm Chin-up (Eccentric)"], "OG L9 (+15 lb L10, +25 lb L11)", "", "100% BW on one arm (statics); no study", "Mo", "", "", "add"),
+], PULL)
+fam("muscleup", "False grip and muscle-ups", "Harder by: the false grip, pulling higher, the transition, then strict, a bar (no false-grip help), and an L-sit. FIG has no muscle-up element; its nearest is II.57 'vertical pull up to L-sit' (C).", [
+    ("Ring False-Grip Hold", "Ring False-Grip Hold", ["Active Ring Hang"], "NAIGC foundation", "", "-", "-", "NAIGC", "", ""),
+    ("False Grip Pull-up", "False Grip Pull-up", ["Ring False-Grip Hold", "Ring Pull-up"], "NAIGC foundation", "", "-", "-", "NAIGC", "variation adds forearm flexors 0.75, common flexor tendon 0.70", ""),
+    ("Chest-High False-Grip Pull", "Chest-High False-Grip Pull", ["False Grip Pull-up"], "-", "", "-", "-", "", "", ""),
+    ("Muscle-Up Transition Drill", "Muscle-Up Transition Drill", ["Chest-High False-Grip Pull", "Ring Dip"], "-", "", "-", "-", "", "", ""),
+    ("Assisted Muscle-Up Transition", "Assisted Muscle-Up Transition", ["Muscle-Up Transition Drill"], "OG L3 (negatives)", "", "-", "-", "GymCan", "Gymnastics Canada: assisted 0.5 → muscle-up 1.0", ""),
+    ("Strict Ring Muscle-Up", "Strict Ring Muscle-Up", ["Assisted Muscle-Up Transition"], "OG L5", "", "EMG ring vs bar (n=10, kipped; ratios to a manual test, not %MVIC)", "M", "Walker", "", ""),
+    ("Bar Muscle-up", None, ["Strict Ring Muscle-Up", "Pull-up"], "OG L7 (strict)", "", "EMG ring vs bar", "M", "Walker", "", "add; OG puts the strict bar muscle-up 2 levels above the ring one - your call"),
+    ("L-Sit Ring Muscle-up", None, ["Strict Ring Muscle-Up", "Ring L-Sit"], "OG L8", "FIG II.57 C (interp.)", "-", "S", "FIG", "variation 'Ring Muscle-up/L-Sit' adds hip flexors 0.55, abs 0.50", "add"),
+], PULL)
+fam("backlever", "Back lever", "Harder by lever (shoulder flexion moment with the arms behind the trunk): tuck %.2f → advanced tuck %.2f → straddle %.2f → half-lay %.2f → full %.2f N·m/kg (lever model, same statics as the planche). FIG recognises only the full back lever (II.7, A); straddled levers are not senior elements. Distal biceps: 98%% of 57 filmed ruptures happened with the forearm supinated near full elbow extension (Jukes 2022) - the position of every straight-arm ring hold." % (LV["tuck"], LV["adv"], LV["str"], LV["half"], LV["full"]), [
+    ("German Hang", "German Hang", ["Inverted Hang"], "OG L1", "", "-", "-", "", "", ""),
+    ("Skin the Cat", "Skin the Cat", ["German Hang"], "OG L2", "", "-", "-", "", "", ""),
+    ("Back Lever (Tuck)", "Back Lever (Tuck)", ["Skin the Cat"], "OG L3", "", lv("tuck"), "Mo", "deLeva", "same weights as the full back lever", "load factor %.2f" % (LV["tuck"] / LV["full"])),
+    ("Back Lever (Advanced Tuck)", "Back Lever (Advanced Tuck)", ["Back Lever (Tuck)"], "OG L4", "", lv("adv"), "Mo", "deLeva", "same weights as the full back lever", "load factor %.2f" % (LV["adv"] / LV["full"])),
+    ("Back Lever (Straddle)", "Back Lever (Straddle)", ["Back Lever (Advanced Tuck)"], "OG L5", "FIG age group: A part", lv("str"), "Mo", "deLeva, FIGage", "same weights as the full back lever", "load factor %.2f" % (LV["str"] / LV["full"])),
+    ("Back Lever (Half-Lay)", None, ["Back Lever (Straddle)"], "OG L6", "", lv("half"), "Mo", "deLeva", "", "add"),
+    ("Back Lever (Full)", "Back Lever (Full)", ["Back Lever (Half-Lay)"], "OG L7 (cross prerequisite)", "FIG II.7 A", lv("full"), "Mo", "deLeva, FIG", "", "reference rung"),
+    ("Back Lever Pull-out", None, ["Back Lever (Full)"], "OG L8", "", "-", "-", "", "", "add"),
+    ("German Hang Pull-out", None, ["Back Lever Pull-out"], "OG L9", "", "-", "-", "", "", "add"),
+    ("Bent-Arm Pull to Back Lever", None, ["Back Lever (Full)", "Ring Pull-up"], "OG L10", "FIG II.50 B", "-", "S", "FIG", "", "add"),
+    ("Handstand Lower to Back Lever", None, ["Back Lever (Full)", "Independent Ring Handstand"], "OG L11", "FIG II.62 B", "-", "S", "FIG", "", "add"),
+], PULL)
+fam("frontlever", "Front lever", "Harder by lever (shoulder extension moment): tuck %.2f → adv. tuck %.2f → one leg %.2f → open tuck %.2f → straddle %.2f → half-lay %.2f → full %.2f N·m/kg. Cross-check: the researcher's own statics give 0.42 m × BW for the full lever (4.1 N·m/kg), within 2%% of this model. FIG recognises only the full front lever (II.13, A). Overcoming Gravity puts straddle (L6) before one-leg / half-lay (L7); the model puts one-leg and open tuck before straddle (straddle at 45° per leg) - your call." % (LV["tuck"], LV["adv"], LV["one"], LV["open"], LV["str"], LV["half"], LV["full"]), [
+    ("Front Lever (Tuck)", "Front Lever (Tuck)", ["Inverted Hang", "Ring Row"], "OG L4", "", lv("tuck"), "Mo", "deLeva", "same weights as the full front lever", "load factor %.2f" % (LV["tuck"] / LV["full"])),
+    ("Front Lever (Advanced Tuck)", "Front Lever (Advanced Tuck)", ["Front Lever (Tuck)"], "OG L5", "", lv("adv"), "Mo", "deLeva", "same weights as the full front lever", "load factor %.2f" % (LV["adv"] / LV["full"])),
+    ("Front Lever (One Leg)", None, ["Front Lever (Advanced Tuck)"], "OG L7 ('Half lay / 1 Leg')", "", lv("one"), "Mo", "deLeva", "", "add; FIG doesn't recognise split-leg levers"),
+    ("Front Lever (Open Tuck)", "Front Lever (Open Tuck)", ["Front Lever (One Leg)"], "-", "", lv("open"), "Mo", "deLeva", "same weights as the full front lever", "load factor %.2f" % (LV["open"] / LV["full"])),
+    ("Front Lever (Straddle)", "Front Lever (Straddle)", ["Front Lever (Open Tuck)"], "OG L6", "FIG age group: A part", lv("str"), "Mo", "deLeva, FIGage", "same weights as the full front lever", "load factor %.2f" % (LV["str"] / LV["full"])),
+    ("Front Lever (Half-Lay)", None, ["Front Lever (Straddle)"], "OG L7 (cross prerequisite)", "", lv("half"), "Mo", "deLeva", "", "add"),
+    ("Front Lever (Full)", "Front Lever (Full)", ["Front Lever (Half-Lay)"], "OG L8", "FIG II.13 A", lv("full"), "Mo", "deLeva, FIG", "", "reference rung"),
+    ("Front Lever to Inverted Hang", None, ["Front Lever (Full)"], "OG L9", "", "-", "-", "", "", "add"),
+], PULL)
+fam("flraise", "Front lever raises", "Each raise needs its hold first; load as the hold at the top.", [
+    ("Front Lever Raise (Tuck)", "Front Lever Raise (Tuck)", ["Front Lever (Tuck)"], "-", "", lv("tuck"), "Mo", "deLeva", "", "load factor %.2f" % (LV["tuck"] / LV["full"])),
+    ("Front Lever Raise (Advanced Tuck)", "Front Lever Raise (Advanced Tuck)", ["Front Lever (Advanced Tuck)", "Front Lever Raise (Tuck)"], "-", "", lv("adv"), "Mo", "deLeva", "", "load factor %.2f" % (LV["adv"] / LV["full"])),
+    ("Front Lever Raise (Straddle)", "Front Lever Raise (Straddle)", ["Front Lever (Straddle)", "Front Lever Raise (Advanced Tuck)"], "-", "", lv("str"), "Mo", "deLeva", "", "load factor %.2f" % (LV["str"] / LV["full"])),
+    ("Front Lever Raise (Full)", "Front Lever Raise (Full)", ["Front Lever (Full)", "Front Lever Raise (Straddle)"], "-", "", lv("full"), "Mo", "deLeva", "", "reference rung"),
+], PULL)
+fam("flrow", "Front lever rows", "A row from the lever position: needs the hold at that lever first.", [
+    ("Front Lever Row (Tuck)", "Front Lever Row (Tuck)", ["Front Lever (Tuck)"], "OG L5", "", lv("tuck"), "Mo", "deLeva", "", "load factor %.2f" % (LV["tuck"] / LV["full"])),
+    ("Front Lever Row (L-Sit)", "Front Lever Row (L-Sit)", ["Front Lever Row (Tuck)"], "-", "", "-", "-", "", "", "keep (TrainLog's own rung)"),
+    ("Front Lever Row (Advanced Tuck)", "Front Lever Row (Advanced Tuck)", ["Front Lever (Advanced Tuck)", "Front Lever Row (L-Sit)"], "OG L6", "", lv("adv"), "Mo", "deLeva", "", "load factor %.2f" % (LV["adv"] / LV["full"])),
+    ("Front Lever Row (Straddle)", None, ["Front Lever (Straddle)", "Front Lever Row (Advanced Tuck)"], "OG L8", "", lv("str"), "Mo", "deLeva", "", "add"),
+    ("Front Lever Row (Full)", "Front Lever Row (Full)", ["Front Lever (Full)", "Front Lever Row (Straddle)"], "OG L10", "", lv("full"), "Mo", "deLeva", "", "reference rung"),
+], PULL)
+fam("crosspull", "Pulls into the cross and back lever", "Strength pulls between hang, back lever and cross (all FIG Element Group II). Overcoming Gravity shades the full back lever and the half-lay / one-leg front lever as recommended before cross work; the approved push ladder already needs the back lever for the full cross - proposal: add Front Lever (Half-Lay) too. No kinetics exist for a strength pull into the cross (only swings: Honma peaks at 120% BW on the cables).", [
+    ("Cross to Back Lever", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "OG L11", "FIG II.56 B", "-", "S", "FIG", "", "add; OG puts it above the cross hold, FIG values it below (B vs C) - your call"),
+    ("Straight-Arm Pull to Back Lever", None, ["Back Lever (Full)", "German Hang Pull-out"], "OG L14 ('Hang Pull to Back Lever')", "FIG II.51 C", "-", "S", "FIG", "", "add"),
+    ("Hang Pull to Cross", None, ["Iron Cross (Full / 90°)", "Straight-Arm Pull to Back Lever"], "OG L13 ('Iron Cross Pullouts', interp.)", "FIG II.64 D", "-", "S", "FIG", "", "add"),
+    ("Azarian", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "-", "FIG II.52 D", "slow roll backward from support to cross", "S", "FIG", "", "add"),
+    ("Nakayama", None, ["Hang Pull to Cross", "Back Lever (Full)"], "-", "FIG II.58 D", "from back lever, pull to cross", "S", "FIG", "", "add"),
+    ("Butterfly Mount", None, ["Hang Pull to Cross"], "OG L15", "", "not a FIG element", "S", "", "", "add"),
+], PULL)
+
+
 def tissue(cat_name):
     e = CAT.get(cat_name or "")
     if not e:
@@ -145,13 +242,30 @@ for f in FAM:
                      "load": load, "grade": gr, "src": src, "tissue": t, "same": same, "note": note, "proposal": prop})
     out.append({**f, "rows": rows})
 
-def write_sheet():
-    data = json.dumps({"approved": APPROVED, "fam": out, "grade": GRADE, "src": SRC, "pu_check": {"model_flat": round(PU["flat"][0], 3), "measured_static_up": "0.65-0.69"}}, ensure_ascii=False)
-    html = (ROOT / "tools/audit_template.html").read_text(encoding="utf-8").replace("__DATA__", data)
+def write_sheet(fams=None, out_name="push_audit.html", title="PUSH / PRESS", key="trainlog-push-audit", check=None, approved=None):
+    fams = FAM if fams is None else fams
+    out = []
+    for f in fams:
+        rows = []
+        for (name, cat, pre, og, fig, load, gr, src, note, prop) in f["rows"]:
+            t, same = tissue(cat)
+            rows.append({"id": f["key"] + ":" + name, "name": name, "catalog": cat or "", "pre": pre, "og": og, "fig": fig,
+                         "load": load, "grade": gr, "src": src, "tissue": t, "same": same, "note": note, "proposal": prop})
+        out.append({**f, "rows": rows})
+    if check is None:
+        check = "for a standard push-up top the lever model gives %d%% of body weight on the hands; studies measured 65-69%% in a static hold (Suprak 2011, Mier 2014). The model runs about 4-6 points high there." % round(PU["flat"][0] * 100)
+    data = json.dumps({"approved": approved if approved is not None else APPROVED, "fam": out, "grade": GRADE, "src": SRC, "check": check}, ensure_ascii=False)
+    html = (ROOT / "tools/audit_template.html").read_text(encoding="utf-8").replace("__DATA__", data).replace("__TITLE__", title).replace("__KEY__", key)
     (ROOT / "docs/audit").mkdir(parents=True, exist_ok=True)
-    (ROOT / "docs/audit/push_audit.html").write_text(html, encoding="utf-8")
-    print("wrote docs/audit/push_audit.html:", sum(len(f["rows"]) for f in out), "rows in", len(out), "families")
+    (ROOT / "docs/audit" / out_name).write_text(html, encoding="utf-8")
+    print("wrote docs/audit/%s: %d rows in %d families" % (out_name, sum(len(f["rows"]) for f in out), len(out)))
+
+
+APPROVED_PULL = ""   # set when Isaac approves the pull sheet
 
 
 if __name__ == "__main__":
     write_sheet()
+    write_sheet(PULL, "pull_audit.html", "PULL", "trainlog-pull-audit",
+                "for the full front lever the lever model gives %.2f N·m/kg; the researcher's independent statics give 0.42 m x BW (4.1 N·m/kg). No measured front-lever torque exists." % LV["full"],
+                APPROVED_PULL or "draft - not approved yet")

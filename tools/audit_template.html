@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>TrainLog - push/press audit</title>
+<!doctype html><html><head><meta charset="utf-8"><title>TrainLog - __TITLE__ audit</title>
 <style>
 :root{--ink:#211810;--paper:#f0dfb5;--paper2:#fbf1d6;--walnut:#68452f;--night:#2f2124;--gold:#d2a35e;--muted:#8a7660;--line:#d9c79c}
 *{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:14px/1.45 "Segoe UI",sans-serif}
@@ -27,19 +27,19 @@ td.call{min-width:230px}td.call textarea{width:100%;height:38px;margin-top:5px;b
 .legend span{margin-right:14px}.small{font-size:12px;color:#4a3a2a}
 #count{color:var(--paper);font-size:12px}
 </style></head><body>
-<header><span class="px">TRAINLOG AUDIT</span><span class="px" style="color:var(--paper)">PUSH / PRESS</span><span class="sp"></span><span id="count"></span><button onclick="dl()">DOWNLOAD DECISIONS</button></header>
+<header><span class="px">TRAINLOG AUDIT</span><span class="px" style="color:var(--paper)">__TITLE__</span><span class="sp"></span><span id="count"></span><button onclick="dl()">DOWNLOAD DECISIONS</button></header>
 <div class="wrap">
 <div class="card"><h2>HOW TO READ THIS</h2>
 <p class="small">Each rung has three separate ratings. <b>Rank</b>: where it sits in published progressions (Overcoming Gravity level 1-16 and, for competition elements, the FIG difficulty value A-G). <b>External load</b>: how much of you the hands hold and over what lever - measured where a study exists, otherwise the lever model (static, net joint moments, de Leva 1996 segments). <b>Tissue</b>: TrainLog's current 0-1 muscle | tendon weights (top 4 | top 3), which the Progress book uses to count weekly sets. Dashed rungs aren't in TrainLog yet.</p>
 <p class="legend small" id="legend"></p>
-<p class="small"><b>Model check:</b> for a standard push-up top the lever model gives <span id="pu"></span> of body weight on the hands; studies measured 65-69% in a static hold (Suprak 2011, Mier 2014). The model runs about 4-6 points high there.</p>
+<p class="small"><b>Model check:</b> <span id="chk"></span></p><p class="small"><b>Status:</b> <span id="appr"></span></p>
 <p class="small"><b>Your call</b> on every row: APPROVE (as drafted), CHANGE (write what), or NEEDS SOURCE. Choices stay in this browser; DOWNLOAD DECISIONS saves them as a file for me.</p></div>
 <div id="fams"></div>
 <div class="card"><h2>SOURCES</h2><ul class="small" id="srcs"></ul></div>
 </div>
 <script>
-const D=__DATA__;const KEY="trainlog-push-audit";let S=JSON.parse(localStorage.getItem(KEY)||"{}");
-document.getElementById("pu").textContent=Math.round(D.pu_check.model_flat*100)+"%";
+const D=__DATA__;const KEY="__KEY__";let S=JSON.parse(localStorage.getItem(KEY)||"{}");
+document.getElementById("chk").textContent=D.check;document.getElementById("appr").textContent=D.approved;
 document.getElementById("legend").innerHTML=Object.values(D.grade).map(([t,c])=>`<span><i class="g" style="background:${c}">${t}</i></span>`).join("");
 document.getElementById("srcs").innerHTML=Object.entries(D.src).map(([k,v])=>`<li><b>${k}</b>: ${v}</li>`).join("");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -60,6 +60,6 @@ td.querySelectorAll("button").forEach(b=>b.onclick=()=>{S[id]=S[id]||{};S[id].v=
 td.querySelector("textarea").onchange=e=>{S[id]=S[id]||{};S[id].note=e.target.value;save()}});count()}
 function save(){localStorage.setItem(KEY,JSON.stringify(S));count()}
 function count(){const n=D.fam.reduce((a,f)=>a+f.rows.length,0),d=Object.values(S).filter(x=>x.v).length;document.getElementById("count").textContent=d+" of "+n+" decided"}
-function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),decisions:S},null,1)],{type:"application/json"}));a.download="trainlog_push_audit_decisions.json";a.click()}
+function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({saved:new Date().toISOString(),decisions:S},null,1)],{type:"application/json"}));a.download="trainlog_"+KEY.split("-")[1]+"_audit_decisions.json";a.click()}
 render();
 </script></body></html>
