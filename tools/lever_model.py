@@ -62,6 +62,18 @@ def body_points(pose, st):
         pts.append((2 * thigh_m, hip + thigh_c * thigh_L * k, 0.0))
         pts.append((2 * shank_m, hip + (thigh_L + shank_c * shank_L) * k, 0.0))
         pts.append((2 * foot_m, hip + (thigh_L + shank_L + 0.1 * foot_L) * k, 0.0))
+    elif name == "one_leg":    # one leg straight, the other tucked (front lever one-leg)
+        pts.append((thigh_m, hip + thigh_c * thigh_L, 0.0))
+        pts.append((shank_m, hip + thigh_L + shank_c * shank_L, 0.0))
+        pts.append((foot_m, hip + thigh_L + shank_L + 0.1 * foot_L, 0.0))
+        pts.append((thigh_m, hip - thigh_c * thigh_L * 0.85, -0.12))   # the tucked leg, as in "tuck"
+        pts.append((shank_m, hip - thigh_L * 0.85 + 0.12, -0.25))
+        pts.append((foot_m, hip - 0.05, -0.35))
+    elif name == "open_tuck":  # back flat, hips extended to ~45 deg, knees bent: between adv. tuck and half-lay
+        k = math.cos(math.radians(45))
+        pts.append((2 * thigh_m, hip + thigh_c * thigh_L * k, -thigh_c * thigh_L * k))
+        pts.append((2 * shank_m, hip + thigh_L * k - shank_c * shank_L * 0.3, -thigh_L * k - 0.05))
+        pts.append((2 * foot_m, hip + thigh_L * k - shank_L * 0.3, -thigh_L * k - 0.05))
     elif name == "half_lay":   # hips open, knees bent 90 deg: shins hang down
         pts.append((2 * thigh_m, hip + thigh_c * thigh_L, 0.0))
         pts.append((2 * shank_m, hip + thigh_L, -shank_c * shank_L))
@@ -156,6 +168,14 @@ def plank(hand_back, st=1.741, feet_height=0.0, hand_height=0.0):
     return share, tau
 
 
+def lever(pose, st=1.741):
+    """Front or back lever (hanging from the rings, body horizontal, straight arms). The statics are
+    the planche's mirrored: the strap force is vertical, the hands sit over the whole-body COM, and the
+    net shoulder moment is body (no arms) weight x the horizontal shoulder-COM distance. Front lever:
+    shoulder extension moment; back lever: shoulder flexion with the arm behind the trunk."""
+    return planche(pose, st)
+
+
 def table(st=1.741):
     rows = []
     for name, pose in [("Planche (Tuck)", ("tuck", 0)), ("Planche (Advanced Tuck)", ("adv_tuck", 0)),
@@ -163,6 +183,11 @@ def table(st=1.741):
                        ("Planche (Straddle, 30 deg each leg)", ("straddle", 30)), ("Planche (Full)", ("line", 0))]:
         tau, lean, xb = planche(pose, st)
         rows.append({"hold": name, "shoulder_moment_Nm_per_kg": round(tau, 2), "lean_deg": round(lean, 1)})
+    for name, pose in [("Front/back lever (Tuck)", ("tuck", 0)), ("Front/back lever (Advanced Tuck)", ("adv_tuck", 0)),
+                       ("Front/back lever (Open Tuck)", ("open_tuck", 0)), ("Front/back lever (One Leg)", ("one_leg", 0)),
+                       ("Front/back lever (Straddle, 45 deg each leg)", ("straddle", 45)), ("Front/back lever (Half-Lay)", ("half_lay", 0)),
+                       ("Front/back lever (Full)", ("line", 0))]:
+        rows.append({"hold": name, "shoulder_moment_Nm_per_kg": round(lever(pose, st)[0], 2)})
     for a in (45, 60, 75, 90):
         rows.append({"hold": "Iron Cross (arms %d deg)" % a, "shoulder_moment_Nm_per_kg": round(cross(a, st), 2)})
     rows.append({"hold": "Maltese / Victorian (arms horizontal)", "shoulder_moment_Nm_per_kg": round(cross(90, st), 2),
