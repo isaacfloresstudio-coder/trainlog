@@ -129,7 +129,7 @@ static func _progression(box: VBoxContainer, entry: Dictionary) -> void:
 	_head(box, "LOAD")
 	var line := str(ev.get("load", "-"))
 	if float(entry.get("load_factor", 1.0)) < 1.0:
-		line += "\nThe Progress book's load index uses %.2f × the top rung's leverage for it (the index grows with the square root of load, as for weights)." % float(entry.load_factor)
+		line += "\nProgress book: tendon load %.2f × the top rung's (linear in the lever); muscle load index lower too (it grows with the square root of load)." % float(entry.load_factor)
 	_text(box, "%s (%s)" % [line, grade], 12, LogUI.MUTED).name = "RefLoad"
 
 

@@ -143,9 +143,13 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 			if share < 0.0:
 				share = float(prof.get("bodyweight_fraction", 1.0))
 			# a shorter lever loads the same tissues less (tuck planche 0.31 of a full one's shoulder
-			# moment): it lowers the effective load the core's index uses (which grows with its square
-			# root, as for added weight); hard-set counts don't change (a hard set is a hard set for you)
-			share *= float(entry.get("load_factor", 1.0))
+			# moment). Muscles: it lowers the effective load in the core's index (which grows with its
+			# square root, as for added weight). Tendons (Isaac's call): linear, because tendon force
+			# follows the joint moment - tendon points are the full rung's times the factor.
+			# Hard-set counts don't change (a hard set is a hard set for you).
+			var lever := float(entry.get("load_factor", 1.0))
+			var full_share := share
+			share *= lever
 			var ex := {"muscle_load": prof.get("muscle_load", {}), "tendon_load": prof.get("tendon_load", {}),
 				"bodyweight_fraction": 0.0 if str(e.get("kind", "")) in LogParse.EXTERNAL else share}
 			for s in e.sets:
@@ -165,12 +169,20 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 				else:
 					rec["reps"] = float(s.v)
 				var r := PocketTrainingLoadService.analyze_set(ex, rec, {"body_weight_kg": bw})
+				var tendon_pts: Dictionary = r.tendon_exposure_points
+				if lever < 1.0:
+					var ex_full := ex.duplicate()
+					ex_full.bodyweight_fraction = 0.0 if str(e.get("kind", "")) in LogParse.EXTERNAL else full_share
+					var rf := PocketTrainingLoadService.analyze_set(ex_full, rec, {"body_weight_kg": bw})
+					tendon_pts = {}
+					for t in rf.tendon_exposure_points:
+						tendon_pts[t] = float(rf.tendon_exposure_points[t]) * lever
 				var sides := 2.0 if bool(e.get("per_side", false)) else 1.0
 				out.seconds += float(r.time_under_tension_seconds) * sides
 				for m in r.muscle_load_points:
 					out.muscle_load[m] = float(out.muscle_load.get(m, 0.0)) + float(r.muscle_load_points[m]) * sides
-				for t in r.tendon_exposure_points:
-					out.tendon_load[t] = float(out.tendon_load.get(t, 0.0)) + float(r.tendon_exposure_points[t]) * sides
+				for t in tendon_pts:
+					out.tendon_load[t] = float(out.tendon_load.get(t, 0.0)) + float(tendon_pts[t]) * sides
 	return out
 
 

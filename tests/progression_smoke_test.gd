@@ -101,9 +101,13 @@ func run() -> void:
 	check(tuck.muscle_sets == full.muscle_sets, "hard sets are the same for tuck and full planche: %s vs %s" % [tuck.muscle_sets, full.muscle_sets])
 	var tk := float(tuck.tendon_load.get("biceps_long_head_tendon", 0.0))
 	var fl := float(full.tendon_load.get("biceps_long_head_tendon", 0.0))
-	# the core's index: exposure ∝ 0.65 + sqrt(effective load / body weight)
-	var want := (0.65 + sqrt(float(by["Planche (Tuck)"].load_factor))) / (0.65 + 1.0)
-	check(fl > 0.0 and tk < fl and absf(tk / fl - want) < 0.02, "tuck planche tendon load %.2f × full (core index with a 0.31 lever): %.3f / %.3f" % [want, tk, fl])
+	# tendons: linear in the lever (Isaac's call); muscles: the core's square-root index
+	var lf := float(by["Planche (Tuck)"].load_factor)
+	check(fl > 0.0 and absf(tk / fl - lf) < 0.01, "tuck planche tendon load %.2f × full: %.3f / %.3f" % [lf, tk, fl])
+	var mt := float(tuck.muscle_load.get("anterior_deltoid", 0.0))
+	var mf := float(full.muscle_load.get("anterior_deltoid", 0.0))
+	var want := (0.65 + sqrt(lf)) / (0.65 + 1.0)
+	check(mf > 0.0 and absf(mt / mf - want) < 0.02, "muscle index: tuck %.2f × full (square root): %.3f / %.3f" % [want, mt, mf])
 	var pu := LogBody.analyze(idx, "2026-12-03", "2026-12-03")
 	check(pu.uncounted.is_empty(), "RTO and pseudo-planche push-ups are counted: %s" % [pu.uncounted])
 
