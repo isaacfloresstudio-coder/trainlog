@@ -1,0 +1,77 @@
+{
+ "model": "Static lever model for TrainLog's push/press audit (planche, cross, Maltese, Victorian, plank).",
+ "segments": "de Leva 1996 Table 4, male",
+ "rows": [
+  {
+   "hold": "Planche (Tuck)",
+   "shoulder_moment_Nm_per_kg": 1.26,
+   "lean_deg": 13.2
+  },
+  {
+   "hold": "Planche (Advanced Tuck)",
+   "shoulder_moment_Nm_per_kg": 2.73,
+   "lean_deg": 29.5
+  },
+  {
+   "hold": "Planche (Half-Lay)",
+   "shoulder_moment_Nm_per_kg": 3.77,
+   "lean_deg": 42.9
+  },
+  {
+   "hold": "Planche (Straddle, 45 deg each leg)",
+   "shoulder_moment_Nm_per_kg": 3.69,
+   "lean_deg": 41.8
+  },
+  {
+   "hold": "Planche (Straddle, 30 deg each leg)",
+   "shoulder_moment_Nm_per_kg": 3.89,
+   "lean_deg": 44.6
+  },
+  {
+   "hold": "Planche (Full)",
+   "shoulder_moment_Nm_per_kg": 4.05,
+   "lean_deg": 47.1
+  },
+  {
+   "hold": "Iron Cross (arms 45 deg)",
+   "shoulder_moment_Nm_per_kg": 3.91
+  },
+  {
+   "hold": "Iron Cross (arms 60 deg)",
+   "shoulder_moment_Nm_per_kg": 4.79
+  },
+  {
+   "hold": "Iron Cross (arms 75 deg)",
+   "shoulder_moment_Nm_per_kg": 5.35
+  },
+  {
+   "hold": "Iron Cross (arms 90 deg)",
+   "shoulder_moment_Nm_per_kg": 5.54
+  },
+  {
+   "hold": "Maltese / Victorian (arms horizontal)",
+   "shoulder_moment_Nm_per_kg": 5.54,
+   "note": "same net moment as a full cross in this model; the difference is the moment's direction (Maltese: horizontal flexion/adduction with the body horizontal; Victorian: extension) and the muscles that can make it"
+  },
+  {
+   "hold": "Push-up top (hands under shoulders)",
+   "hands_share_of_bw": 0.73,
+   "shoulder_moment_Nm_per_kg": 0.0
+  },
+  {
+   "hold": "Push-up, feet raised 0.3 m",
+   "hands_share_of_bw": 0.78,
+   "shoulder_moment_Nm_per_kg": 0.8
+  },
+  {
+   "hold": "Push-up, feet raised 0.6 m",
+   "hands_share_of_bw": 0.84,
+   "shoulder_moment_Nm_per_kg": 1.8
+  },
+  {
+   "hold": "Pseudo-planche push-up top (hands 0.2 m back)",
+   "hands_share_of_bw": 0.84,
+   "shoulder_moment_Nm_per_kg": 1.65
+  }
+ ]
+}
