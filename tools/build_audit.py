@@ -122,7 +122,7 @@ fam("straight", "Cross, Maltese, Victorian", "Harder by arm angle (cross: model 
     ("Iron Cross (arms 45°)", "Iron Cross (Arms 45°)", ["Wide RTO support", "Ring dip"], "OG L9 (cross progressions)", "", "model " + mo(CR[45]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[45] / CR[90])),
     ("Iron Cross (arms 60°)", "Iron Cross (Arms 60°)", ["Iron Cross (arms 45°)"], "OG L9", "", "model " + mo(CR[60]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[60] / CR[90])),
     ("Iron Cross (arms 75°)", "Iron Cross (Arms 75°)", ["Iron Cross (arms 60°)"], "OG L9", "", "model " + mo(CR[75]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[75] / CR[90])),
-    ("Iron Cross (full)", "Iron Cross (Full / 90°)", ["Iron Cross (arms 75°)", "Back Lever (Full)", "Planche (Advanced Tuck)"], "OG L10", "FIG II.15 C", "model " + mo(CR[90]) + "; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts)", "M", "Bernasconi, deLeva", "", ""),
+    ("Iron Cross (full)", "Iron Cross (Full / 90°)", ["Iron Cross (arms 75°)", "Back Lever (Full)", "Front Lever (Half-Lay)", "Planche (Advanced Tuck)"], "OG L10", "FIG II.15 C", "model " + mo(CR[90]) + "; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts)", "M", "Bernasconi, deLeva", "", ""),
     ("Inverted cross", None, ["Iron Cross (full)", "Independent Ring Handstand"], "OG L16", "FIG II.4 D", "model as cross (arms horizontal, body inverted)", "Mo", "FIG", "", "add"),
     ("Maltese (feet / band assisted)", "Maltese (Band-Assisted)", ["Planche (Full)", "Iron Cross (full)"], "-", "", "assistance removes an unknown share", "I", "", "same weights as full Maltese", "PocketLog's two trees disagree on the prerequisite (cross vs full planche): your call"),
     ("Maltese (straddle)", "Maltese (Straddle)", ["Maltese (feet / band assisted)"], "-", "", "shorter lever than full (model needs a straddle Maltese pose)", "Mo", "", "same weights as full Maltese", ""),
@@ -209,7 +209,7 @@ fam("flrow", "Front lever rows", "A row from the lever position: needs the hold 
     ("Front Lever Row (Full)", "Front Lever Row (Full)", ["Front Lever (Full)", "Front Lever Row (Straddle)"], "OG L10", "", lv("full"), "Mo", "deLeva", "", "reference rung"),
 ], PULL)
 fam("crosspull", "Pulls into the cross and back lever", "Strength pulls between hang, back lever and cross (all FIG Element Group II). Overcoming Gravity shades the full back lever and the half-lay / one-leg front lever as recommended before cross work; the approved push ladder already needs the back lever for the full cross - proposal: add Front Lever (Half-Lay) too. No kinetics exist for a strength pull into the cross (only swings: Honma peaks at 120% BW on the cables).", [
-    ("Cross to Back Lever", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "OG L11", "FIG II.56 B", "-", "S", "FIG", "", "add; OG puts it above the cross hold, FIG values it below (B vs C) - your call"),
+    ("Cross to Back Lever", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "OG L11", "FIG II.56 B", "-", "S", "FIG", "", "add; above the full cross (Isaac: each position held 2 s, so harder than the cross alone)"),
     ("Straight-Arm Pull to Back Lever", None, ["Back Lever (Full)", "German Hang Pull-out"], "OG L14 ('Hang Pull to Back Lever')", "FIG II.51 C", "-", "S", "FIG", "", "add"),
     ("Hang Pull to Cross", None, ["Iron Cross (Full / 90°)", "Straight-Arm Pull to Back Lever"], "OG L13 ('Iron Cross Pullouts', interp.)", "FIG II.64 D", "-", "S", "FIG", "", "add"),
     ("Azarian", None, ["Iron Cross (Full / 90°)", "Back Lever (Full)"], "-", "FIG II.52 D", "slow roll backward from support to cross", "S", "FIG", "", "add"),
@@ -261,7 +261,7 @@ def write_sheet(fams=None, out_name="push_audit.html", title="PUSH / PRESS", key
     print("wrote docs/audit/%s: %d rows in %d families" % (out_name, sum(len(f["rows"]) for f in out), len(out)))
 
 
-APPROVED_PULL = ""   # set when Isaac approves the pull sheet
+APPROVED_PULL = "2026-12-17: Isaac approved the pull sheet: front lever order as drafted (model), bar muscle-up after ring, cross to back lever above the full cross, and a half-lay front lever before the full cross"
 
 
 if __name__ == "__main__":

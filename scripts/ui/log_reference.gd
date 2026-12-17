@@ -113,7 +113,7 @@ static func _progression(box: VBoxContainer, entry: Dictionary) -> void:
 	if rank.has("fig"):
 		# "FIG II.10 D" -> "FIG II.10 · value D"
 		var f := str(rank.fig).split(" ", false)
-		bits.append("%s · value %s" % [" ".join(f.slice(0, f.size() - 1)), f[-1]] if f.size() > 1 else str(rank.fig))
+		bits.append("FIG %s · value %s" % [f[1], f[2]] if f.size() == 3 and f[0] == "FIG" else str(rank.fig))
 	_head(box, "RANK")
 	_text(box, " · ".join(bits) if not bits.is_empty() else "Not ranked by any published source yet.", 13, LogUI.TEXT).name = "RefRank"
 	var needs: Array = entry.get("needs", [])

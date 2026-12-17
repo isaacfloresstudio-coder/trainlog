@@ -95,13 +95,47 @@ NEW = {
     "Maltese Press to Handstand": {**R, "kind": "skill", "profile": "maltese"},
     "Maltese to Inverted Cross": {**R, "kind": "skill", "profile": "maltese"},
 }
+# pull family (approved): new entries
+NEW.update({
+    "Wide Ring Row": {**R, "profile": "ring_row", "variation": "Ring Row/Wide", "aliases": ["Wide Row", "Wide Ring Rows"]},
+    "Archer Ring Row": {**R, "profile": "ring_row", "aliases": ["Archer Row", "Archer Rows"]},
+    "One-Arm Ring Row": {**R, "profile": "ring_row", "per_side": True, "aliases": ["One Arm Row", "One-Arm Row", "OA Row"]},
+    "L-Sit Ring Pull-up": {**R, "bw": 0.95, "profile": "vertical_pull", "variation": "Ring Pull-up/L-Sit", "aliases": ["L-Sit Pull-up", "L Pull-up", "L-Pull-up"]},
+    "Wide Ring Pull-up": {**R, "bw": 0.95, "profile": "vertical_pull", "aliases": ["Wide Pull-up", "Wide Grip Pull-up"]},
+    "Archer Ring Pull-up": {**R, "bw": 0.95, "profile": "vertical_pull", "aliases": ["Archer Pull-up", "Archer Pull-ups"]},
+    "Weighted Pull-up": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "vertical_pull", "aliases": ["Weighted Pull-ups"],
+                         "note": "Rank it by (body weight + added) / body weight: Overcoming Gravity levels 1.18x (L4) to 2.1x (L11)."},
+    "One-Arm Chin-up (Eccentric)": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "chin_up", "per_side": True,
+                                    "aliases": ["OAC Negative", "OAC Eccentric", "One-Arm Chin-up Negative"]},
+    "One-Arm Chin-up": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "chin_up", "per_side": True, "aliases": ["OAC", "One Arm Chin-up", "One-Arm Chin"]},
+    "Bar Muscle-up": {"group": "strength", "measure": "reps", "kind": "bodyweight", "bw": 0.95, "profile": "muscle_up", "aliases": ["Bar Muscle-Up", "Strict Bar Muscle-up"]},
+    "L-Sit Ring Muscle-up": {**R, "bw": 0.95, "profile": "muscle_up", "variation": "Ring Muscle-up/L-Sit", "aliases": ["L-Sit Muscle-up"]},
+    "Back Lever (Half-Lay)": {**H, "profile": "back_lever", "aliases": ["Half Lay Back Lever", "Half-Lay Back Lever"]},
+    "Back Lever Pull-out": {**R, "profile": "back_lever", "aliases": ["BL Pullout", "Back Lever Pullout"]},
+    "German Hang Pull-out": {**R, "profile": "german_pullout", "aliases": ["GH Pullout", "German Hang Pullout"]},
+    "Bent-Arm Pull to Back Lever": {**R, "profile": "back_lever_bent_arm", "aliases": ["Bent Arm Pull to Back Lever"]},
+    "Handstand Lower to Back Lever": {**R, "kind": "skill", "profile": "back_lever"},
+    "Front Lever (One Leg)": {**H, "profile": "front_pull", "aliases": ["One Leg Front Lever", "One-Leg Front Lever"]},
+    "Front Lever (Half-Lay)": {**H, "profile": "front_pull", "aliases": ["Half Lay Front Lever", "Half-Lay Front Lever"]},
+    "Front Lever to Inverted Hang": {**R, "profile": "front_pull"},
+    "Front Lever Row (Straddle)": {**R, "profile": "front_lever_row", "ladder": "Front Lever Row", "aliases": ["Straddle Front Lever Row", "Straddle Lever Row"]},
+    "Cross to Back Lever": {**R, "kind": "skill", "profile": "cross"},
+    "Straight-Arm Pull to Back Lever": {**R, "kind": "skill", "profile": "back_lever", "aliases": ["Hang Pull to Back Lever"]},
+    "Hang Pull to Cross": {**R, "kind": "skill", "profile": "cross", "aliases": ["Iron Cross Pull-out", "Iron Cross Pullout", "Cross Pull-out"]},
+    "Azarian": {**R, "kind": "skill", "profile": "cross"},
+    "Nakayama": {**R, "kind": "skill", "profile": "cross"},
+    "Butterfly Mount": {**R, "kind": "skill", "profile": "cross"},
+})
+
 # existing entries that get a correction from the audit
 FIX = {
     "Turned-Out Ring Dip": {"variation": "Ring Dip/RTO"},
     "Bar Dip": {"adjust": {"pectoralis_major": 0.8, "latissimus_dorsi": 0.35, "biceps_brachii": 0.25},
                 "note": "Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1."},
 }
-LADDER = {"pushup": "Ring Push-ups", "dip": "Dips", "vertical": "Handstand Push-ups & Presses", "planche": "Planche", "straight": "Cross, Maltese & Victorian"}
+LADDER = {"pushup": "Ring Push-ups", "dip": "Dips", "vertical": "Handstand Push-ups & Presses", "planche": "Planche", "straight": "Cross, Maltese & Victorian",
+          "rows": "Rows", "pullups": "Pull-ups & One-Arm Chin-up", "muscleup": "Muscle-ups", "backlever": "Back Lever", "frontlever": "Front Lever",
+          "flraise": "Front Lever Raises", "flrow": "Front Lever Row", "crosspull": "Cross & Back Lever Pulls"}
 # load factor: share of the family's reference rung (lever model), only where the model covers the rung
 FACTOR = {
     "Planche (Tuck)": A.PL["tuck"] / A.PL["full"], "Planche (Advanced Tuck)": A.PL["adv"] / A.PL["full"],
@@ -111,6 +145,12 @@ FACTOR = {
     "Iron Cross (Arms 45°)": A.CR[45] / A.CR[90], "Iron Cross (Arms 60°)": A.CR[60] / A.CR[90],
     "Iron Cross (Arms 75°)": A.CR[75] / A.CR[90], "Iron Cross (Full / 90°)": 1.0,
 }
+for _pre, _k in [("Back Lever (", {"Tuck": "tuck", "Advanced Tuck": "adv", "Straddle": "str", "Half-Lay": "half", "Full": "full"}),
+                 ("Front Lever (", {"Tuck": "tuck", "Advanced Tuck": "adv", "One Leg": "one", "Open Tuck": "open", "Straddle": "str", "Half-Lay": "half", "Full": "full"}),
+                 ("Front Lever Raise (", {"Tuck": "tuck", "Advanced Tuck": "adv", "Straddle": "str", "Full": "full"}),
+                 ("Front Lever Row (", {"Tuck": "tuck", "Advanced Tuck": "adv", "Straddle": "str", "Full": "full"})]:
+    for _n, _key in _k.items():
+        FACTOR[_pre + _n + ")"] = A.LV[_key] / A.LV["full"]
 
 
 def cat_name(rung):
@@ -129,7 +169,8 @@ def main():
     for n, fx in FIX.items():
         by[n].update(fx)
     rungs = 0
-    for f in A.FAM:
+    fams = A.FAM + (A.PULL if A.APPROVED_PULL else [])
+    for f in fams:
         for i, row in enumerate(f["rows"]):
             name, cat, pre, og, fig, load, gr, src = row[:8]
             n = cat_name(name)
@@ -154,7 +195,7 @@ def main():
                 e["load_factor"] = round(FACTOR[n], 2)
             e["evidence"] = {"grade": gr, "load": load, "sources": [s.strip() for s in src.split(",") if s.strip()]}
             rungs += 1
-    d["audit"] = {"push": A.APPROVED, "sources": A.SRC}
+    d["audit"] = {"push": A.APPROVED, "pull": A.APPROVED_PULL, "sources": A.SRC}
     out = json.dumps(d, indent="\t", ensure_ascii=False) + "\n"
     PATH.write_text(out, encoding="utf-8")
     print("applied: %d rungs, %d new exercises, catalog now %d" % (rungs, len(NEW), len(d["exercises"])))

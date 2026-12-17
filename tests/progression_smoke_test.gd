@@ -42,8 +42,8 @@ func run() -> void:
 		var f := float(c.load_factor)
 		check(f > 0.0 and f <= 1.0, "%s load factor %s in (0, 1]" % [c.name, f])
 		check(str(c.evidence.get("grade", "")) in ["M", "Mo", "I", "S", "-"], "%s has an evidence grade" % c.name)
-	check(rungs == 57, "57 audited rungs: %d" % rungs)
-	check(ladders.keys().size() == 5, "5 ladders: %s" % [ladders.keys()])
+	check(rungs == 113, "113 audited rungs (57 push + 56 pull): %d" % rungs)
+	check(ladders.keys().size() == 13, "13 ladders: %s" % [ladders.keys()])
 	for l in ladders:
 		var st: Array = ladders[l]
 		var sorted_st := st.duplicate()
@@ -72,10 +72,18 @@ func run() -> void:
 	check(is_equal_approx(float(by["Planche (Full)"].load_factor), 1.0) and float(by["Planche (Tuck)"].load_factor) < float(by["Planche (Advanced Tuck)"].load_factor), "planche factors rise with the lever")
 	check(float(by["Iron Cross (Arms 45°)"].load_factor) < float(by["Iron Cross (Arms 75°)"].load_factor), "cross factors rise with the arm angle")
 	check(str(by["Turned-Out Ring Dip"].variation) == "Ring Dip/RTO", "RTO dips use the RTO adjustment")
+	# the approved pull specifics
+	check((by["Iron Cross (Full / 90°)"].needs as Array).has("Front Lever (Half-Lay)"), "the full cross needs front lever strength")
+	check((by["Cross to Back Lever"].needs as Array).has("Iron Cross (Full / 90°)"), "cross to back lever comes after the cross")
+	check(int(by["Front Lever (One Leg)"].step) < int(by["Front Lever (Straddle)"].step), "front lever: one leg before straddle (model order)")
+	check(int(by["Bar Muscle-up"].step) > int(by["Strict Ring Muscle-Up"].step), "bar muscle-up after the ring one")
+	check(float(by["Back Lever (Tuck)"].load_factor) < float(by["Back Lever (Straddle)"].load_factor), "back lever factors rise with the lever")
 	# --- names people write
 	for pair in [["RTO push ups", "RTO Ring Push-up"], ["Tuck planche push-ups", "Planche Push-up (Tuck)"], ["Impossible dips", "Impossible Dip"],
 			["Half lay planche", "Planche (Half-Lay)"], ["90 degree push-up", "90° Push-up"], ["Freestanding HSPU", "Freestanding Handstand Push-up"],
-			["Inverted cross", "Inverted Cross"], ["Planche (tuck)", "Planche (Tuck)"]]:
+			["Inverted cross", "Inverted Cross"], ["Planche (tuck)", "Planche (Tuck)"],
+			["One arm chin-up", "One-Arm Chin-up"], ["Archer pull-ups", "Archer Ring Pull-up"], ["Bar muscle-up", "Bar Muscle-up"],
+			["Half lay front lever", "Front Lever (Half-Lay)"], ["Iron cross pullout", "Hang Pull to Cross"], ["Muscle-up", "Strict Ring Muscle-Up"]]:
 		check(str(LogBody.match_entry(str(pair[0])).get("name", "")) == str(pair[1]), "'%s' -> %s: %s" % [pair[0], pair[1], LogBody.match_entry(str(pair[0])).get("name", "none")])
 	check(LogParse.ladder_of("Planche (Tuck)").map(func(c): return c.name) == ["Planche Lean", "Planche (Tuck)", "Planche (Advanced Tuck)", "Planche (Straddle)", "Planche (Half-Lay)", "Planche (Full)", "Planche Press to Handstand"], "planche ladder in order: %s" % [LogParse.ladder_of("Planche (Tuck)").map(func(c): return c.name)])
 

@@ -55,11 +55,12 @@ func _initialize() -> void:
 	check(ex("Back Lever Raises 2x2 (5s hold)").hold_s == 5 and ex("Back Lever Raises 2x2 (5s hold)").total == 4, "hold after sets")
 	check(ex("Ring dip 3x8 (hold 2s)").hold_s == 2 and ex("Ring dip 3x8 2s pause").hold_s == 2, "(hold 2s) / 2s pause")
 	# --- front lever rows: a ladder, easiest first
-	check(LogParse.ladder_of("Lever Rows (L-Sit)").map(func(c): return c.name) == ["Front Lever Row (Tuck)", "Front Lever Row (L-Sit)", "Front Lever Row (Advanced Tuck)", "Front Lever Row (Full)"], "lever row ladder: tuck, L-sit, advanced tuck, full")
+	check(LogParse.ladder_of("Lever Rows (L-Sit)").map(func(c): return c.name) == ["Front Lever Row (Tuck)", "Front Lever Row (L-Sit)", "Front Lever Row (Advanced Tuck)", "Front Lever Row (Straddle)", "Front Lever Row (Full)"], "lever row ladder: tuck, L-sit, advanced tuck, straddle, full")
 	check(LogParse.lookup("Open tuck lever row").is_empty(), "no open tuck rung")
 	check(LogParse.lookup("Lever Rows (L-Sit)").step == 2 and LogParse.lookup("Front lever row").name == "Front Lever Row (Full)" and LogParse.lookup("tuck lever row").step == 1, "lever row names: as written, plain = full")
 	check(LogParse.lookup("Ring row").profile == "ring_row" and LogParse.lookup("Front lever row (tuck)").profile == "front_lever_row", "ring rows (feet down) and lever rows (feet up) are different movements")
-	check(LogParse.ladder_of("Ring row").is_empty(), "no ladder where there isn't one")
+	check(LogParse.ladder_of("Back squat").is_empty(), "no ladder where there isn't one")
+	check(LogParse.ladder_of("Ring row").size() == 5, "ring rows are on the audited Rows ladder")
 	# --- gym / powerlifting grammar
 	e = ex("Bench Press  100x5, 110x3, 120x1")
 	check(e.sets.size() == 3 and e.total == 9 and is_equal_approx(e.load_kg, 120.0) and e.kind == "barbell", "weight x reps per set: %s" % e)
