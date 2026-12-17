@@ -113,7 +113,7 @@ static func _progression(box: VBoxContainer, entry: Dictionary) -> void:
 	if rank.has("fig"):
 		# "FIG II.10 D" -> "FIG II.10 · value D"
 		var f := str(rank.fig).split(" ", false)
-		bits.append("%s · value %s" % [" ".join(f.slice(0, f.size() - 1)), f[-1]] if f.size() > 1 else str(rank.fig))
+		bits.append("FIG %s · value %s" % [f[1], f[2]] if f.size() == 3 and f[0] == "FIG" else str(rank.fig))
 	_head(box, "RANK")
 	_text(box, " · ".join(bits) if not bits.is_empty() else "Not ranked by any published source yet.", 13, LogUI.TEXT).name = "RefRank"
 	var needs: Array = entry.get("needs", [])
@@ -129,7 +129,7 @@ static func _progression(box: VBoxContainer, entry: Dictionary) -> void:
 	_head(box, "LOAD")
 	var line := str(ev.get("load", "-"))
 	if float(entry.get("load_factor", 1.0)) < 1.0:
-		line += "\nThe Progress book's load index uses %.2f × the top rung's leverage for it (the index grows with the square root of load, as for weights)." % float(entry.load_factor)
+		line += "\nProgress book: tendon load %.2f × the top rung's (linear in the lever); muscle load index lower too (it grows with the square root of load)." % float(entry.load_factor)
 	_text(box, "%s (%s)" % [line, grade], 12, LogUI.MUTED).name = "RefLoad"
 
 

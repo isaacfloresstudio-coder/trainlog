@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="TrainLog"
-config/version="0.2.0"
+config/version="0.3.0"
 ; Keep recent libraries in the original Godot user data directory.
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/Logbook"

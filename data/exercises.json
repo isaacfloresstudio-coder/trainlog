@@ -77,14 +77,40 @@
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "german_hang"
+			"profile": "german_hang",
+			"ladder": "Back Lever",
+			"step": 1,
+			"rank": {
+				"og": "OG L1"
+			},
+			"needs": [
+				"Inverted Hang"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
 		},
 		{
 			"name": "Skin the Cat",
 			"group": "rings",
 			"measure": "reps",
 			"kind": "skill",
-			"profile": "skin_the_cat"
+			"profile": "skin_the_cat",
+			"ladder": "Back Lever",
+			"step": 2,
+			"rank": {
+				"og": "OG L2"
+			},
+			"needs": [
+				"German Hang"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
 		},
 		{
 			"name": "Ring Push-up",
@@ -182,7 +208,20 @@
 			"measure": "reps",
 			"kind": "bodyweight",
 			"profile": "ring_row",
-			"note": "Feet on the floor - the body is inclined, so only part of your weight is lifted"
+			"note": "Feet on the floor - the body is inclined, so only part of your weight is lifted",
+			"ladder": "Rows",
+			"step": 1,
+			"rank": {
+				"og": "OG L2"
+			},
+			"needs": [],
+			"evidence": {
+				"grade": "M",
+				"load": "37 / 53 / 68 / 79% body mass at 30 / 45 / 60 / 75° from vertical (straight arms, TRX)",
+				"sources": [
+					"Melrose"
+				]
+			}
 		},
 		{
 			"name": "Ring Row (Feet Elevated)",
@@ -196,7 +235,19 @@
 				"Elevated Ring Row"
 			],
 			"note": "Feet on a box or bench - closer to horizontal, more of your weight",
-			"variation": "Ring Row/Feet-Elevated"
+			"variation": "Ring Row/Feet-Elevated",
+			"ladder": "Rows",
+			"step": 2,
+			"needs": [
+				"Ring Row"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "69-76% BW with the body horizontal, feet on the floor or in straps",
+				"sources": [
+					"Vural"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Row (Tuck)",
@@ -213,7 +264,21 @@
 				"Tucked Front Lever Row",
 				"Tucked Lever Row"
 			],
-			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage",
+			"rank": {
+				"og": "OG L5"
+			},
+			"needs": [
+				"Front Lever (Tuck)"
+			],
+			"load_factor": 0.31,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 1.26 N·m/kg (0.31 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Row (L-Sit)",
@@ -228,7 +293,15 @@
 				"L-Sit Lever Row",
 				"L-Sit Front Lever Row"
 			],
-			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage",
+			"needs": [
+				"Front Lever Row (Tuck)"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
 		},
 		{
 			"name": "Front Lever Row (Advanced Tuck)",
@@ -244,7 +317,22 @@
 				"Adv Tuck Lever Row",
 				"Advanced Tuck Front Lever Row"
 			],
-			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage",
+			"rank": {
+				"og": "OG L6"
+			},
+			"needs": [
+				"Front Lever (Advanced Tuck)",
+				"Front Lever Row (L-Sit)"
+			],
+			"load_factor": 0.67,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 2.73 N·m/kg (0.67 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Row (Full)",
@@ -253,7 +341,7 @@
 			"kind": "bodyweight",
 			"profile": "front_lever_row",
 			"ladder": "Front Lever Row",
-			"step": 4,
+			"step": 5,
 			"aliases": [
 				"Front Lever Row",
 				"Lever Row",
@@ -261,7 +349,22 @@
 				"Full Front Lever Row",
 				"Lever Row (Full)"
 			],
-			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage"
+			"note": "Rowing from a front lever position, feet in the air - your whole body is lifted; the body position sets the leverage",
+			"rank": {
+				"og": "OG L10"
+			},
+			"needs": [
+				"Front Lever (Full)",
+				"Front Lever Row (Straddle)"
+			],
+			"load_factor": 1.0,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 4.05 N·m/kg (1.00 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Ring Pull-up",
@@ -269,7 +372,19 @@
 			"measure": "reps",
 			"kind": "bodyweight",
 			"bw": 0.95,
-			"profile": "vertical_pull"
+			"profile": "vertical_pull",
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 3,
+			"needs": [
+				"Pull-up"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "EMG: bar vs strap handles vs towel (straps, not rings)",
+				"sources": [
+					"Snarr17"
+				]
+			}
 		},
 		{
 			"name": "Strict Ring Muscle-Up",
@@ -282,98 +397,318 @@
 			"measure": "reps",
 			"kind": "bodyweight",
 			"bw": 0.95,
-			"profile": "muscle_up"
+			"profile": "muscle_up",
+			"ladder": "Muscle-ups",
+			"step": 6,
+			"rank": {
+				"og": "OG L5"
+			},
+			"needs": [
+				"Assisted Muscle-Up Transition"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "EMG ring vs bar (n=10, kipped; ratios to a manual test, not %MVIC)",
+				"sources": [
+					"Walker"
+				]
+			}
 		},
 		{
 			"name": "Front Lever (Tuck)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 1,
+			"rank": {
+				"og": "OG L4"
+			},
+			"needs": [
+				"Inverted Hang",
+				"Ring Row"
+			],
+			"load_factor": 0.31,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 1.26 N·m/kg (0.31 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever (Advanced Tuck)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 2,
+			"rank": {
+				"og": "OG L5"
+			},
+			"needs": [
+				"Front Lever (Tuck)"
+			],
+			"load_factor": 0.67,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 2.73 N·m/kg (0.67 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever (Open Tuck)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 4,
+			"needs": [
+				"Front Lever (One Leg)"
+			],
+			"load_factor": 0.84,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.40 N·m/kg (0.84 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever (Straddle)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 5,
+			"rank": {
+				"og": "OG L6",
+				"fig": "FIG age group: A part"
+			},
+			"needs": [
+				"Front Lever (Open Tuck)"
+			],
+			"load_factor": 0.91,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.69 N·m/kg (0.91 of full)",
+				"sources": [
+					"deLeva",
+					"FIGage"
+				]
+			}
 		},
 		{
 			"name": "Front Lever (Full)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 7,
+			"rank": {
+				"og": "OG L8",
+				"fig": "FIG II.13 A"
+			},
+			"needs": [
+				"Front Lever (Half-Lay)"
+			],
+			"load_factor": 1.0,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 4.05 N·m/kg (1.00 of full)",
+				"sources": [
+					"deLeva",
+					"FIG"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Raise (Tuck)",
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever Raises",
+			"step": 1,
+			"needs": [
+				"Front Lever (Tuck)"
+			],
+			"load_factor": 0.31,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 1.26 N·m/kg (0.31 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Raise (Advanced Tuck)",
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever Raises",
+			"step": 2,
+			"needs": [
+				"Front Lever (Advanced Tuck)",
+				"Front Lever Raise (Tuck)"
+			],
+			"load_factor": 0.67,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 2.73 N·m/kg (0.67 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Raise (Straddle)",
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever Raises",
+			"step": 3,
+			"needs": [
+				"Front Lever (Straddle)",
+				"Front Lever Raise (Advanced Tuck)"
+			],
+			"load_factor": 0.91,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.69 N·m/kg (0.91 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Front Lever Raise (Full)",
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
-			"profile": "front_pull"
+			"profile": "front_pull",
+			"ladder": "Front Lever Raises",
+			"step": 4,
+			"needs": [
+				"Front Lever (Full)",
+				"Front Lever Raise (Straddle)"
+			],
+			"load_factor": 1.0,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 4.05 N·m/kg (1.00 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Back Lever (Tuck)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "back_lever"
+			"profile": "back_lever",
+			"ladder": "Back Lever",
+			"step": 3,
+			"rank": {
+				"og": "OG L3"
+			},
+			"needs": [
+				"Skin the Cat"
+			],
+			"load_factor": 0.31,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 1.26 N·m/kg (0.31 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Back Lever (Advanced Tuck)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "back_lever"
+			"profile": "back_lever",
+			"ladder": "Back Lever",
+			"step": 4,
+			"rank": {
+				"og": "OG L4"
+			},
+			"needs": [
+				"Back Lever (Tuck)"
+			],
+			"load_factor": 0.67,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 2.73 N·m/kg (0.67 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
 		},
 		{
 			"name": "Back Lever (Straddle)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "back_lever"
+			"profile": "back_lever",
+			"ladder": "Back Lever",
+			"step": 5,
+			"rank": {
+				"og": "OG L5",
+				"fig": "FIG age group: A part"
+			},
+			"needs": [
+				"Back Lever (Advanced Tuck)"
+			],
+			"load_factor": 0.91,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.69 N·m/kg (0.91 of full)",
+				"sources": [
+					"deLeva",
+					"FIGage"
+				]
+			}
 		},
 		{
 			"name": "Back Lever (Full)",
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "back_lever"
+			"profile": "back_lever",
+			"ladder": "Back Lever",
+			"step": 7,
+			"rank": {
+				"og": "OG L7 (cross prerequisite)",
+				"fig": "FIG II.7 A"
+			},
+			"needs": [
+				"Back Lever (Half-Lay)"
+			],
+			"load_factor": 1.0,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 4.05 N·m/kg (1.00 of full)",
+				"sources": [
+					"deLeva",
+					"FIG"
+				]
+			}
 		},
 		{
 			"name": "Planche Lean",
@@ -576,6 +911,7 @@
 			"needs": [
 				"Iron Cross (Arms 75°)",
 				"Back Lever (Full)",
+				"Front Lever (Half-Lay)",
 				"Planche (Advanced Tuck)"
 			],
 			"load_factor": 1.0,
@@ -666,7 +1002,17 @@
 			"group": "rings",
 			"measure": "reps",
 			"kind": "bodyweight",
-			"profile": "vertical_pull"
+			"profile": "vertical_pull",
+			"ladder": "Muscle-ups",
+			"step": 3,
+			"needs": [
+				"False Grip Pull-up"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
 		},
 		{
 			"name": "Correct Ring Rotation",
@@ -713,7 +1059,22 @@
 			"group": "rings",
 			"measure": "reps",
 			"kind": "skill",
-			"profile": "muscle_up"
+			"profile": "muscle_up",
+			"ladder": "Muscle-ups",
+			"step": 5,
+			"rank": {
+				"og": "OG L3 (negatives)"
+			},
+			"needs": [
+				"Muscle-Up Transition Drill"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": [
+					"GymCan"
+				]
+			}
 		},
 		{
 			"name": "Shoulder Stand",
@@ -762,7 +1123,18 @@
 			"group": "rings",
 			"measure": "reps",
 			"kind": "skill",
-			"profile": "muscle_up"
+			"profile": "muscle_up",
+			"ladder": "Muscle-ups",
+			"step": 4,
+			"needs": [
+				"Chest-High False-Grip Pull",
+				"Ring Dip"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
 		},
 		{
 			"name": "Back Tuck Dismount",
@@ -894,7 +1266,22 @@
 			"group": "rings",
 			"measure": "seconds",
 			"kind": "hold",
-			"profile": "hang"
+			"profile": "hang",
+			"ladder": "Muscle-ups",
+			"step": 1,
+			"rank": {
+				"og": "NAIGC foundation"
+			},
+			"needs": [
+				"Active Ring Hang"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": [
+					"NAIGC"
+				]
+			}
 		},
 		{
 			"name": "Wide Ring Support",
@@ -1458,9 +1845,11 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"pectoralis_major": 0.8,
-				"latissimus_dorsi": 0.35,
-				"biceps_brachii": 0.25
+				"muscle_load": {
+					"pectoralis_major": 0.8,
+					"latissimus_dorsi": 0.35,
+					"biceps_brachii": 0.25
+				}
 			},
 			"note": "Ring dips raised pec, lats and biceps above bar dips (McKenzie 2022, raw EMG); bar values lowered by an inferred 0.1.",
 			"ladder": "Dips",
@@ -1488,7 +1877,23 @@
 			],
 			"kind": "bodyweight",
 			"bw": 0.95,
-			"profile": "vertical_pull"
+			"profile": "vertical_pull",
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 2,
+			"rank": {
+				"og": "OG L3"
+			},
+			"needs": [
+				"Chin-up",
+				"Ring Row"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "peak 148% BW (pronated)",
+				"sources": [
+					"Emerson"
+				]
+			}
 		},
 		{
 			"name": "Chin-up",
@@ -1499,7 +1904,17 @@
 			],
 			"kind": "bodyweight",
 			"bw": 0.95,
-			"profile": "chin_up"
+			"profile": "chin_up",
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 1,
+			"needs": [],
+			"evidence": {
+				"grade": "M",
+				"load": "100% BW at rest; peak 154% BW with acceleration (supinated)",
+				"sources": [
+					"Emerson"
+				]
+			}
 		},
 		{
 			"name": "Barbell Row",
@@ -2141,7 +2556,23 @@
 				"False Grip Pullup",
 				"FG Pull-up"
 			],
-			"variation": "Ring Pull-up/False-Grip"
+			"variation": "Ring Pull-up/False-Grip",
+			"ladder": "Muscle-ups",
+			"step": 2,
+			"rank": {
+				"og": "NAIGC foundation"
+			},
+			"needs": [
+				"Ring False-Grip Hold",
+				"Ring Pull-up"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": [
+					"NAIGC"
+				]
+			}
 		},
 		{
 			"name": "Back Extension",
@@ -2469,8 +2900,10 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"hip_flexors": 0.55,
-				"rectus_abdominis": 0.5
+				"muscle_load": {
+					"hip_flexors": 0.55,
+					"rectus_abdominis": 0.5
+				}
 			},
 			"aliases": [
 				"L-Sit Dip",
@@ -2543,8 +2976,10 @@
 			"bw": 0.95,
 			"profile": "ring_dip",
 			"adjust": {
-				"latissimus_dorsi": 0.35,
-				"biceps_brachii": 0.25
+				"muscle_load": {
+					"latissimus_dorsi": 0.35,
+					"biceps_brachii": 0.25
+				}
 			},
 			"aliases": [
 				"Weighted Dips"
@@ -2894,6 +3329,674 @@
 					"FIG"
 				]
 			}
+		},
+		{
+			"name": "Wide Ring Row",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "ring_row",
+			"variation": "Ring Row/Wide",
+			"aliases": [
+				"Wide Row",
+				"Wide Ring Rows"
+			],
+			"ladder": "Rows",
+			"step": 3,
+			"rank": {
+				"og": "OG L3"
+			},
+			"needs": [
+				"Ring Row (Feet Elevated)"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "Archer Ring Row",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "ring_row",
+			"aliases": [
+				"Archer Row",
+				"Archer Rows"
+			],
+			"ladder": "Rows",
+			"step": 4,
+			"rank": {
+				"og": "OG L4"
+			},
+			"needs": [
+				"Wide Ring Row"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "One-Arm Ring Row",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "ring_row",
+			"per_side": true,
+			"aliases": [
+				"One Arm Row",
+				"One-Arm Row",
+				"OA Row"
+			],
+			"ladder": "Rows",
+			"step": 5,
+			"rank": {
+				"og": "OG L7 (straddle one-arm L6)"
+			},
+			"needs": [
+				"Archer Ring Row"
+			],
+			"evidence": {
+				"grade": "Mo",
+				"load": "the whole row load on one arm (statics)",
+				"sources": []
+			}
+		},
+		{
+			"name": "L-Sit Ring Pull-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull",
+			"variation": "Ring Pull-up/L-Sit",
+			"aliases": [
+				"L-Sit Pull-up",
+				"L Pull-up",
+				"L-Pull-up"
+			],
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 4,
+			"rank": {
+				"og": "OG L4"
+			},
+			"needs": [
+				"Ring Pull-up",
+				"Ring L-Sit"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "Wide Ring Pull-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull",
+			"aliases": [
+				"Wide Pull-up",
+				"Wide Grip Pull-up"
+			],
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 5,
+			"rank": {
+				"og": "OG L5"
+			},
+			"needs": [
+				"L-Sit Ring Pull-up"
+			],
+			"evidence": {
+				"grade": "Mo",
+				"load": "model: rotator cuff share of muscle stress 20% (wide) vs 25% (pronated) vs 30% (supinated)",
+				"sources": [
+					"Urbanczyk"
+				]
+			}
+		},
+		{
+			"name": "Archer Ring Pull-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull",
+			"aliases": [
+				"Archer Pull-up",
+				"Archer Pull-ups"
+			],
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 6,
+			"rank": {
+				"og": "OG L7"
+			},
+			"needs": [
+				"Wide Ring Pull-up"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "Weighted Pull-up",
+			"group": "strength",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "vertical_pull",
+			"aliases": [
+				"Weighted Pull-ups"
+			],
+			"note": "Rank it by (body weight + added) / body weight: Overcoming Gravity levels 1.18x (L4) to 2.1x (L11).",
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 7,
+			"rank": {
+				"og": "OG L3-L11 (1x → 2.1x BW)"
+			},
+			"needs": [
+				"Pull-up"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "1RM 1.5x body mass in 82 trained men; rank by (BW + added) / BW",
+				"sources": [
+					"MunozLopez"
+				]
+			}
+		},
+		{
+			"name": "One-Arm Chin-up (Eccentric)",
+			"group": "strength",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "chin_up",
+			"per_side": true,
+			"aliases": [
+				"OAC Negative",
+				"OAC Eccentric",
+				"One-Arm Chin-up Negative"
+			],
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 8,
+			"rank": {
+				"og": "OG L8"
+			},
+			"needs": [
+				"Archer Ring Pull-up",
+				"Weighted Pull-up"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "One-Arm Chin-up",
+			"group": "strength",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "chin_up",
+			"per_side": true,
+			"aliases": [
+				"OAC",
+				"One Arm Chin-up",
+				"One-Arm Chin"
+			],
+			"ladder": "Pull-ups & One-Arm Chin-up",
+			"step": 9,
+			"rank": {
+				"og": "OG L9 (+15 lb L10, +25 lb L11)"
+			},
+			"needs": [
+				"One-Arm Chin-up (Eccentric)"
+			],
+			"evidence": {
+				"grade": "Mo",
+				"load": "100% BW on one arm (statics); no study",
+				"sources": []
+			}
+		},
+		{
+			"name": "Bar Muscle-up",
+			"group": "strength",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "muscle_up",
+			"aliases": [
+				"Bar Muscle-Up",
+				"Strict Bar Muscle-up"
+			],
+			"ladder": "Muscle-ups",
+			"step": 7,
+			"rank": {
+				"og": "OG L7 (strict)"
+			},
+			"needs": [
+				"Strict Ring Muscle-Up",
+				"Pull-up"
+			],
+			"evidence": {
+				"grade": "M",
+				"load": "EMG ring vs bar",
+				"sources": [
+					"Walker"
+				]
+			}
+		},
+		{
+			"name": "L-Sit Ring Muscle-up",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"bw": 0.95,
+			"profile": "muscle_up",
+			"variation": "Ring Muscle-up/L-Sit",
+			"aliases": [
+				"L-Sit Muscle-up"
+			],
+			"ladder": "Muscle-ups",
+			"step": 8,
+			"rank": {
+				"og": "OG L8",
+				"fig": "FIG II.57 C (interp.)"
+			},
+			"needs": [
+				"Strict Ring Muscle-Up",
+				"Ring L-Sit"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Back Lever (Half-Lay)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "back_lever",
+			"aliases": [
+				"Half Lay Back Lever",
+				"Half-Lay Back Lever"
+			],
+			"ladder": "Back Lever",
+			"step": 6,
+			"rank": {
+				"og": "OG L6"
+			},
+			"needs": [
+				"Back Lever (Straddle)"
+			],
+			"load_factor": 0.93,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.77 N·m/kg (0.93 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
+		},
+		{
+			"name": "Back Lever Pull-out",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "back_lever",
+			"aliases": [
+				"BL Pullout",
+				"Back Lever Pullout"
+			],
+			"ladder": "Back Lever",
+			"step": 8,
+			"rank": {
+				"og": "OG L8"
+			},
+			"needs": [
+				"Back Lever (Full)"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "German Hang Pull-out",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "german_pullout",
+			"aliases": [
+				"GH Pullout",
+				"German Hang Pullout"
+			],
+			"ladder": "Back Lever",
+			"step": 9,
+			"rank": {
+				"og": "OG L9"
+			},
+			"needs": [
+				"Back Lever Pull-out"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "Bent-Arm Pull to Back Lever",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "back_lever_bent_arm",
+			"aliases": [
+				"Bent Arm Pull to Back Lever"
+			],
+			"ladder": "Back Lever",
+			"step": 10,
+			"rank": {
+				"og": "OG L10",
+				"fig": "FIG II.50 B"
+			},
+			"needs": [
+				"Back Lever (Full)",
+				"Ring Pull-up"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Handstand Lower to Back Lever",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "back_lever",
+			"ladder": "Back Lever",
+			"step": 11,
+			"rank": {
+				"og": "OG L11",
+				"fig": "FIG II.62 B"
+			},
+			"needs": [
+				"Back Lever (Full)",
+				"Independent Ring Handstand"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Front Lever (One Leg)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull",
+			"aliases": [
+				"One Leg Front Lever",
+				"One-Leg Front Lever"
+			],
+			"ladder": "Front Lever",
+			"step": 3,
+			"rank": {
+				"og": "OG L7 ('Half lay / 1 Leg')"
+			},
+			"needs": [
+				"Front Lever (Advanced Tuck)"
+			],
+			"load_factor": 0.77,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.12 N·m/kg (0.77 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
+		},
+		{
+			"name": "Front Lever (Half-Lay)",
+			"group": "rings",
+			"measure": "seconds",
+			"kind": "hold",
+			"profile": "front_pull",
+			"aliases": [
+				"Half Lay Front Lever",
+				"Half-Lay Front Lever"
+			],
+			"ladder": "Front Lever",
+			"step": 6,
+			"rank": {
+				"og": "OG L7 (cross prerequisite)"
+			},
+			"needs": [
+				"Front Lever (Straddle)"
+			],
+			"load_factor": 0.93,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.77 N·m/kg (0.93 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
+		},
+		{
+			"name": "Front Lever to Inverted Hang",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_pull",
+			"ladder": "Front Lever",
+			"step": 8,
+			"rank": {
+				"og": "OG L9"
+			},
+			"needs": [
+				"Front Lever (Full)"
+			],
+			"evidence": {
+				"grade": "-",
+				"load": "-",
+				"sources": []
+			}
+		},
+		{
+			"name": "Front Lever Row (Straddle)",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "bodyweight",
+			"profile": "front_lever_row",
+			"ladder": "Front Lever Row",
+			"aliases": [
+				"Straddle Front Lever Row",
+				"Straddle Lever Row"
+			],
+			"step": 4,
+			"rank": {
+				"og": "OG L8"
+			},
+			"needs": [
+				"Front Lever (Straddle)",
+				"Front Lever Row (Advanced Tuck)"
+			],
+			"load_factor": 0.91,
+			"evidence": {
+				"grade": "Mo",
+				"load": "model 3.69 N·m/kg (0.91 of full)",
+				"sources": [
+					"deLeva"
+				]
+			}
+		},
+		{
+			"name": "Cross to Back Lever",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "cross",
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 1,
+			"rank": {
+				"og": "OG L11",
+				"fig": "FIG II.56 B"
+			},
+			"needs": [
+				"Iron Cross (Full / 90°)",
+				"Back Lever (Full)"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Straight-Arm Pull to Back Lever",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "back_lever",
+			"aliases": [
+				"Hang Pull to Back Lever"
+			],
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 2,
+			"rank": {
+				"og": "OG L14 ('Hang Pull to Back Lever')",
+				"fig": "FIG II.51 C"
+			},
+			"needs": [
+				"Back Lever (Full)",
+				"German Hang Pull-out"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Hang Pull to Cross",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "cross",
+			"aliases": [
+				"Iron Cross Pull-out",
+				"Iron Cross Pullout",
+				"Cross Pull-out"
+			],
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 3,
+			"rank": {
+				"og": "OG L13 ('Iron Cross Pullouts', interp.)",
+				"fig": "FIG II.64 D"
+			},
+			"needs": [
+				"Iron Cross (Full / 90°)",
+				"Straight-Arm Pull to Back Lever"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "-",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Azarian",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "cross",
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 4,
+			"rank": {
+				"fig": "FIG II.52 D"
+			},
+			"needs": [
+				"Iron Cross (Full / 90°)",
+				"Back Lever (Full)"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "slow roll backward from support to cross",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Nakayama",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "cross",
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 5,
+			"rank": {
+				"fig": "FIG II.58 D"
+			},
+			"needs": [
+				"Hang Pull to Cross",
+				"Back Lever (Full)"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "from back lever, pull to cross",
+				"sources": [
+					"FIG"
+				]
+			}
+		},
+		{
+			"name": "Butterfly Mount",
+			"group": "rings",
+			"measure": "reps",
+			"kind": "skill",
+			"profile": "cross",
+			"ladder": "Cross & Back Lever Pulls",
+			"step": 6,
+			"rank": {
+				"og": "OG L15"
+			},
+			"needs": [
+				"Hang Pull to Cross"
+			],
+			"evidence": {
+				"grade": "S",
+				"load": "not a FIG element",
+				"sources": []
+			}
 		}
 	],
 	"bw_sources": "bw = estimated share of body mass moved (EFFECTIVE ratio only). Push-ups 0.64: measured with force plates, top position (Ebben et al. 2011, J Strength Cond Res). Others are segment-model estimates from Winter's anthropometric tables (hand 0.6%, forearm 1.6%, foot 1.45%, shank 4.65% of body mass): pull-ups/dips/HSPU 0.95 (both hands+forearms excluded), pistol/shrimp 0.94 (one shank+foot), squats 0.88 (both shanks+feet). Exercises without bw use the EXACT ratio.",
@@ -2907,6 +4010,7 @@
 	},
 	"audit": {
 		"push": "2026-12-17: Isaac approved every row and proposal as drafted (\"aligned with all\")",
+		"pull": "2026-12-17: Isaac approved the pull sheet: front lever order as drafted (model), bar muscle-up after ring, cross to back lever above the full cross, and a half-lay front lever before the full cross",
 		"sources": {
 			"FIG": "FIG Men's Artistic Gymnastics Code of Points 2025-2028 (14 Apr 2025), rings pp. 63-76",
 			"OG": "Low S. Overcoming Gravity, 2nd ed. - progression charts pp. 30-33 (print PDF) and the author's Google Sheet",
@@ -2920,7 +4024,20 @@
 			"Bernasconi": "Bernasconi SM et al. (iron cross EMG/force, abstracts)",
 			"Scharer": "Schärer C et al. (ring strength elements: required device force, regression model)",
 			"deLeva": "de Leva P 1996. J Biomech 29(9):1223-1230 (segment parameters used by the lever model)",
-			"blogs": "Coaching blogs/vendors only (Berg Movement, calisthenics.com, Coach Bachmann) - disagree"
+			"blogs": "Coaching blogs/vendors only (Berg Movement, calisthenics.com, Coach Bachmann) - disagree",
+			"Melrose": "Melrose D, Dawes J 2015. Resistance characteristics of the TRX Suspension Training System at different angles. J Athl Enhancement 4(1) (kg tables read from secondary text)",
+			"Vural": "Vural F et al. 2023. Can different variations of suspension exercises provide adequate loads...? PLoS One 18(9):e0291608",
+			"Emerson": "Emerson T et al. 2014. Peak force during assisted and unassisted pull-ups. ISBS Proceedings 32:633-636",
+			"Snarr17": "Snarr RL et al. 2017. EMG of traditional, suspension device and towel pull-ups. J Hum Kinet 58:5-13",
+			"Urbanczyk": "Urbanczyk CA et al. 2020. Rotator cuff loading in three pull-up techniques (musculoskeletal model). Scand J Med Sci Sports 30(11):2205-14",
+			"Walker": "Walker CW et al. 2023. Muscle activity in ring vs bar muscle-ups. Int J Exerc Sci 16(1):1451-60 (n=10, kipped)",
+			"Jukes": "Jukes C et al. 2022. Mechanism of distal biceps tendon rupture: video analysis of 57 ruptures. Bone Jt Open 3(10):826-31",
+			"Takeuchi": "Takeuchi/Gendre case series: rings were the onset for 10 of 27 SLAP lesions; 12 of 30 operated shoulders",
+			"MunozLopez": "Munoz-Lopez M et al. 2017. Load-, force-, and power-velocity relationships in the prone pull-up. Int J Sports Physiol Perform 12(9):1249-55 (abstract only)",
+			"NAIGC": "NAIGC Introduction to Men's Artistic Gymnastics: Foundations, Skill Progressions, and Basic Routines",
+			"FIGage": "FIG MAG Age Group Development and Competition Program, ed. 1 (2021)",
+			"USAG": "USA Gymnastics Men's Development Program, Junior Competition Manual 2025-2028 (Aug 2026)",
+			"GymCan": "Gymnastics Canada, Provincial 1-2 MAG Coaches and Judges Manual (Oct 2024)"
 		}
 	}
 }
