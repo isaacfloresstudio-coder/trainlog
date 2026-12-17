@@ -50,8 +50,9 @@ main = r'''<main id="main" class="lt">
 .lt tbody tr[data-n]{cursor:pointer}.lt tbody tr[data-n]:hover td.name{background:var(--gold)}
 .lt td.ev{font-size:11.5px;padding:0 6px;color:var(--muted);white-space:nowrap}
 .lt .dot{display:inline-block;width:8px;height:8px;border:1px solid var(--ink);margin-right:4px}
-.lt #drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--paper2);border-left:3px solid var(--ink);padding:16px;overflow:auto;transform:translateX(105%);transition:transform .15s;z-index:20;color:var(--ink)}
-.lt #drawer.on{transform:none}.lt #drawer h3{margin:0 0 4px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.6}
+.lt #drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--paper2);border-left:3px solid var(--ink);padding:16px;overflow:auto;z-index:20;color:var(--ink);display:none}
+.lt #drawer.on{display:block}
+.lt input[type=search]{max-width:100%}.lt #drawer h3{margin:0 0 4px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.6}
 .lt .wrow{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:2px 0}.lt .wrow span{width:160px}.lt .wrow em{display:block;height:10px;background:var(--walnut)}
 .lt .card2{background:var(--paper2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:12px 16px;margin:16px 0;color:var(--ink)}
 .lt .ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 14px}
