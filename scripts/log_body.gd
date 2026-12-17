@@ -142,6 +142,10 @@ static func analyze(index: LogIndex, from: String, to: String) -> Dictionary:
 			var share := float(entry.get("load_bw", -1.0))
 			if share < 0.0:
 				share = float(prof.get("bodyweight_fraction", 1.0))
+			# a shorter lever loads the same tissues less (tuck planche 0.31 of a full one's shoulder
+			# moment): it lowers the effective load the core's index uses (which grows with its square
+			# root, as for added weight); hard-set counts don't change (a hard set is a hard set for you)
+			share *= float(entry.get("load_factor", 1.0))
 			var ex := {"muscle_load": prof.get("muscle_load", {}), "tendon_load": prof.get("tendon_load", {}),
 				"bodyweight_fraction": 0.0 if str(e.get("kind", "")) in LogParse.EXTERNAL else share}
 			for s in e.sets:

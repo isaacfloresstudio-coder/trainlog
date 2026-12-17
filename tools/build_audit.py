@@ -96,7 +96,7 @@ fam("vertical", "Handstand push-ups and presses", "Harder by: more of the body o
 ])
 fam("planche", "Planche (rings)", "Harder by lever: the shoulders must carry the body's weight at a longer horizontal distance. Model shoulder moment rises tuck %.2f → adv. tuck %.2f → straddle %.2f → half-lay %.2f → full %.2f N·m/kg." % (PL["tuck"], PL["adv"], PL["str"], PL["half"], PL["full"]), [
     ("Planche Lean", "Planche Lean", ["RTO support", "Ring push-up"], "- (OG: frog stand L4)", "", "depends on lean; feet carry the rest", "Mo", "", "same weights as Full Planche", "scale by a lean-dependent load factor"),
-    ("Planche (Tuck)", "Planche (Tuck)", ["Planche Lean", "L-Sit"], "OG L6", "", "model " + mo(PL["tuck"]), "Mo", "deLeva", "same weights as Full Planche", "load factor %.2f of full" % (PL["tuck"] / PL["full"])),
+    ("Planche (Tuck)", "Planche (Tuck)", ["Planche Lean", "Ring L-Sit"], "OG L6", "", "model " + mo(PL["tuck"]), "Mo", "deLeva", "same weights as Full Planche", "load factor %.2f of full" % (PL["tuck"] / PL["full"])),
     ("Planche (Advanced Tuck)", "Planche (Advanced Tuck)", ["Planche (Tuck)"], "OG L8", "", "model " + mo(PL["adv"]), "Mo", "deLeva", "same weights as Full Planche", "load factor %.2f" % (PL["adv"] / PL["full"])),
     ("Planche (Straddle)", "Planche (Straddle)", ["Planche (Advanced Tuck)"], "OG L10", "FIG II.19 A", "model " + mo(PL["str"]) + " (legs 45° each)", "Mo", "deLeva", "same weights as Full Planche", "load factor %.2f" % (PL["str"] / PL["full"])),
     ("Planche (Half-Lay)", None, ["Planche (Straddle)"], "OG L12", "", "model " + mo(PL["half"]), "Mo", "deLeva", "", "add"),
@@ -108,7 +108,7 @@ fam("straight", "Cross, Maltese, Victorian", "Harder by arm angle (cross: model 
     ("Iron Cross (arms 45°)", "Iron Cross (Arms 45°)", ["Wide RTO support", "Ring dip"], "OG L9 (cross progressions)", "", "model " + mo(CR[45]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[45] / CR[90])),
     ("Iron Cross (arms 60°)", "Iron Cross (Arms 60°)", ["Iron Cross (arms 45°)"], "OG L9", "", "model " + mo(CR[60]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[60] / CR[90])),
     ("Iron Cross (arms 75°)", "Iron Cross (Arms 75°)", ["Iron Cross (arms 60°)"], "OG L9", "", "model " + mo(CR[75]), "Mo", "deLeva", "same weights as full cross", "load factor %.2f" % (CR[75] / CR[90])),
-    ("Iron Cross (full)", "Iron Cross (Full / 90°)", ["Iron Cross (arms 75°)", "Back Lever", "Planche (Advanced Tuck)"], "OG L10", "FIG II.15 C", "model " + mo(CR[90]) + "; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts)", "M", "Bernasconi, deLeva", "", ""),
+    ("Iron Cross (full)", "Iron Cross (Full / 90°)", ["Iron Cross (arms 75°)", "Back Lever (Full)", "Planche (Advanced Tuck)"], "OG L10", "FIG II.15 C", "model " + mo(CR[90]) + "; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts)", "M", "Bernasconi, deLeva", "", ""),
     ("Inverted cross", None, ["Iron Cross (full)", "Independent Ring Handstand"], "OG L16", "FIG II.4 D", "model as cross (arms horizontal, body inverted)", "Mo", "FIG", "", "add"),
     ("Maltese (feet / band assisted)", "Maltese (Band-Assisted)", ["Planche (Full)", "Iron Cross (full)"], "-", "", "assistance removes an unknown share", "I", "", "same weights as full Maltese", "PocketLog's two trees disagree on the prerequisite (cross vs full planche): your call"),
     ("Maltese (straddle)", "Maltese (Straddle)", ["Maltese (feet / band assisted)"], "-", "", "shorter lever than full (model needs a straddle Maltese pose)", "Mo", "", "same weights as full Maltese", ""),
@@ -132,6 +132,8 @@ def tissue(cat_name):
     return txt, ("identical to: " + ", ".join(same[:4]) + (" +%d" % (len(same) - 4) if len(same) > 4 else "")) if same else ""
 
 
+APPROVED = "2026-12-17: Isaac approved every row and proposal as drafted (\"aligned with all\")"
+
 GRADE = {"M": ("MEASURED", "#5f7a3a"), "Mo": ("MODEL", "#3f6a8a"), "I": ("INFERENCE", "#c0853e"), "S": ("SOURCED RANK", "#68452f"), "-": ("NOTHING", "#a89878")}
 
 out = []
@@ -143,8 +145,13 @@ for f in FAM:
                      "load": load, "grade": gr, "src": src, "tissue": t, "same": same, "note": note, "proposal": prop})
     out.append({**f, "rows": rows})
 
-data = json.dumps({"fam": out, "grade": GRADE, "src": SRC, "pu_check": {"model_flat": round(PU["flat"][0], 3), "measured_static_up": "0.65-0.69"}}, ensure_ascii=False)
-html = (ROOT / "tools/audit_template.html").read_text(encoding="utf-8").replace("__DATA__", data)
-(ROOT / "docs/audit").mkdir(parents=True, exist_ok=True)
-(ROOT / "docs/audit/push_audit.html").write_text(html, encoding="utf-8")
-print("wrote docs/audit/push_audit.html:", sum(len(f["rows"]) for f in out), "rows in", len(out), "families")
+def write_sheet():
+    data = json.dumps({"approved": APPROVED, "fam": out, "grade": GRADE, "src": SRC, "pu_check": {"model_flat": round(PU["flat"][0], 3), "measured_static_up": "0.65-0.69"}}, ensure_ascii=False)
+    html = (ROOT / "tools/audit_template.html").read_text(encoding="utf-8").replace("__DATA__", data)
+    (ROOT / "docs/audit").mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/audit/push_audit.html").write_text(html, encoding="utf-8")
+    print("wrote docs/audit/push_audit.html:", sum(len(f["rows"]) for f in out), "rows in", len(out), "families")
+
+
+if __name__ == "__main__":
+    write_sheet()

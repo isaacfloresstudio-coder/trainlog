@@ -74,6 +74,18 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "Dips",
+      "step": 1,
+      "rank": {
+        "og": "OG L1"
+      },
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "100% BW (only contact)",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -104,6 +116,20 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "Dips",
+      "step": 2,
+      "rank": {
+        "og": "OG L2"
+      },
+      "needs": [
+        "Basic Ring Support"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "100% BW",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -135,6 +161,20 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 1,
+      "rank": {
+        "og": "OG L2 (RTO support)"
+      },
+      "needs": [
+        "RTO Support"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "100% BW",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -159,6 +199,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Vertical upside-down hang with straight arms.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -185,6 +231,12 @@
       "evidence": "Anatomical inference; the anterior shoulder and biceps long head are lengthened. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hang with the shoulders in deep extension behind the body; a loaded end-range stretch.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -211,6 +263,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Rotation from hang through inverted hang toward German hang and back.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -240,6 +298,23 @@
         "https://dau.url.edu/handle/20.500.14342/4391"
       ],
       "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 2,
+      "rank": {
+        "og": "OG L4 (wide L3)"
+      },
+      "needs": [
+        "Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "≈ floor push-up hand load (statics); EMG: triceps/serratus/core up on straps",
+        "sources": [
+          "Snarr",
+          "Calatayud"
+        ]
+      },
       "bodyweight_fraction": 0.66
     },
     {
@@ -271,6 +346,23 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
       ],
       "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 4,
+      "rank": {
+        "og": "OG L4"
+      },
+      "needs": [
+        "Basic Ring Support",
+        "Bar Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "ring vs bar: more pec, lats, biceps; less shoulder extension (61.7°)",
+        "sources": [
+          "McKenzie"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -279,7 +371,7 @@
       "kind": "bodyweight",
       "measure": "reps",
       "profile": "ring_dip",
-      "variation": "",
+      "variation": "Ring Dip/RTO",
       "aliases": [],
       "muscle": {
         "triceps_brachii": 1.0,
@@ -287,7 +379,7 @@
         "anterior_deltoid": 0.7,
         "latissimus_dorsi": 0.45,
         "serratus_anterior": 0.4,
-        "biceps_brachii": 0.35,
+        "biceps_brachii": 0.5,
         "lower_trapezius": 0.35,
         "trunk_stabilizers": 0.35
       },
@@ -295,13 +387,29 @@
         "distal_triceps_tendon": 0.8,
         "pectoralis_tendon": 0.7,
         "rotator_cuff_tendons": 0.55,
-        "biceps_long_head_tendon": 0.45
+        "biceps_long_head_tendon": 0.45,
+        "distal_biceps_tendon": 0.55
       },
       "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
       "sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
       ],
       "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 7,
+      "rank": {
+        "og": "OG L7-L9"
+      },
+      "needs": [
+        "Ring Dip",
+        "RTO Support"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -333,6 +441,18 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
       ],
       "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 9,
+      "rank": {},
+      "needs": [
+        "Ring Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -363,6 +483,12 @@
         "https://www.asep.org/asep/asep/JEPonlineDecember2013_Snarr_Esco.pdf"
       ],
       "movement": "Inclined horizontal pull; the body angle sets the share of body weight lifted.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -393,6 +519,12 @@
         "https://www.asep.org/asep/asep/JEPonlineDecember2013_Snarr_Esco.pdf"
       ],
       "movement": "Inclined horizontal pull; the body angle sets the share of body weight lifted.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.75
     },
     {
@@ -422,6 +554,12 @@
       "evidence": "Anatomical inference combining front lever and row mechanics. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal row from a front-lever body shape; front-lever trunk demand plus elbow flexion.",
+      "ladder": "Front Lever Row",
+      "step": 1,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -451,6 +589,12 @@
       "evidence": "Anatomical inference combining front lever and row mechanics. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal row from a front-lever body shape; front-lever trunk demand plus elbow flexion.",
+      "ladder": "Front Lever Row",
+      "step": 2,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -480,6 +624,12 @@
       "evidence": "Anatomical inference combining front lever and row mechanics. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal row from a front-lever body shape; front-lever trunk demand plus elbow flexion.",
+      "ladder": "Front Lever Row",
+      "step": 3,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -509,6 +659,12 @@
       "evidence": "Anatomical inference combining front lever and row mechanics. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal row from a front-lever body shape; front-lever trunk demand plus elbow flexion.",
+      "ladder": "Front Lever Row",
+      "step": 4,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -540,6 +696,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -571,6 +733,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/38288256/"
       ],
       "movement": "Combined pull, transition and dip; whole-repetition estimate, not phase-resolved analysis.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -602,6 +770,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -633,6 +807,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -664,6 +844,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -695,6 +881,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -726,6 +918,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -757,6 +955,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -788,6 +992,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -819,6 +1029,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -850,6 +1066,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -878,6 +1100,12 @@
       "evidence": "Anatomical inference only; grip, shoulder position and assistance require review. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down straight-arm lever with the arms behind the torso; resist further shoulder extension. Face-down body line held by the posterior chain.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -906,6 +1134,12 @@
       "evidence": "Anatomical inference only; grip, shoulder position and assistance require review. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down straight-arm lever with the arms behind the torso; resist further shoulder extension. Face-down body line held by the posterior chain.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -934,6 +1168,12 @@
       "evidence": "Anatomical inference only; grip, shoulder position and assistance require review. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down straight-arm lever with the arms behind the torso; resist further shoulder extension. Face-down body line held by the posterior chain.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -962,6 +1202,12 @@
       "evidence": "Anatomical inference only; grip, shoulder position and assistance require review. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down straight-arm lever with the arms behind the torso; resist further shoulder extension. Face-down body line held by the posterior chain.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -990,6 +1236,21 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 1,
+      "rank": {
+        "og": "- (OG: frog stand L4)"
+      },
+      "needs": [
+        "RTO Support",
+        "Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "depends on lean; feet carry the rest",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1018,6 +1279,23 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 2,
+      "rank": {
+        "og": "OG L6"
+      },
+      "needs": [
+        "Planche Lean",
+        "Ring L-Sit"
+      ],
+      "load_factor": 0.31,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 1.26 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1046,6 +1324,22 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 3,
+      "rank": {
+        "og": "OG L8"
+      },
+      "needs": [
+        "Planche (Tuck)"
+      ],
+      "load_factor": 0.67,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 2.73 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1074,6 +1368,23 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 4,
+      "rank": {
+        "og": "OG L10",
+        "fig": "FIG II.19 A"
+      },
+      "needs": [
+        "Planche (Advanced Tuck)"
+      ],
+      "load_factor": 0.91,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 3.69 N·m/kg (legs 45° each)",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1102,6 +1413,23 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 6,
+      "rank": {
+        "og": "OG L14",
+        "fig": "FIG II.9 C"
+      },
+      "needs": [
+        "Planche (Half-Lay)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 4.05 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1129,6 +1457,23 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778705/"
       ],
       "movement": "Upright straight-arm shoulder adduction; hold or move between cross and support.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 2,
+      "rank": {
+        "og": "OG L9 (cross progressions)"
+      },
+      "needs": [
+        "Wide RTO Support",
+        "Ring Dip"
+      ],
+      "load_factor": 0.71,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 3.91 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1156,6 +1501,22 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778705/"
       ],
       "movement": "Upright straight-arm shoulder adduction; hold or move between cross and support.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 3,
+      "rank": {
+        "og": "OG L9"
+      },
+      "needs": [
+        "Iron Cross (Arms 45°)"
+      ],
+      "load_factor": 0.87,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 4.79 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1183,6 +1544,22 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778705/"
       ],
       "movement": "Upright straight-arm shoulder adduction; hold or move between cross and support.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 4,
+      "rank": {
+        "og": "OG L9"
+      },
+      "needs": [
+        "Iron Cross (Arms 60°)"
+      ],
+      "load_factor": 0.97,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 5.35 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1210,6 +1587,26 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778705/"
       ],
       "movement": "Upright straight-arm shoulder adduction; hold or move between cross and support.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 5,
+      "rank": {
+        "og": "OG L10",
+        "fig": "FIG II.15 C"
+      },
+      "needs": [
+        "Iron Cross (Arms 75°)",
+        "Back Lever (Full)",
+        "Planche (Advanced Tuck)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "model 5.54 N·m/kg; measured max cross force 67.9 ± 14.2% BW on a device (52 gymnasts)",
+        "sources": [
+          "Bernasconi",
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1239,6 +1636,12 @@
       "evidence": "Anatomical inference; hip-flexor demand from leg mass ahead of the hips. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support with the legs raised (tuck, L, straddle or V); hip flexion held against gravity.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1269,6 +1672,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1298,6 +1707,12 @@
       "evidence": "Anatomical inference; hip-flexor demand from leg mass ahead of the hips. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support with the legs raised (tuck, L, straddle or V); hip flexion held against gravity.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1323,6 +1738,12 @@
       "evidence": "Anatomical inference; hip-flexor demand from leg mass ahead of the hips. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support with the legs raised (tuck, L, straddle or V); hip flexion held against gravity.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1352,6 +1773,12 @@
       "evidence": "Anatomical inference; hip-flexor demand from leg mass ahead of the hips. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support with the legs raised (tuck, L, straddle or V); hip flexion held against gravity.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1366,7 +1793,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Basic Straight-Leg Swings",
@@ -1380,7 +1813,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Assisted False-Grip Hang",
@@ -1404,6 +1843,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hanging below the rings; grip carries body weight, active hang adds scapular depression.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1435,6 +1880,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1449,7 +1900,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Swing to Inverted Hang",
@@ -1473,6 +1930,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Vertical upside-down hang with straight arms.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1502,6 +1965,12 @@
       "evidence": "Anatomical inference; hip-flexor demand from leg mass ahead of the hips. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support with the legs raised (tuck, L, straddle or V); hip flexion held against gravity.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1530,6 +1999,12 @@
         "https://doi.org/10.1519/JSC.0000000000005074"
       ],
       "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1544,7 +2019,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Assisted Muscle-Up Transition",
@@ -1575,6 +2056,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/38288256/"
       ],
       "movement": "Combined pull, transition and dip; whole-repetition estimate, not phase-resolved analysis.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1605,6 +2092,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1632,6 +2125,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm inverted balance with full shoulder flexion and elevation.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1658,6 +2157,21 @@
       "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 6,
+      "rank": {
+        "og": "OG L8 (wide L7)"
+      },
+      "needs": [
+        "Handstand Push-up",
+        "Feet-in-Straps Handstand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "≈100% BW",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1689,6 +2203,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/38288256/"
       ],
       "movement": "Combined pull, transition and dip; whole-repetition estimate, not phase-resolved analysis.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1703,7 +2223,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Backward Roll to Support",
@@ -1717,7 +2243,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Forward Roll to Support",
@@ -1731,7 +2263,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Feet-in-Straps Handstand",
@@ -1758,6 +2296,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm inverted balance with full shoulder flexion and elevation.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1772,7 +2316,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Independent Ring Handstand",
@@ -1799,6 +2349,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm inverted balance with full shoulder flexion and elevation.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1813,7 +2369,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Back Uprise",
@@ -1827,7 +2389,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Forward Roll to Swing",
@@ -1841,7 +2409,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Dislocate",
@@ -1855,7 +2429,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Inlocate",
@@ -1869,7 +2449,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Kip to Support",
@@ -1883,7 +2469,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Bent-Arm Bent-Body Press",
@@ -1909,6 +2501,24 @@
       "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 8,
+      "rank": {
+        "og": "OG L8",
+        "fig": "FIG II.25 A"
+      },
+      "needs": [
+        "Ring Dip",
+        "Shoulder Stand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -1923,7 +2533,13 @@
       "tendon": {},
       "evidence": "",
       "sources": [],
-      "movement": ""
+      "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {}
     },
     {
       "name": "Hanging Knee Raise",
@@ -1946,6 +2562,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip flexion and posterior pelvic tilt from a hang (knee raise, toes-to-bar).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.35
     },
     {
@@ -1970,6 +2592,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hanging below the rings; grip carries body weight, active hang adds scapular depression.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -1994,6 +2622,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Small-range scapular depression from a straight-arm hang.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2018,6 +2652,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hanging below the rings; grip carries body weight, active hang adds scapular depression.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2048,6 +2688,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Straight-arm support above the rings with depressed, protracted shoulders (serratus holds the scapula against the ribcage); turnout adds elbow-flexor and biceps demand.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2075,6 +2721,12 @@
       "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2102,6 +2754,19 @@
       "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 7,
+      "rank": {},
+      "needs": [
+        "Planche (Full)",
+        "Iron Cross (Full / 90°)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "I",
+        "load": "assistance removes an unknown share",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -2129,6 +2794,12 @@
       "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2156,6 +2827,18 @@
       "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 8,
+      "rank": {},
+      "needs": [
+        "Maltese (Band-Assisted)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "shorter lever than full (model needs a straddle Maltese pose)",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -2183,6 +2866,24 @@
       "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 9,
+      "rank": {
+        "og": "OG L17 (weighted-dips chart)",
+        "fig": "FIG II.10 D"
+      },
+      "needs": [
+        "Maltese (Straddle)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 5.54 N·m/kg net shoulder moment; Schärer: device force 63% / 94% BW (concentric / eccentric)",
+        "sources": [
+          "Scharer",
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -2211,6 +2912,12 @@
       "evidence": "Anatomical inference from front lever and cross mechanics; no Victorian-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-up horizontal body with straight arms wide; front-lever-side shoulder extension combined with adduction.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2239,6 +2946,12 @@
       "evidence": "Anatomical inference from front lever and cross mechanics; no Victorian-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-up horizontal body with straight arms wide; front-lever-side shoulder extension combined with adduction.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -2267,6 +2980,23 @@
       "evidence": "Anatomical inference from front lever and cross mechanics; no Victorian-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-up horizontal body with straight arms wide; front-lever-side shoulder extension combined with adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 12,
+      "rank": {
+        "og": "OG sheet L9-L13 (bars)"
+      },
+      "needs": [
+        "Back Lever (Full)",
+        "Maltese (Straddle)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "I",
+        "load": "-",
+        "sources": [
+          "OGs"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -2295,6 +3025,24 @@
       "evidence": "Anatomical inference from front lever and cross mechanics; no Victorian-specific study found. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-up horizontal body with straight arms wide; front-lever-side shoulder extension combined with adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 13,
+      "rank": {
+        "og": "OG sheet L15",
+        "fig": "FIG II.11 E"
+      },
+      "needs": [
+        "Victorian (Straddle)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 5.54 N·m/kg (as Maltese, moment in extension)",
+        "sources": [
+          "FIG",
+          "deLeva"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -2324,6 +3072,12 @@
         "https://era.library.ualberta.ca/items/8562bc34-0ecf-4d8c-92b0-6ace198be6b1"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2353,6 +3107,12 @@
         "https://doi.org/10.1519/JSC.0b013e31818546bb"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2382,6 +3142,12 @@
         "https://doi.org/10.1519/JSC.0b013e31818546bb"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2409,6 +3175,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Single-leg knee and hip flexion to depth (pistol, shrimp, skater); balance on one foot.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.94
     },
     {
@@ -2436,6 +3208,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Single-leg knee and hip flexion to depth (pistol, shrimp, skater); balance on one foot.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.94
     },
     {
@@ -2463,6 +3241,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Single-leg knee and hip flexion to depth (pistol, shrimp, skater); balance on one foot.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.94
     },
     {
@@ -2490,6 +3274,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Single-leg knee and hip flexion to depth (pistol, shrimp, skater); balance on one foot.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.94
     },
     {
@@ -2517,6 +3307,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Single-leg knee and hip flexion to depth (pistol, shrimp, skater); balance on one foot.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.94
     },
     {
@@ -2544,6 +3340,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2571,6 +3373,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2598,6 +3406,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2625,6 +3439,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2652,6 +3472,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2674,6 +3500,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Knee flexion with the hips extended - long-length quadriceps loading.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.88
     },
     {
@@ -2696,6 +3528,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Eccentric knee flexion against bodyweight (also sliding hamstring curl).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.7
     },
     {
@@ -2718,6 +3556,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Eccentric knee flexion against bodyweight (also sliding hamstring curl).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.7
     },
     {
@@ -2744,6 +3588,12 @@
       "evidence": "Anatomical inference: knee-soft hip hinge that lengthens the hamstrings. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2770,6 +3620,12 @@
       "evidence": "Anatomical inference: knee-soft hip hinge that lengthens the hamstrings. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2804,6 +3660,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2832,6 +3694,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/26214739/"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2860,6 +3728,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/26214739/"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2888,6 +3762,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/26214739/"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2910,6 +3790,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Eccentric knee flexion against bodyweight (also sliding hamstring curl).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.7
     },
     {
@@ -2930,6 +3816,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Isolated knee extension.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2950,6 +3842,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Isolated knee flexion.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2973,6 +3871,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Machine knee and hip extension with the trunk supported (also hack / smith squat).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -2995,6 +3899,12 @@
         "https://nata.kglmeridian.com/view/journals/attr/52/2/article-p89.xml"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3017,6 +3927,12 @@
         "https://nata.kglmeridian.com/view/journals/attr/52/2/article-p89.xml"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3034,6 +3950,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Ankle dorsiflexion.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.1
     },
     {
@@ -3056,6 +3978,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Isometric knee flexion near 90 degrees.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -3080,6 +4008,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Jumps and landings - fast stretch-shortening loading of the knee and ankle.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -3104,6 +4038,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Jumps and landings - fast stretch-shortening loading of the knee and ankle.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -3128,6 +4068,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Jumps and landings - fast stretch-shortening loading of the knee and ankle.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -3148,6 +4094,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Side plank with the top leg supported - adductor isometric.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.5
     },
     {
@@ -3177,6 +4129,22 @@
         "https://dau.url.edu/handle/20.500.14342/4391"
       ],
       "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 1,
+      "rank": {
+        "og": "OG L1"
+      },
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "67-69% BW static top; 64% peak (Ebben)",
+        "sources": [
+          "Suprak",
+          "Mier",
+          "Ebben"
+        ]
+      },
       "bodyweight_fraction": 0.66
     },
     {
@@ -3203,6 +4171,20 @@
       "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 1,
+      "rank": {
+        "og": "OG L1"
+      },
+      "needs": [
+        "Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "no force study",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -3229,6 +4211,20 @@
       "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 3,
+      "rank": {
+        "og": "OG L5"
+      },
+      "needs": [
+        "Wall Headstand Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "≈100% BW",
+        "sources": []
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -3260,6 +4256,22 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
       ],
       "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 3,
+      "rank": {
+        "og": "OG L3 (PB dips)"
+      },
+      "needs": [
+        "Basic Ring Support"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "EMG vs bench/ring dips (raw mV)",
+        "sources": [
+          "McKenzie"
+        ]
+      },
       "bodyweight_fraction": 1.0
     },
     {
@@ -3291,6 +4303,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -3321,6 +4339,12 @@
         "https://doi.org/10.1519/JSC.0b013e3181f1598c"
       ],
       "movement": "Supinated-grip vertical pull.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -3351,6 +4375,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3379,6 +4409,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3407,6 +4443,12 @@
         "https://www.bisp-surf.de/Record/PU201311007613"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3430,6 +4472,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip flexion and posterior pelvic tilt from a hang (knee raise, toes-to-bar).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.35
     },
     {
@@ -3453,6 +4501,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip flexion and posterior pelvic tilt from a hang (knee raise, toes-to-bar).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.35
     },
     {
@@ -3474,6 +4528,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Holding the trunk against extension (plank, hollow hold, dragon flag).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -3494,6 +4554,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Holding the trunk against extension (plank, hollow hold, dragon flag).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -3514,6 +4580,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Holding the trunk against extension (plank, hollow hold, dragon flag).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -3534,6 +4606,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Prone isometric spinal and hip extension (arch / superman hold).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.45
     },
     {
@@ -3559,6 +4637,12 @@
       "evidence": "Anatomical inference: anti-extension with shoulder flexion as the bar rolls out. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.5
     },
     {
@@ -3587,6 +4671,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3615,6 +4705,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3643,6 +4739,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3671,6 +4773,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3699,6 +4807,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3727,6 +4841,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3758,6 +4878,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3792,6 +4918,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3826,6 +4958,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3860,6 +4998,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3894,6 +5038,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3928,6 +5078,12 @@
         "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2025.1597209/full"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3957,6 +5113,12 @@
         "https://era.library.ualberta.ca/items/8562bc34-0ecf-4d8c-92b0-6ace198be6b1"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -3986,6 +5148,12 @@
         "https://era.library.ualberta.ca/items/8562bc34-0ecf-4d8c-92b0-6ace198be6b1"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4015,6 +5183,12 @@
         "https://era.library.ualberta.ca/items/8562bc34-0ecf-4d8c-92b0-6ace198be6b1"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4044,6 +5218,12 @@
         "https://era.library.ualberta.ca/items/8562bc34-0ecf-4d8c-92b0-6ace198be6b1"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4070,6 +5250,12 @@
       "evidence": "Anatomical inference: knee-soft hip hinge that lengthens the hamstrings. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4100,6 +5286,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4129,6 +5321,12 @@
       "evidence": "Anatomical inference: leg dip-and-drive followed by an overhead lockout. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4153,6 +5351,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4175,6 +5379,12 @@
       "evidence": "Anatomical inference: scapular elevation holding a barbell. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4202,6 +5412,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4230,6 +5446,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4258,6 +5480,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4286,6 +5514,12 @@
         "https://www.bisp-surf.de/Record/PU201311007613"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4307,6 +5541,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Shoulder abduction with straight-ish arms.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4328,6 +5568,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal shoulder abduction (reverse fly, rear-delt machine).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4358,6 +5604,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4382,6 +5634,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4405,6 +5663,12 @@
       "evidence": "Anatomical inference: pronated grip reduces biceps leverage. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4429,6 +5693,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4451,6 +5721,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal shoulder adduction with nearly straight arms (fly, pec deck, cable crossover).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4478,6 +5754,12 @@
       "evidence": "Anatomical inference for split-stance squats and lunges. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4500,6 +5782,12 @@
       "evidence": "Anatomical inference: scapular elevation holding a barbell. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4519,6 +5807,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Isolated elbow extension (pushdown, overhead extension).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4545,6 +5839,12 @@
       "evidence": "Anatomical inference: knee-soft hip hinge that lengthens the hamstrings. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4571,6 +5871,12 @@
       "evidence": "Anatomical inference: knee-soft hip hinge that lengthens the hamstrings. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4602,6 +5908,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -4632,6 +5944,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4654,6 +5972,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal shoulder adduction with nearly straight arms (fly, pec deck, cable crossover).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4676,6 +6000,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Horizontal shoulder adduction with nearly straight arms (fly, pec deck, cable crossover).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4704,6 +6034,12 @@
         "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/pdf"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4732,6 +6068,12 @@
         "https://www.bisp-surf.de/Record/PU201311007613"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4751,6 +6093,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Isolated elbow extension (pushdown, overhead extension).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4775,6 +6123,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4798,6 +6152,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Rope pull to the face with external rotation.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4821,6 +6181,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Machine knee and hip extension with the trunk supported (also hack / smith squat).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4844,6 +6210,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Machine knee and hip extension with the trunk supported (also hack / smith squat).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4866,6 +6238,12 @@
         "https://nata.kglmeridian.com/view/journals/attr/52/2/article-p89.xml"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4886,6 +6264,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip abduction against a machine or band.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4903,6 +6287,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip adduction against a machine or band.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4921,6 +6311,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Loaded trunk flexion (cable crunch).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4951,6 +6347,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -4981,6 +6383,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5011,6 +6419,12 @@
       "evidence": "Anatomical inference: horizontal pull with the torso held in a hinge. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5035,6 +6449,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5066,6 +6486,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -5087,6 +6513,12 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip and spinal extension over a pad (hyperextension, reverse hyper).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
     },
     {
@@ -5115,6 +6547,12 @@
         "https://pubmed.ncbi.nlm.nih.gov/26214739/"
       ],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5136,6 +6574,12 @@
       "evidence": "Anatomical inference: isolated elbow extension with the shoulder flexed. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5160,6 +6604,12 @@
       "evidence": "Anatomical inference. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5184,6 +6634,12 @@
       "evidence": "Anatomical inference: angled press between bench and overhead pressing. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.0
     },
     {
@@ -5215,6 +6671,12 @@
         "https://www.gymnasticbodies.com/exercises/front-pull"
       ],
       "movement": "Straight-arm shoulder extension through the front-lever-side route; trunk stabilization.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -5243,6 +6705,12 @@
       "evidence": "Anatomical inference only; grip, shoulder position and assistance require review. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Face-down straight-arm lever with the arms behind the torso; resist further shoulder extension. Face-down body line held by the posterior chain.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -5274,6 +6742,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC5548150"
       ],
       "movement": "Vertical pull from hang toward the rings.",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 1.0
     },
     {
@@ -5295,7 +6769,1340 @@
       "evidence": "Anatomical inference from the movement's joint actions. Numerical weights are unvalidated.",
       "sources": [],
       "movement": "Hip and spinal extension over a pad (hyperextension, reverse hyper).",
+      "ladder": "",
+      "step": 0,
+      "rank": {},
+      "needs": [],
+      "load_factor": 1.0,
+      "audit": {},
       "bodyweight_fraction": 0.6
+    },
+    {
+      "name": "RTO Ring Push-up",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "Ring Push-up/RTO",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.65,
+        "serratus_anterior": 0.8,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45,
+        "distal_biceps_tendon": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 3,
+      "rank": {
+        "og": "OG L5"
+      },
+      "needs": [
+        "Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "I",
+        "load": "hand load as ring push-up",
+        "sources": []
+      },
+      "bodyweight_fraction": 0.66
+    },
+    {
+      "name": "Feet-Elevated Ring Push-up (30 cm)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.65,
+        "serratus_anterior": 0.8,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 4,
+      "rank": {},
+      "needs": [
+        "Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "70% BW peak (Ebben, floor); model 78% static",
+        "sources": [
+          "Ebben"
+        ]
+      },
+      "bodyweight_fraction": 0.66
+    },
+    {
+      "name": "Feet-Elevated Ring Push-up (60 cm)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.65,
+        "serratus_anterior": 0.8,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 5,
+      "rank": {},
+      "needs": [
+        "Feet-Elevated Ring Push-up (30 cm)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "74% BW peak (Ebben); model 84% static",
+        "sources": [
+          "Ebben"
+        ]
+      },
+      "bodyweight_fraction": 0.66
+    },
+    {
+      "name": "RTO Archer Ring Push-up",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "Ring Push-up/RTO",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.65,
+        "serratus_anterior": 0.8,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45,
+        "distal_biceps_tendon": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 6,
+      "rank": {
+        "og": "OG L6"
+      },
+      "needs": [
+        "RTO Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 0.66
+    },
+    {
+      "name": "RTO Pseudo-Planche Push-up (40°)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "Ring Push-up/Pseudo-Planche",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.95,
+        "serratus_anterior": 0.7,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45,
+        "biceps_brachii": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 7,
+      "rank": {
+        "og": "OG L7"
+      },
+      "needs": [
+        "RTO Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 1.65 N·m/kg at the top with hands 0.2 m back (84% BW on hands)",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 0.75
+    },
+    {
+      "name": "RTO Pseudo-Planche Push-up (60°)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "Ring Push-up/Pseudo-Planche",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.95,
+        "serratus_anterior": 0.7,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45,
+        "biceps_brachii": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 8,
+      "rank": {
+        "og": "OG L8"
+      },
+      "needs": [
+        "RTO Pseudo-Planche Push-up (40°)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "longer lever than 40° (model needs the lean as input)",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 0.75
+    },
+    {
+      "name": "RTO Maltese Push-up",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "Ring Push-up/Pseudo-Planche",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.95,
+        "serratus_anterior": 0.7,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45,
+        "biceps_brachii": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 9,
+      "rank": {
+        "og": "OG L9"
+      },
+      "needs": [
+        "RTO Pseudo-Planche Push-up (60°)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 0.75
+    },
+    {
+      "name": "Bulgarian Ring Push-up",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 0.9,
+        "triceps_brachii": 0.9,
+        "anterior_deltoid": 0.65,
+        "serratus_anterior": 0.8,
+        "rectus_abdominis": 0.5,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "pectoralis_tendon": 0.55,
+        "rotator_cuff_tendons": 0.45
+      },
+      "evidence": "Suspension push-up EMG: higher triceps, trapezius and core than floor push-ups; pectoralis similar or lower. Push-ups (esp. with protraction at lockout) are among the highest-serratus exercises in EMG reviews. Weights are ordinal.",
+      "sources": [
+        "https://revistas.rcaap.pt/motricidade/article/view/3395",
+        "https://dau.url.edu/handle/20.500.14342/4391"
+      ],
+      "movement": "Push-up between freely moving rings; roughly two-thirds of body weight on the hands.",
+      "ladder": "Ring Push-ups",
+      "step": 10,
+      "rank": {},
+      "needs": [
+        "Ring Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 0.66
+    },
+    {
+      "name": "Planche Push-up (Tuck)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "planche_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.85,
+        "serratus_anterior": 0.8,
+        "pectoralis_major": 0.7,
+        "trunk_stabilizers": 0.6,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.65,
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.4
+      },
+      "evidence": "Planche EMG informs muscle selection; elbow-extension component is inference. Numerical weights are unvalidated.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Push-up performed in a planche lean; full body weight on the hands with forward shoulder lean.",
+      "ladder": "Ring Push-ups",
+      "step": 11,
+      "rank": {
+        "og": "OG L8"
+      },
+      "needs": [
+        "Planche (Tuck)",
+        "RTO Pseudo-Planche Push-up (40°)"
+      ],
+      "load_factor": 0.31,
+      "audit": {
+        "grade": "Mo",
+        "load": "top = tuck planche: model 1.26 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Planche Push-up (Advanced Tuck)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "planche_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.85,
+        "serratus_anterior": 0.8,
+        "pectoralis_major": 0.7,
+        "trunk_stabilizers": 0.6,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.65,
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.4
+      },
+      "evidence": "Planche EMG informs muscle selection; elbow-extension component is inference. Numerical weights are unvalidated.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Push-up performed in a planche lean; full body weight on the hands with forward shoulder lean.",
+      "ladder": "Ring Push-ups",
+      "step": 12,
+      "rank": {
+        "og": "OG L10"
+      },
+      "needs": [
+        "Planche Push-up (Tuck)",
+        "Planche (Advanced Tuck)"
+      ],
+      "load_factor": 0.67,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 2.73 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Planche Push-up (Straddle)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "planche_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.85,
+        "serratus_anterior": 0.8,
+        "pectoralis_major": 0.7,
+        "trunk_stabilizers": 0.6,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.65,
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.4
+      },
+      "evidence": "Planche EMG informs muscle selection; elbow-extension component is inference. Numerical weights are unvalidated.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Push-up performed in a planche lean; full body weight on the hands with forward shoulder lean.",
+      "ladder": "Ring Push-ups",
+      "step": 13,
+      "rank": {
+        "og": "OG L12"
+      },
+      "needs": [
+        "Planche Push-up (Advanced Tuck)",
+        "Planche (Straddle)"
+      ],
+      "load_factor": 0.91,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 3.69 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Planche Push-up (Full)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "planche_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.85,
+        "serratus_anterior": 0.8,
+        "pectoralis_major": 0.7,
+        "trunk_stabilizers": 0.6,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.65,
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.4
+      },
+      "evidence": "Planche EMG informs muscle selection; elbow-extension component is inference. Numerical weights are unvalidated.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Push-up performed in a planche lean; full body weight on the hands with forward shoulder lean.",
+      "ladder": "Ring Push-ups",
+      "step": 14,
+      "rank": {
+        "og": "OG L16"
+      },
+      "needs": [
+        "Planche Push-up (Straddle)",
+        "Planche (Full)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 4.05 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "L-Sit Ring Dip",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.35,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 5,
+      "rank": {
+        "og": "OG L5"
+      },
+      "needs": [
+        "Ring Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Wide Ring Dip",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.35,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 6,
+      "rank": {
+        "og": "OG L6"
+      },
+      "needs": [
+        "Ring Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "RTO Ring Dip (90° + Lean)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "Ring Dip/RTO",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.5,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45,
+        "distal_biceps_tendon": 0.55
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 8,
+      "rank": {
+        "og": "OG L10-L16"
+      },
+      "needs": [
+        "Turned-Out Ring Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Weighted Dip",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.35,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 10,
+      "rank": {
+        "og": "OG L4-L11"
+      },
+      "needs": [
+        "Bar Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "M",
+        "load": "added load is the number written",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Korean Dip",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.35,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 11,
+      "rank": {},
+      "needs": [
+        "Bar Dip"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Impossible Dip",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "ring_dip",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "triceps_brachii": 1.0,
+        "pectoralis_major": 0.9,
+        "anterior_deltoid": 0.7,
+        "latissimus_dorsi": 0.45,
+        "serratus_anterior": 0.4,
+        "biceps_brachii": 0.35,
+        "lower_trapezius": 0.35,
+        "trunk_stabilizers": 0.35
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.8,
+        "pectoralis_tendon": 0.7,
+        "rotator_cuff_tendons": 0.55,
+        "biceps_long_head_tendon": 0.45
+      },
+      "evidence": "Bench/bar/ring dip study: ring dips raise pectoralis, latissimus and biceps activity and use less shoulder extension than bar dips. Weights are ordinal.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+      ],
+      "movement": "Dip between rings from support; elbow extension with shoulder extension at the bottom.",
+      "ladder": "Dips",
+      "step": 12,
+      "rank": {
+        "og": "OG sheet L4-L15 (by shoulder position)"
+      },
+      "needs": [
+        "RTO Ring Dip (90° + Lean)",
+        "Planche Lean"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": [
+          "OGs"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Wall Headstand Push-up",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "handstand_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.9,
+        "lateral_deltoid": 0.6,
+        "upper_trapezius": 0.6,
+        "serratus_anterior": 0.6,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "rotator_cuff_tendons": 0.65,
+        "common_flexor_tendon": 0.3
+      },
+      "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 2,
+      "rank": {
+        "og": "OG L4"
+      },
+      "needs": [
+        "Pike Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "≈100% BW on hands at the top",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Freestanding Handstand Push-up",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "handstand_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.9,
+        "lateral_deltoid": 0.6,
+        "upper_trapezius": 0.6,
+        "serratus_anterior": 0.6,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "rotator_cuff_tendons": 0.65,
+        "common_flexor_tendon": 0.3
+      },
+      "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 4,
+      "rank": {
+        "og": "OG L7"
+      },
+      "needs": [
+        "Handstand Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "≈100% BW",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Deficit Handstand Push-up",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "handstand_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.9,
+        "lateral_deltoid": 0.6,
+        "upper_trapezius": 0.6,
+        "serratus_anterior": 0.6,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "rotator_cuff_tendons": 0.65,
+        "common_flexor_tendon": 0.3
+      },
+      "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 5,
+      "rank": {},
+      "needs": [
+        "Handstand Push-up"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Ring Handstand Push-up (Freestanding)",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "handstand_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.9,
+        "lateral_deltoid": 0.6,
+        "upper_trapezius": 0.6,
+        "serratus_anterior": 0.6,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "rotator_cuff_tendons": 0.65,
+        "common_flexor_tendon": 0.3
+      },
+      "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 7,
+      "rank": {
+        "og": "OG L9"
+      },
+      "needs": [
+        "Strap-Assisted Handstand Push-Up",
+        "Independent Ring Handstand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "≈100% BW",
+        "sources": []
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Bent-Arm Straight-Body Press",
+      "group": "rings",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "handstand_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.9,
+        "lateral_deltoid": 0.6,
+        "upper_trapezius": 0.6,
+        "serratus_anterior": 0.6,
+        "trunk_stabilizers": 0.45
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.7,
+        "rotator_cuff_tendons": 0.65,
+        "common_flexor_tendon": 0.3
+      },
+      "evidence": "Anatomical inference from overhead pressing. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted vertical press on rings.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 9,
+      "rank": {
+        "og": "OG L10",
+        "fig": "FIG II.26 B"
+      },
+      "needs": [
+        "Bent-Arm Bent-Body Press"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "90° Push-up",
+      "group": "strength",
+      "kind": "bodyweight",
+      "measure": "reps",
+      "profile": "planche_push_up",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "triceps_brachii": 0.85,
+        "serratus_anterior": 0.8,
+        "pectoralis_major": 0.7,
+        "trunk_stabilizers": 0.6,
+        "biceps_brachii": 0.4
+      },
+      "tendon": {
+        "distal_triceps_tendon": 0.65,
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.5,
+        "distal_biceps_tendon": 0.4
+      },
+      "evidence": "Planche EMG informs muscle selection; elbow-extension component is inference. Numerical weights are unvalidated.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Push-up performed in a planche lean; full body weight on the hands with forward shoulder lean.",
+      "ladder": "Handstand Push-ups & Presses",
+      "step": 10,
+      "rank": {},
+      "needs": [
+        "Freestanding Handstand Push-up",
+        "Planche Push-up (Straddle)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "-",
+        "load": "-",
+        "sources": [
+          "blogs"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Planche (Half-Lay)",
+      "group": "rings",
+      "kind": "hold",
+      "measure": "seconds",
+      "profile": "planche",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "serratus_anterior": 0.85,
+        "pectoralis_major": 0.7,
+        "biceps_brachii": 0.6,
+        "triceps_brachii": 0.5,
+        "trunk_stabilizers": 0.6
+      },
+      "tendon": {
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.55,
+        "distal_biceps_tendon": 0.5
+      },
+      "evidence": "Support-scale EMG informs muscle selection, not numeric weights or tendon forces.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 5,
+      "rank": {
+        "og": "OG L12"
+      },
+      "needs": [
+        "Planche (Straddle)"
+      ],
+      "load_factor": 0.93,
+      "audit": {
+        "grade": "Mo",
+        "load": "model 3.77 N·m/kg",
+        "sources": [
+          "deLeva"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Planche Press to Handstand",
+      "group": "rings",
+      "kind": "skill",
+      "measure": "reps",
+      "profile": "planche",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "anterior_deltoid": 1.0,
+        "serratus_anterior": 0.85,
+        "pectoralis_major": 0.7,
+        "biceps_brachii": 0.6,
+        "triceps_brachii": 0.5,
+        "trunk_stabilizers": 0.6
+      },
+      "tendon": {
+        "rotator_cuff_tendons": 0.6,
+        "biceps_long_head_tendon": 0.55,
+        "distal_biceps_tendon": 0.5
+      },
+      "evidence": "Support-scale EMG informs muscle selection, not numeric weights or tendon forces.",
+      "sources": [
+        "https://doi.org/10.1519/JSC.0000000000005074"
+      ],
+      "movement": "Straight-arm support scale with forward shoulder lean and scapular protraction.",
+      "ladder": "Planche",
+      "step": 7,
+      "rank": {
+        "og": "OG L14-L16",
+        "fig": "FIG II.27 C"
+      },
+      "needs": [
+        "Planche (Full)",
+        "Independent Ring Handstand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Inverted Cross",
+      "group": "rings",
+      "kind": "hold",
+      "measure": "seconds",
+      "profile": "inverted_cross",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "lateral_deltoid": 1.0,
+        "anterior_deltoid": 0.8,
+        "upper_trapezius": 0.75,
+        "serratus_anterior": 0.6,
+        "biceps_brachii": 0.5,
+        "trunk_stabilizers": 0.5
+      },
+      "tendon": {
+        "rotator_cuff_tendons": 0.85,
+        "distal_biceps_tendon": 0.55,
+        "biceps_long_head_tendon": 0.55
+      },
+      "evidence": "Anatomical inference; no inverted-cross study found. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Inverted body with straight arms lateral; shoulder abduction against body weight rather than adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 6,
+      "rank": {
+        "og": "OG L16",
+        "fig": "FIG II.4 D"
+      },
+      "needs": [
+        "Iron Cross (Full / 90°)",
+        "Independent Ring Handstand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "Mo",
+        "load": "model as cross (arms horizontal, body inverted)",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Cross to Maltese",
+      "group": "rings",
+      "kind": "skill",
+      "measure": "reps",
+      "profile": "maltese",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 1.0,
+        "anterior_deltoid": 0.9,
+        "biceps_brachii": 0.8,
+        "serratus_anterior": 0.7,
+        "trunk_stabilizers": 0.6,
+        "erector_spinae": 0.4
+      },
+      "tendon": {
+        "distal_biceps_tendon": 0.85,
+        "biceps_long_head_tendon": 0.8,
+        "pectoralis_tendon": 0.75,
+        "rotator_cuff_tendons": 0.65
+      },
+      "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 10,
+      "rank": {
+        "fig": "FIG II.89 E"
+      },
+      "needs": [
+        "Maltese (Full)",
+        "Iron Cross (Full / 90°)"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Maltese Press to Handstand",
+      "group": "rings",
+      "kind": "skill",
+      "measure": "reps",
+      "profile": "maltese",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 1.0,
+        "anterior_deltoid": 0.9,
+        "biceps_brachii": 0.8,
+        "serratus_anterior": 0.7,
+        "trunk_stabilizers": 0.6,
+        "erector_spinae": 0.4
+      },
+      "tendon": {
+        "distal_biceps_tendon": 0.85,
+        "biceps_long_head_tendon": 0.8,
+        "pectoralis_tendon": 0.75,
+        "rotator_cuff_tendons": 0.65
+      },
+      "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 11,
+      "rank": {
+        "fig": "FIG II.28 D"
+      },
+      "needs": [
+        "Maltese (Full)",
+        "Planche Press to Handstand"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
+    },
+    {
+      "name": "Maltese to Inverted Cross",
+      "group": "rings",
+      "kind": "skill",
+      "measure": "reps",
+      "profile": "maltese",
+      "variation": "",
+      "aliases": [],
+      "muscle": {
+        "pectoralis_major": 1.0,
+        "anterior_deltoid": 0.9,
+        "biceps_brachii": 0.8,
+        "serratus_anterior": 0.7,
+        "trunk_stabilizers": 0.6,
+        "erector_spinae": 0.4
+      },
+      "tendon": {
+        "distal_biceps_tendon": 0.85,
+        "biceps_long_head_tendon": 0.8,
+        "pectoralis_tendon": 0.75,
+        "rotator_cuff_tendons": 0.65
+      },
+      "evidence": "Anatomical inference from planche and cross mechanics; no Maltese-specific study found. Numerical weights are unvalidated.",
+      "sources": [],
+      "movement": "Face-down horizontal body with straight arms wide; planche-side shoulder flexion combined with cross-like adduction.",
+      "ladder": "Cross, Maltese & Victorian",
+      "step": 14,
+      "rank": {
+        "fig": "FIG II.84 F"
+      },
+      "needs": [
+        "Maltese (Full)",
+        "Inverted Cross"
+      ],
+      "load_factor": 1.0,
+      "audit": {
+        "grade": "S",
+        "load": "-",
+        "sources": [
+          "FIG"
+        ]
+      },
+      "bodyweight_fraction": 1.0
     }
   ]
 }
