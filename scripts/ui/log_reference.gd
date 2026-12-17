@@ -69,7 +69,8 @@ static func _exercise(app: LogApp, box: VBoxContainer, e: Dictionary) -> void:
 	var related := _related(entry)
 	if not related.is_empty():
 		_head(box, str(related[0]))
-		_text(box, str(related[1]), 14, LogUI.TEXT)
+		_text(box, str(related[1]), 14, LogUI.TEXT).name = "RefLadder"
+	_progression(box, entry)
 
 	_head(box, "THIS LINE")
 	_text(box, _line_summary(e), 14, LogUI.TEXT).name = "RefLine"
@@ -98,6 +99,38 @@ static func _exercise(app: LogApp, box: VBoxContainer, e: Dictionary) -> void:
 		_text(box, "%d session%s · last %s: %s\n★ Best: %s (%s)" % [list.size(), "" if list.size() == 1 else "s",
 			LogJournal.short_date(str(list[0].date)), str(list[0].get("shown", list[0].numbers)),
 			LogIndex.best_text(best, best_s), LogJournal.short_date(str(best_s.date))], 14, LogUI.TEXT)
+
+
+## The audited facts about a rung: its rank, what to have first, the next step, and how much load
+## the Progress book counts for it (with the evidence grade behind that number).
+static func _progression(box: VBoxContainer, entry: Dictionary) -> void:
+	if entry.is_empty() or str(entry.get("ladder", "")).is_empty() or (entry.get("evidence", {}) as Dictionary).is_empty():
+		return
+	var rank: Dictionary = entry.get("rank", {})
+	var bits: Array = []
+	if rank.has("og"):
+		bits.append(str(rank.og).replace("OG ", "Overcoming Gravity "))
+	if rank.has("fig"):
+		# "FIG II.10 D" -> "FIG II.10 · value D"
+		var f := str(rank.fig).split(" ", false)
+		bits.append("%s · value %s" % [" ".join(f.slice(0, f.size() - 1)), f[-1]] if f.size() > 1 else str(rank.fig))
+	_head(box, "RANK")
+	_text(box, " · ".join(bits) if not bits.is_empty() else "Not ranked by any published source yet.", 13, LogUI.TEXT).name = "RefRank"
+	var needs: Array = entry.get("needs", [])
+	if not needs.is_empty():
+		_head(box, "HAVE FIRST")
+		_text(box, " · ".join(needs.map(func(n): return str(n))), 13, LogUI.TEXT).name = "RefNeeds"
+	var next: Array = LogParse.catalog().filter(func(c): return (c.get("needs", []) as Array).has(str(entry.name)))
+	if not next.is_empty():
+		_head(box, "LEADS TO")
+		_text(box, " · ".join(next.slice(0, 5).map(func(c): return str(c.name))), 13, LogUI.TEXT).name = "RefNext"
+	var ev: Dictionary = entry.get("evidence", {})
+	var grade: String = {"M": "measured", "Mo": "lever model", "I": "inference", "S": "sourced rank only", "-": "no evidence found"}.get(str(ev.get("grade", "-")), "")
+	_head(box, "LOAD")
+	var line := str(ev.get("load", "-"))
+	if float(entry.get("load_factor", 1.0)) < 1.0:
+		line += "\nThe Progress book's load index uses %.2f × the top rung's leverage for it (the index grows with the square root of load, as for weights)." % float(entry.load_factor)
+	_text(box, "%s (%s)" % [line, grade], 12, LogUI.MUTED).name = "RefLoad"
 
 
 ## [heading, text]: a progression ladder (easiest first) if the exercise is on one, else other

@@ -59,7 +59,11 @@ static func catalog() -> Array:
 					"per_side": bool(e.get("per_side", false)), "kind": str(e.get("kind", "bodyweight")), "bw": float(e.get("bw", 0.0)),
 					"profile": str(e.get("profile", "")), "ladder": str(e.get("ladder", "")), "step": int(e.get("step", 0)),
 					"load_bw": float(e.get("load_bw", -1.0)), "note": str(e.get("note", "")),
-					"variation": str(e.get("variation", "")), "adjust": e.get("adjust", {})}
+					"variation": str(e.get("variation", "")), "adjust": e.get("adjust", {}),
+					# the audited progression (tools/apply_audit.py): rank, what to have first, how much
+					# load relative to the ladder's reference rung (lever model), and the evidence for it
+					"rank": e.get("rank", {}), "needs": e.get("needs", []), "load_factor": float(e.get("load_factor", 1.0)),
+					"evidence": e.get("evidence", {})}
 				entry["key"] = key_of(entry.name)
 				entry["words"] = normalize(entry.name)
 				_catalog.append(entry)
