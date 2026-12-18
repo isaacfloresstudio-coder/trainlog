@@ -124,8 +124,8 @@ const C=document.getElementById("tab-changes");
 if(!CH)C.innerHTML="<p>No earlier version to compare with.</p>";else{
 const w=CH.changes.filter(c=>["muscle","tendon","load factor","bodyweight share"].includes(c.what)),ad=CH.changes.filter(c=>c.what=="added"),pl=CH.changes.filter(c=>c.what=="placed on a ladder");
 C.innerHTML=`<div class="card2"><h2 class="px" style="font-size:11px">${esc(CH.from)} → ${esc(CH.to)}</h2><p>${w.length} weight change${w.length==1?"":"s"}, ${ad.length} new exercise${ad.length==1?"":"s"}, ${pl.length} existing exercise${pl.length==1?"":"s"} placed on a progression ladder. Every change carries its reason.</p>
-<h3>Weight changes</h3><table class="ch">`+w.map(c=>{const d=c.to-c.from;return`<tr><td>${esc(c.exercise)}</td><td>${esc(c.what=="load factor"||c.what=="bodyweight share"?c.what:lab(c.tissue))}</td><td>${(+c.from).toFixed(2)} → ${(+c.to).toFixed(2)}</td><td class="${d>0?"up":"down"}">${d>0?"+":"−"}${Math.abs(d).toFixed(2)}</td><td>${esc(c.reason)}</td></tr>`}).join("")+`</table>
-<h3>New exercises</h3><p>`+ad.map(c=>esc(c.exercise)+(c.ladder?` <small>(${esc(c.ladder)})</small>`:"")).join(" · ")+`</p></div>`}
+<h3>Weight changes</h3><table class="ch">`+w.map(c=>{const d=c.to-c.from;return`<tr><td>${esc(c.exercise)}</td><td>${esc(c.what=="load factor"||c.what=="bodyweight share"?c.what:lab(c.tissue))}</td><td>${(+c.from).toFixed(2)} → ${(+c.to).toFixed(2)}</td><td class="${d>0?"up":"down"}">${d>0?"+":"−"}${Math.abs(d).toFixed(2)}</td><td>${esc(c.reason)}</td></tr>`}).join("")+`</table>`+(ad.length?`
+<h3>New exercises</h3><p>`+ad.map(c=>esc(c.exercise)+(c.ladder?` <small>(${esc(c.ladder)})</small>`:"")).join(" · ")+`</p>`:"")+`</div>`}
 document.querySelectorAll("[data-tab]").forEach(c=>c.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x==c));for(const t of["table","ladders","changes"])document.getElementById("tab-"+t).classList.toggle("hide",t!=c.dataset.tab)});
 const st=new URLSearchParams(location.search);if(st.get("tab"))document.querySelector(`[data-tab="${st.get("tab")}"]`)?.click();
 render();
