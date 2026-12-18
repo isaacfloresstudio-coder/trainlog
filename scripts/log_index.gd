@@ -460,3 +460,65 @@ func day_summaries(book: Dictionary) -> Dictionary:
 		out[p.page_id] = {"sets": sets, "exercises": p.lines.size(), "notes": p.get("notes", []), "date": p.date,
 			"lines": p.lines.map(func(e): return {"name": e.name, "text": LogParse.total_text(e)})}
 	return out
+
+
+## Compare one completed working set with strictly earlier dates. Use raw lines:
+## merged sessions lose individual loads, pauses and effort. Never feed this into PRs.
+func personal_comparison(key: String, through: String) -> Dictionary:
+	_scan()
+	var latest := ""
+	var current := {}
+	var records := {}
+	# Walk dates once to avoid scanning the whole journal for every weigh-in.
+	var pages := _pages.values()
+	pages.sort_custom(func(a, b): return str(a.date) < str(b.date))
+	var masses := {}
+	for page in pages:
+		if float(page.bw) > 0:
+			masses[str(page.date)] = float(page.bw)
+	var mass := float(setting("bw_kg", 0.0))
+	for page in pages:
+		var day := str(page.date)
+		if day > through:
+			break
+		mass = float(masses.get(day, mass))
+		for e in page.raw:
+			if e.key != key or str(e.block).to_lower().begins_with("warm"):
+				continue
+			if day > latest:
+				latest = day
+				current = {}
+			var entry := LogParse.lookup(str(e.name))
+			if entry.is_empty() or entry.kind == "skill" or "assist" in str(entry.name).to_lower() or float(e.pct) > 0:
+				continue
+			var external := str(entry.kind) in LogParse.EXTERNAL
+			var held := str(e.unit) == "s"
+			var bw := 0.0 if external else mass
+			if not external and bw <= 0:
+				continue
+			var share := LogBody.load_share(entry, LogBody.adjusted(LogBody.profile(entry.profile), entry))
+			for bout in e.sets:
+				var kg := float(bout.get("load_kg", e.load_kg)) * (2 if e.pair else 1)
+				if bout.fail or bout.v <= 0 or kg < 0 or (external and kg <= 0):
+					continue
+				var resistance := kg + bw * share
+				if not held and resistance <= 0:
+					continue
+				var signature := str([entry.name, e.unit, e.per_side, e.pair, e.tempo, e.hold_s,
+					snappedf(kg, 0.01) if held else int(bout.v), snappedf(bw, 0.01) if held else 0.0])
+				var value := float(bout.v) if held else resistance
+				var row := {"date": day, "value": value, "signature": signature, "held": held,
+					"per_side": bool(e.per_side), "external": external, "reps": int(bout.v), "pause": int(e.hold_s), "tempo": str(e.tempo),
+					"rpe": float(e.rpe), "rir": int(e.rir), "kg": kg, "bw": bw}
+				if not records.has(signature):
+					records[signature] = []
+				records[signature].append(row)
+				if day == latest and (current.is_empty() or kg > current.kg or (kg == current.kg and bout.v > current.reps)):
+					current = row
+	if current.is_empty():
+		return {}
+	var prior := {}
+	for row in records[current.signature]:
+		if row.date < latest and (prior.is_empty() or row.value > prior.value or (row.value == prior.value and row.date > prior.date)):
+			prior = row
+	return {"current": current, "prior": prior}

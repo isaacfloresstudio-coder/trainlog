@@ -54,7 +54,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	main.add_child(left)
 	var lv := LogUI.vbox(10)
 	left.add_child(lv)
-	lv.add_child(LogUI.px("HARD SETS PER WEEK" if days > 7 else "HARD SETS", 8, LogUI.MUTED))
+	lv.add_child(LogUI.px("WORKING SETS PER WEEK" if days > 7 else "WORKING SETS", 8, LogUI.MUTED))
 	var map := LogBodyMap.new()
 	map.name = "BodyMap"
 	map.set_data(sets_wk, weekly.call(now.muscle_load))
@@ -74,7 +74,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	sum.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sum.custom_minimum_size.x = 260
 	lv.add_child(sum)
-	var disc := LogUI.label(LogBody.DISCLAIMER, 12, LogUI.MUTED)
+	var disc := LogUI.label(LogBody.phase_text(now) + "\n" + LogBody.DISCLAIMER + "\n" + LogBody.estimate_note(now), 12, LogUI.MUTED)
 	disc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	disc.custom_minimum_size.x = 260
 	lv.add_child(disc)
@@ -99,7 +99,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		main.get_parent().add_theme_constant_override("margin_right", 6)
 
 	var unit := "per week" if days > 7 else ""
-	var muscles := _section(col, "MUSCLES", "Hard sets%s vs the %s before  ·  load index" % [(" " + unit) if not unit.is_empty() else "", "4 weeks" if days > 7 else "7 days"])
+	var muscles := _section(col, "MUSCLES", "Working sets%s vs the %s before  ·  load index" % [(" " + unit) if not unit.is_empty() else "", "4 weeks" if days > 7 else "7 days"])
 	muscles.name = "Muscles"
 	var mrows := LogBody.rows(sets_wk, sets_before_wk)
 	var top := 1.0
@@ -112,7 +112,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var d: float = r[1] - r[2]
 		var change := "=" if absf(d) < 0.05 else ("▲ +%s" % LogBody.fmt_sets(d) if d > 0 else "▼ %s" % LogBody.fmt_sets(d))
 		muscles.add_child(_row("Muscle_" + str(r[0]), LogBody.label(r[0]), r[1] / top, LogBody.fmt_sets(r[1]), change,
-			"load %d" % roundi(float(now.muscle_load.get(r[0], 0.0)) / per_week), LogBodyMap.tint(r[1])))
+			"load " + LogBody.score_text(float(now.muscle_load.get(r[0], 0.0)) / per_week, now.muscle_time.get(r[0], {}).get("omitted", 0)), LogBodyMap.tint(r[1])))
 		i += 1
 	if i == 0:
 		muscles.add_child(_empty("Nothing logged in this window."))
@@ -126,14 +126,18 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		ttop = maxf(ttop, float(rep.tendons[t].week))
 	for t in trows:
 		var x: Dictionary = rep.tendons[t]
-		if float(x.week) <= 0.0 and float(x.avg4) <= 0.0:
+		if float(x.week) <= 0.0 and float(x.avg4) <= 0.0 and x.gaps == 0:
 			continue
 		var vs := LogBody.change_text(x)
-		var row := _row("Tendon_" + str(t), LogBody.label(t), float(x.week) / ttop, str(roundi(float(x.week))), vs,
+		var row := _row("Tendon_" + str(t), LogBody.label(t), float(x.week) / ttop, LogBody.score_text(x.week, x.missing_now), vs,
 			"worth easing in" if bool(x.caution) else "", Color("d9822b") if bool(x.caution) else LogUI.LEAF)
 		if bool(x.caution):
 			row.tooltip_text = "This tendon's load in the last 7 days is %s its weekly average over the 4 weeks before. Tendons adapt more slowly than muscle - a planning heuristic, not an injury prediction." % ("well above" if float(x.ratio) >= 0.0 else "new compared with")
 		tendons.add_child(row)
+	if trows.any(func(t): return rep.tendons[t].gaps > 0):
+		var warning := LogUI.label("Partial data: some assisted working sets couldn't be scored. If they were in the 4 weeks before, that tendon's comparison is withheld; if only this week, its total is a minimum, and a caution it already reaches still shows.", 13, LogUI.MUTED)
+		warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tendons.add_child(warning)
 	if trows.is_empty():
 		tendons.add_child(_empty("Nothing logged yet."))
 
@@ -153,6 +157,28 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 			assign.pressed.connect(func(): assign_dialog(app, nm))
 			row.add_child(assign)
 			nc.add_child(row)
+
+	if not now.muscle_time.is_empty() or not now.tendon_time.is_empty():
+		var exposure := _section(col, "EXERCISE TIME", "Last %d days including warm-ups. Each row shows time in exercises involving that tissue. Rows overlap. Effort coverage excludes warm-ups." % days)
+		for group in ["muscle_time", "tendon_time"]:
+			var table: Dictionary = now[group]
+			if table.is_empty():
+				continue
+			var toggle := LogUI.button("MUSCLE TIME" if group == "muscle_time" else "TENDON TIME", "dark")
+			toggle.name = "Toggle_" + group
+			toggle.toggle_mode = true
+			exposure.add_child(toggle)
+			var detail := LogUI.vbox(5)
+			detail.name = "Detail_" + group
+			detail.visible = false
+			exposure.add_child(detail)
+			toggle.toggled.connect(detail.set_visible)
+			var ids := table.keys()
+			ids.sort()
+			for id in ids:
+				var text := LogUI.label(LogBody.label(id) + "\n" + LogBody.exposure_text(table[id]), 14, LogUI.TEXT)
+				text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				detail.add_child(text)
 
 	# weekly pages
 	var wk := _section(col, "WEEKLY PAGES", "Written when a week ends, then left alone - open one to add your notes")

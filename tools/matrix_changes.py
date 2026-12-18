@@ -43,6 +43,10 @@ def main():
                 a, b = p[part].get(k, 0.0), e[part].get(k, 0.0)
                 if abs(a - b) > 1e-9:
                     ch.append({"exercise": name, "what": part, "tissue": k, "from": a, "to": b, "reason": reason(e) or "profile or variation changed"})
+        if "bodyweight_fraction" in p and abs(p.get("bodyweight_fraction", 0.0) - e.get("bodyweight_fraction", 0.0)) > 1e-9:
+            ch.append({"exercise": name, "what": "bodyweight share", "from": p["bodyweight_fraction"], "to": e.get("bodyweight_fraction", 0.0),
+                       "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+                       + ("; " + reason(e) if reason(e) else "")})
         if abs(p.get("load_factor", 1.0) - e.get("load_factor", 1.0)) > 1e-9:
             ch.append({"exercise": name, "what": "load factor", "from": p.get("load_factor", 1.0), "to": e["load_factor"], "reason": reason(e)})
         if e.get("ladder") and e.get("ladder") != p.get("ladder"):

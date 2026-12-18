@@ -141,6 +141,15 @@ func run() -> void:
 	await frames(4)
 	if app.screen != "book" or app.find_child("BodyMap", true, false) == null or app.find_child("Muscle_triceps_brachii", true, false) == null:
 		return finish("Progress opens the live view with the body map and muscles")
+	for group in ["muscle_time", "tendon_time"]:
+		var toggle: Button = app.find_child("Toggle_" + group, true, false)
+		var detail: Control = app.find_child("Detail_" + group, true, false)
+		if toggle == null or detail == null or detail.visible:
+			return finish("missing or expanded exposure section")
+		toggle.button_pressed = true
+		if not detail.visible or detail.get_child_count() == 0:
+			return finish("empty exposure section")
+		toggle.button_pressed = false
 	var map: LogBodyMap = app.find_child("BodyMap", true, false)
 	if LogBodyMap.value_of("Triceps", map.sets) <= 0.0 or LogBodyMap.tint(LogBodyMap.value_of("Triceps", map.sets)) == LogUI.PAPER_HI:
 		fail("the body map tints the triceps")

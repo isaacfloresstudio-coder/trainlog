@@ -198,6 +198,16 @@ static func _one(app: LogApp, main: BoxContainer, ex: Dictionary) -> void:
 	bl.add_theme_stylebox_override("normal", LogUI.pad_box(LogUI.GOLD_LIGHT, LogUI.INK, 10, 8))
 	v.add_child(bl)
 	var wunits := str(app.setting("units"))
+	if first_best >= 0:
+		var session: Dictionary = sessions[first_best]
+		var group := LogBody.family(LogBody.profile_id(session, app.store.state.get("profiles", {})), str(session.name))
+		if not group.is_empty():
+			v.add_child(LogUI.label(group, 14, LogUI.HEADING))
+		var moment := LogBody.reference_moment(session)
+		if moment > 0:
+			var ref := LogUI.label("Static reference ~%d Nm across both shoulders. Assumes standard proportions and no assistance." % roundi(moment), 13, LogUI.MUTED)
+			ref.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			v.add_child(ref)
 	var strength: PackedStringArray = []
 	if not (ex.ratio as Dictionary).is_empty():
 		strength.append(str(ex.ratio.text))
@@ -212,6 +222,13 @@ static func _one(app: LogApp, main: BoxContainer, ex: Dictionary) -> void:
 		var hint := LogUI.label("Add your bodyweight (SETTINGS → PROFILE, or a \"Bodyweight 76kg\" line) to see strength vs bodyweight.", 13, LogUI.MUTED)
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(hint)
+	var comparison := app.index.personal_comparison(str(ex.key), Time.get_date_string_from_system())
+	if not comparison.is_empty():
+		v.add_child(LogUI.px("LATEST DAY / TOP SET", 8, LogUI.MUTED))
+		var detail := LogUI.label(comparison_text(comparison, wunits), 13, LogUI.TEXT)
+		detail.name = "PersonalComparison"
+		detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(detail)
 	var lad := ladder_box(app, ex)
 	if lad != null:
 		v.add_child(lad)
@@ -465,3 +482,36 @@ static func _powerlifting_box(app: LogApp) -> Control:
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(nl)
 	return v
+
+
+static func comparison_text(result: Dictionary, units: String) -> String:
+	var x: Dictionary = result.current
+	var prev: Dictionary = result.prior
+	var effort := "Effort unlogged"
+	if x.rpe > 0:
+		effort = "RPE %s" % x.rpe
+	elif x.rir >= 0:
+		effort = "RIR %d" % x.rir
+	var metric := "Hold" if x.held else ("External load" if x.external else "Est. resistance")
+	var value := "%ds" % x.value if x.held else LogParse.fmt_kg(x.value, units)
+	var parts: PackedStringArray = [str(x.date), "%s %s" % [metric, value]]
+	if not x.held:
+		parts.append("%d rep%s" % [x.reps, "" if x.reps == 1 else "s"])
+	if x.per_side:
+		parts.append("per side")
+	if x.pause > 0:
+		parts.append("%ds pause" % x.pause)
+	if not x.tempo.is_empty():
+		parts.append("t" + str(x.tempo))
+	if not x.external:
+		parts.append("BW " + LogParse.fmt_kg(x.bw, units))
+	if x.kg > 0 and (x.held or not x.external):
+		parts.append("Load " + LogParse.fmt_kg(x.kg, units))
+	parts.append(effort)
+	var summary := " / ".join(parts)
+	if prev.is_empty():
+		return summary + "\nNo matching earlier set."
+	var previous := "%ds" % prev.value if x.held else LogParse.fmt_kg(prev.value, units)
+	if not x.external and not x.held:
+		previous += ", BW " + LogParse.fmt_kg(prev.bw, units)
+	return summary + "\n%.1f%% of prior matched best (%s on %s)" % [100.0 * x.value / prev.value, previous, prev.date]

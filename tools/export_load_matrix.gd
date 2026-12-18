@@ -11,7 +11,7 @@ func _init() -> void:
 	var tendons := {}
 	for e in LogParse.catalog():
 		var pid := str(e.get("profile", ""))
-		var row := {"name": str(e.name), "group": str(e.get("group", "")), "kind": str(e.get("kind", "")),
+		var row := {"comparison_family": LogBody.family(pid, str(e.name)), "name": str(e.name), "group": str(e.get("group", "")), "kind": str(e.get("kind", "")),
 			"measure": str(e.get("measure", "")), "profile": pid, "variation": str(e.get("variation", "")),
 			"aliases": e.get("aliases", []), "muscle": {}, "tendon": {}, "evidence": "", "sources": [], "movement": "",
 			"ladder": str(e.get("ladder", "")), "step": int(e.get("step", 0)), "rank": e.get("rank", {}), "needs": e.get("needs", []),
@@ -31,14 +31,14 @@ func _init() -> void:
 			row.evidence = str(p.get("evidence", ""))
 			row.sources = p.get("sources", [])
 			row.movement = str(p.get("movement", ""))
-			row["bodyweight_fraction"] = float(p.get("bodyweight_fraction", 0.0))
+			row["bodyweight_fraction"] = LogBody.load_share(e, p)
 		rows.append(row)
 	var m := muscles.keys()
 	m.sort()
 	var t := tendons.keys()
 	t.sort()
 	var doc := {"app": "TrainLog", "version": str(ProjectSettings.get_setting("application/config/version", "")),
-		"scale": "0-1 relative involvement weight per hard set (1 = a main mover). Planning heuristics, not EMG percentages or measured tissue strain.",
+		"scale": "0-1 relative involvement weight per working set (1 = a main mover). Planning heuristics, not EMG percentages or measured tissue strain.",
 		"muscles": m, "tendons": t, "exercises": rows}
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(doc, "  ", false) + "\n")

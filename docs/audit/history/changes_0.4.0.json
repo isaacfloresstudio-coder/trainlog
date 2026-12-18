@@ -1,0 +1,105 @@
+{
+ "from": "0.3.0",
+ "to": "0.4.0",
+ "changes": [
+  {
+   "exercise": "Bulgarian Split Squat",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.88,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Lunge",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.88,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Reverse Lunge",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.88,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Walking Lunge",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.88,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Step-up",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.88,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Glute Bridge",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.5,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Single-Leg Glute Bridge",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.5,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Calf Raise",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.95,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Single-Leg Calf Raise",
+   "what": "bodyweight share",
+   "from": 0.0,
+   "to": 0.95,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Lat Pulldown",
+   "what": "bodyweight share",
+   "from": 1.0,
+   "to": 0.0,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Assisted Pull-up Machine",
+   "what": "bodyweight share",
+   "from": 1.0,
+   "to": 0.0,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Back Extension Machine",
+   "what": "bodyweight share",
+   "from": 0.6,
+   "to": 0.0,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's"
+  },
+  {
+   "exercise": "Feet-Elevated Ring Push-up (30 cm)",
+   "what": "bodyweight share",
+   "from": 0.66,
+   "to": 0.7,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's; 70% BW peak (Ebben, floor); model 78% static (measured); sources: Ebben; Hand load 0.70 BW measured on the floor at 30 cm (Ebben 2011, peak)."
+  },
+  {
+   "exercise": "Feet-Elevated Ring Push-up (60 cm)",
+   "what": "bodyweight share",
+   "from": 0.66,
+   "to": 0.74,
+   "reason": "the table now shows the share Progress uses: the exercise's own (catalog load_bw) before the profile's; 74% BW peak (Ebben); model 84% static (measured); sources: Ebben; Hand load 0.74 BW measured on the floor at 61 cm (Ebben 2011, peak)."
+  }
+ ],
+ "method": ""
+}

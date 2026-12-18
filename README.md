@@ -107,16 +107,22 @@ The panel beside the page follows the exercise you're on. It shows:
 
 ## Progress (muscles and tendons)
 The **Progress** book sits on the top shelf next to Training and Notes. It's always there and can't be deleted. Open it for a live view of what your logged training did. Every number is recomputed from your training pages.
-- **Body map:** front and back figures, each region tinted by hard sets. Hover a region for its muscles.
-- **MUSCLES:** hard sets (per week over LAST 4 WEEKS) vs the same window before, plus the load index.
-  - Hard sets come from your log. Every set counts except sets under a `[Warm-up]` tag.
+- **Body map:** front and back figures, each region tinted by working sets. Hover a region for its muscles.
+- **MUSCLES:** working sets (per week over LAST 4 WEEKS) vs the same window before, plus the load index.
+  - Working sets come from your log. Every set counts except sets under a `[Warm-up]` tag; a compound set counts once per exercise, not once per chain.
   - A muscle the movement loads strongly (weight ≥ 0.75) counts the set as 1, moderately (0.5–0.74) as ½. This is the fractional counting used in training-volume research.
   - Only the exercise → muscle mapping is inferred.
-- **Load index:** time under tension (reps × (tempo + your pause), or hold time) × effort (RPE, 7 if not written) × √(load relative to bodyweight), spread over the movement's muscle and tendon weights.
+- **Load index:** time under tension (reps × (tempo + your pause), or hold time) × effort × √(load relative to bodyweight), spread over the movement's muscle and tendon weights.
   - This is the shared `pocketlog_core` model, the same one Fit uses. It's a planning estimate.
+  - **Timing:** your written tempo (`t3-1-1`, or four fields `t3-1-2-1`), else about 3 s a rep, plus a written pause (`(5s hold)`). Holds and pauses under 2 s don't count, as on the page.
+  - **Effort:** RPE if written, else 10 − RIR for reps, else RPE 7 (counted as an estimate). No bodyweight logged: 70 kg, also counted as an estimate. The summary says how many sets were estimated.
+  - **Assistance:** a known assistance (`@ -15kg`) lowers the load. Sets with unknown assistance (`@ band`, exercises named *Assisted…*) keep their time but get no load points; their rows show `+` (a minimum) or `--`.
 - **TENDONS:** the load index for the last 7 days vs the weekly average of the 4 weeks before.
   - At 1.5× or more (or a tendon newly loaded) the row says *worth easing in*. Tendons adapt more slowly than muscle, but this is a heuristic, not an injury prediction.
+  - **Partial data:** if working sets with unknown assistance load a tendon in the 4 weeks before, its comparison is withheld (the average would be too low). If they're only in this week, the week's total is a minimum: a caution it already reaches still shows (*at least +N%*); otherwise it's withheld. Warm-up sets don't count.
   - Comparisons start once you have 2+ earlier weeks; until then it says *building baseline*.
+- **EXERCISE TIME** (tap MUSCLE TIME / TENDON TIME): for each muscle and tendon, the time spent in exercises that involve it, split into moving, estimated motion, paused and static time, with training days and how many working sets had an effort written. Rows overlap (one exercise counts toward every tissue it involves), so they don't add up, and they aren't measures of strain.
+- **Exercise page:** the best-set card names the movement family (e.g. *Vertical pull*), compares your latest working set with your best earlier *matching* set (same exercise, reps, tempo, pause and load type: "90% of prior matched best", not a % of 1RM), and for planches and iron crosses shows a reference shoulder torque from the lever model (standard proportions, no assistance).
 - **NOT COUNTED:** your own exercise names that have no movement profile.
   - Names written a bit differently (plurals, a variation in brackets) are matched automatically: *False Grip Pull-ups* → False Grip Pull-up, *RTO Support (Wide)* → RTO Support.
   - **ASSIGN** picks the movement an exercise is most like. It's saved per exercise and can be changed.
