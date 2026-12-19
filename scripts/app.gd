@@ -201,6 +201,25 @@ func _process(_delta: float) -> void:
 		var kb := AppPhone.keyboard_height(ui_scale)
 		if not is_equal_approx(root_box.offset_bottom, -kb):
 			root_box.offset_bottom = -kb
+			_keyboard_changed(kb > 0.0)
+		if overlay != null and is_instance_valid(overlay) and not is_equal_approx(overlay.offset_bottom, -kb):
+			overlay.offset_bottom = -kb   # dialogs too
+			if overlay.has_meta("fit"):
+				(overlay.get_meta("fit") as Callable).call_deferred()
+
+
+## Phone keyboard up / down: while typing, the page heading and the totals step aside so more of
+## the page shows, and the view follows the caret into the smaller space.
+func _keyboard_changed(up: bool) -> void:
+	for n in ["PageHead", "PageFoot"]:
+		var c: Control = root_box.find_child(n, true, false)
+		if c != null:
+			c.visible = not up
+	if editor != null and is_instance_valid(editor):
+		var ed := editor
+		get_tree().process_frame.connect(func():
+			if is_instance_valid(ed):
+				ed.adjust_viewport_to_caret(), CONNECT_ONE_SHOT)
 
 
 func _notification(what: int) -> void:
@@ -684,11 +703,13 @@ func toggle_last() -> void:
 func _save_caret_then(rebuild_fn: Callable) -> void:
 	var line := editor.get_caret_line() if editor != null else 0
 	var col := editor.get_caret_column() if editor != null else 0
+	var typing := editor != null and editor.has_focus()
 	rebuild_fn.call()
 	if editor != null:
 		editor.set_caret_line(line)
 		editor.set_caret_column(col)
-		editor.grab_focus.call_deferred()
+		if typing or not AppPhone.is_phone():   # (a phone: keep the keyboard as it was)
+			editor.grab_focus.call_deferred()
 
 
 # ------------------------------------------------------------------ saving
@@ -1020,7 +1041,7 @@ func library_dialog() -> void:
 		open_library(path))
 	new_row.add_child(create)
 	v.add_child(new_row)
-	var hint := LogUI.label("New libraries go next to this one (Documents\\Logbook - <name>). They're plain folders: copy one to back it up or give it to its person.", 13, LogUI.MUTED)
+	var hint := LogUI.label("New libraries go next to this one (Documents/Logbook - <name>). They're plain folders: copy one to back it up or give it to its person.", 13, LogUI.MUTED)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(hint)
 	var row := LogUI.hbox(10)
@@ -1423,7 +1444,9 @@ func _overlay(width: int) -> VBoxContainer:
 	scroll.add_child(gutter)
 	var fit := func():
 		if is_instance_valid(scroll):
-			scroll.custom_minimum_size.y = minf(v.get_combined_minimum_size().y, get_viewport_rect().size.y - 96.0)
+			scroll.custom_minimum_size.y = minf(v.get_combined_minimum_size().y,
+				get_viewport_rect().size.y - (96.0 if not AppPhone.is_phone() else 24.0) - AppPhone.keyboard_height(ui_scale))
+	scrim.set_meta("fit", fit)
 	v.minimum_size_changed.connect(fit)
 	fit.call_deferred()
 	overlay = scrim
@@ -1439,7 +1462,7 @@ func close_overlay() -> void:
 	if overlay != null and is_instance_valid(overlay):
 		overlay.queue_free()
 	overlay = null
-	if editor != null:
+	if editor != null and not AppPhone.is_phone():   # (a phone: no keyboard popping up after a dialog)
 		editor.grab_focus.call_deferred()
 
 

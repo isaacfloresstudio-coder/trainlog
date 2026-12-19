@@ -95,11 +95,14 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var routine := str(app.page.get("routine", ""))
 	if not routine.is_empty():
 		head.add_child(LogUI.label("from " + routine, 13, LogUI.MUTED))
-	col.add_child(LogUI.margin(head, 14 if not phone else 8, 12 if not phone else 6, 14 if not phone else 8, 4))
+	var head_box := LogUI.margin(head, 14 if not phone else 8, 12 if not phone else 6, 14 if not phone else 8, 4)
+	head_box.name = "PageHead"   # (phone: hidden while the keyboard is up)
+	col.add_child(head_box)
 
 	var editor := LogWorkoutEdit.new(app.index)
 	editor.name = "Editor"
 	editor.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	editor.clip_contents = true   # (two-line margin totals of a line scrolled half out stay inside the page)
 	editor.page_id = str(app.page.id)
 	editor.page_date = LogIndex.page_date(app.page) if training else "9999-12-31"
 	for t in LogIndex.planned_of(app.page):
@@ -128,6 +131,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 
 	var bar := LogUI.hbox(18)
 	var bs := PanelContainer.new()
+	bs.name = "PageFoot"   # (phone: hidden while the keyboard is up)
 	var bst := LogUI.box(Color(0, 0, 0, 0), LogUI.BORDER, 0)
 	bst.border_width_top = 2
 	bst.content_margin_left = 16
@@ -139,9 +143,14 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	app.status_label = LogUI.label("", 14, LogUI.MUTED)
 	app.status_label.name = "PageTotals"
 	app.status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	app.status_label.clip_text = true
+	if phone:   # narrow: wrap the totals onto a second line instead of cutting them off
+		app.status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		app.status_label.add_theme_font_size_override("font_size", 13)
+	else:
+		app.status_label.clip_text = true
 	bar.add_child(app.status_label)
 	app.saved_label = LogUI.px("SAVED", 8, LogUI.LEAF)
+	app.saved_label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	bar.add_child(app.saved_label)
 	col.add_child(bs)
 	if phone and tools:
@@ -195,7 +204,8 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		app.rest_key = str(cur.get("rest_key", ""))
 		app.rest_fresh = false
 		app._rest_show.call_deferred()
-	editor.grab_focus.call_deferred()
+	if not phone:   # a phone opens the page to read; a tap brings up the keyboard
+		editor.grab_focus.call_deferred()
 
 
 ## Phone: the keys a workout line needs (the phone keyboard hides x , @ behind a symbols page),
