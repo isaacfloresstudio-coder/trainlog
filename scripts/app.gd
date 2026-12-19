@@ -1288,10 +1288,10 @@ func settings_dialog() -> void:
 	uh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(uh)
 	v.add_child(LogUI.px("REST TIMER", 8, LogUI.MUTED))
-	v.add_child(_choice_row([true, false], ["START AFTER EACH SET", "ONLY WHEN I CLICK IT"], "rest_auto", func(): _rest_show()))
+	v.add_child(_choice_row([true, false], ["START AFTER EACH SET", "ONLY WHEN I TAP IT" if AppPhone.is_phone() else "ONLY WHEN I CLICK IT"], "rest_auto", func(): _rest_show()))
 	v.add_child(LogUI.px("DEFAULT REST (NEW EXERCISES)", 8, LogUI.MUTED))
 	v.add_child(_choice_row([60, 90, 120, 180, 240], ["1:00", "1:30", "2:00", "3:00", "4:00"], "rest_default", func(): _rest_show()))
-	var rh := LogUI.label("Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
+	var rh := LogUI.label("Each exercise remembers its own rest. Tap - or + in the top bar to adjust it." if AppPhone.is_phone() else "Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
 	rh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(rh)
 	var rule := ColorRect.new()
@@ -2000,7 +2000,7 @@ func _rest_show() -> void:
 	var secs := rest_left if rest_running else (rest_for(rest_key) if not rest_key.is_empty() else int(setting("rest_default")))
 	chip.text = ("REST %s" % LogParse.format_time(secs).replace(" s", "s")) if not (rest_running and rest_left == 0) else "GO"
 	chip.set_meta("rest_name", name)
-	chip.tooltip_text = ("Rest after %s" % name if not name.is_empty() else "Rest") + " - click to %s. - / + or Alt+Up / Alt+Down change it (remembered per exercise)." % ("stop" if rest_running else "start")
+	chip.tooltip_text = ("Tap to stop or start rest. Tap - or + to adjust it." if AppPhone.is_phone() else ("Rest after %s" % name if not name.is_empty() else "Rest") + " - click to %s. - / + or Alt+Up / Alt+Down change it (remembered per exercise)." % ("stop" if rest_running else "start"))
 	var fill := LogUI.REC if rest_running and rest_left <= 5 else (LogUI.GOLD_LIGHT if rest_fresh or rest_running else LogUI.PAPER)
 	for st in ["normal", "hover"]:
 		chip.add_theme_stylebox_override(st, LogUI._bevel(fill if st == "normal" else LogUI.GOLD, 10, 9))
