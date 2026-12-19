@@ -87,6 +87,8 @@ func _init(idx: LogIndex = null) -> void:
 
 
 func _ready() -> void:
+	if AppPhone.is_phone():
+		_drag.attach(self)
 	wrap_mode = TextEdit.LINE_WRAPPING_NONE
 	caret_changed.connect(func(): _snap_left.call_deferred())
 	resized.connect(func(): if _holding_left: set_deferred("scroll_horizontal", 0))
@@ -382,7 +384,13 @@ func _draw() -> void:
 
 # ---------------------------------------------------------------- Tab
 
+var _drag := PhoneDragScroll.new()
+
+
 func _gui_input(event: InputEvent) -> void:
+	if AppPhone.is_phone() and _drag.handle(self, event):
+		accept_event()
+		return
 	if not (event is InputEventKey and event.pressed):
 		return
 	if event.keycode == KEY_TAB and not (event.shift_pressed or event.ctrl_pressed or event.alt_pressed or event.meta_pressed):

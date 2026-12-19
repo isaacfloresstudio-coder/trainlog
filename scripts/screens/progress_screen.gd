@@ -27,7 +27,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		chips.add_child(b)
 	var settings := LogUI.button("BOOK SETTINGS", "dark")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [chips, settings]))
+	# Phone: the time window sits on the page (a top-bar overflow menu can't hold a pair of chips).
+	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]],
+		[settings] if AppPhone.is_phone() else [chips, settings]))
 	if new_pages > 0:
 		app.flash("%d new weekly page%s in Progress" % [new_pages, "" if new_pages == 1 else "s"])
 
@@ -92,6 +94,8 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		main.remove_child(left)
 		col.add_child(left)
 		col.move_child(left, 0)
+		col.add_child(chips)
+		col.move_child(chips, 0)
 		sum.custom_minimum_size.x = 0
 		disc.custom_minimum_size.x = 0
 		col.get_parent().add_theme_constant_override("margin_right", 6)
