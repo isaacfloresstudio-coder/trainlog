@@ -279,7 +279,7 @@ static func _rest_cluster(app: LogApp) -> Control:
 	row.add_child(for_label)
 	var minus := LogUI.button("-", "dark")
 	minus.name = "RestMinus"
-	minus.tooltip_text = "15 s less rest for this exercise (Alt+Down)"
+	minus.tooltip_text = "15 s less rest for this exercise" + ("" if AppPhone.is_phone() else " (Alt+Down)")
 	minus.pressed.connect(func(): app.rest_step(-1))
 	row.add_child(minus)
 	var chip := LogUI.button("REST 2:00", "paper")
@@ -289,7 +289,7 @@ static func _rest_cluster(app: LogApp) -> Control:
 	row.add_child(chip)
 	var plus := LogUI.button("+", "dark")
 	plus.name = "RestPlus"
-	plus.tooltip_text = "15 s more rest for this exercise (Alt+Up)"
+	plus.tooltip_text = "15 s more rest for this exercise" + ("" if AppPhone.is_phone() else " (Alt+Up)")
 	plus.pressed.connect(func(): app.rest_step(1))
 	row.add_child(plus)
 	return row

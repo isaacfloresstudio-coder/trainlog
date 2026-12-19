@@ -76,6 +76,8 @@ func run() -> void:
 		fail("no OPEN FOLDER on a phone")
 	app.settings_dialog()
 	await fits("settings")
+	if app.find_children("*", "Label", true, false).any(func(l): return "Alt+Up" in l.text or "Alt+Down" in l.text):
+		fail("phone settings must use the tap instructions")
 	if app.find_children("Setting_ui_scale*", "Button", true, false).any(func(b): return b.is_visible_in_tree()):
 		fail("no display-size choice on a phone (it always fits the screen)")
 	app.close_overlay()
