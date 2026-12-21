@@ -166,8 +166,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 			var fit_sheet := func():
 				if is_instance_valid(side):
 					side.custom_minimum_size.y = clampf(app.root_box.size.y * 0.3, 90.0, 240.0)
-			app.root_box.resized.connect(fit_sheet)
-			side.tree_exiting.connect(func(): app.root_box.resized.disconnect(fit_sheet))
+			var sheet_root = app.root_box
+			sheet_root.resized.connect(fit_sheet)
+			side.tree_exiting.connect(func():
+				if is_instance_valid(sheet_root) and sheet_root.resized.is_connected(fit_sheet):
+					sheet_root.resized.disconnect(fit_sheet))
 			fit_sheet.call()
 		else:
 			side.custom_minimum_size.x = 300
