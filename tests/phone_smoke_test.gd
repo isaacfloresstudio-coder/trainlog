@@ -74,8 +74,25 @@ func run() -> void:
 	await fits("the shelf")
 	if app.find_children("*", "Button", true, false).any(func(b): return b.is_visible_in_tree() and str(b.text).begins_with("OPEN FOLDER")):
 		fail("no OPEN FOLDER on a phone")
+	var today_btn: Control = app.find_child("ShelfToday", true, false)
+	if today_btn == null or not today_btn.is_visible_in_tree():
+		fail("the phone shelf has TODAY on its top bar (not in MORE)")
+	# SEND on a phone asks which book (no card says which is selected)
+	app.find_child("ShelfSend", true, false).pressed.emit()
+	await frames(3)
+	if app.find_child("SendDialog", true, false) == null:
+		fail("SEND on a phone opens the book chooser")
+	else:
+		await fits("the SEND chooser")
+	app.close_overlay()
 	app.settings_dialog()
 	await fits("settings")
+	var done: Control = app.find_child("SettingsDone", true, false)
+	if done == null or not done.is_visible_in_tree() or done.get_global_rect().end.y > root.get_visible_rect().size.y:
+		fail("settings' DONE is on screen without scrolling (%s)" % (done.get_global_rect() if done != null else "none"))
+	var small: Array = app.overlay.find_children("Setting_*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and b.size.y < LogUI.TOUCH - 0.5)
+	if not small.is_empty():
+		fail("settings choices are >= 44 px tall on a phone: %s %s" % [small[0].name, small[0].size])
 	if app.find_children("Setting_ui_scale*", "Button", true, false).any(func(b): return b.is_visible_in_tree()):
 		fail("no display-size choice on a phone (it always fits the screen)")
 	app.close_overlay()
@@ -84,6 +101,18 @@ func run() -> void:
 	app.close_overlay()
 	app.find_dialog()
 	await fits("the find box")
+	var q: LineEdit = app.find_child("FindQuery", true, false)
+	q.text = "a"
+	q.text_changed.emit("a")
+	await frames(3)
+	for b in app.overlay.find_children("*", "Button", true, false):
+		if b.has_meta("act") and b.is_visible_in_tree():
+			if b.size.y < LogUI.TOUCH - 0.5:
+				fail("find rows are >= 44 px tall (%s)" % b.size)
+			var right: Label = b.get_child(0).get_child(1)
+			if right.size.x + 0.5 < right.get_minimum_size().x or right.get_global_rect().end.x > b.get_global_rect().end.x + 0.5:
+				fail("a find row's right label is cut: '%s'" % right.text)
+			break
 	app.close_overlay()
 	var training: Dictionary = app.store.books.filter(func(b): return str(b.kind) == "journal")[0]
 	var today := Time.get_date_string_from_system()
@@ -91,11 +120,32 @@ func run() -> void:
 	await fits("the new-workout dialog")
 	app.close_overlay()
 	var day := app.store.open_journal_day(training, today)
-	day.body = "[Pull]\nFront lever adv tuck  5x10s\nRing row  3x12 @ +12.5kg  t3-1-1\nRing pull-up  8, 8, 6f"
+	day.body = "[Compound] 5x1\nMuscle-up 1\nL-sit RTO support 5s\nBulgarian ring dip 1 (5s hold)\n\n[Pull]\nFront lever adv tuck  5x10s\nRing row  3x12 @ +12.5kg  t3-1-1\nRing pull-up  8, 8, 6f\nRing dip 3x10 +10kg"
 	app.store.save_page(training, day)
 	app.index.invalidate(str(day.id))
 	app.open_page(training.id, str(day.id))
 	await fits("a training day")
+	# the margin is narrow enough that a typical set line fits on one line, and its totals aren't cut
+	var pe: LogWorkoutEdit = app.editor
+	if pe.get_gutter_width(0) > LogWorkoutEdit.PHONE_GUTTER_MAX:
+		fail("the phone margin stays narrow (%d)" % pe.get_gutter_width(0))
+	for i in pe.get_line_count():
+		if pe.get_line(i) in ["Ring dip 3x10 +10kg", "Ring pull-up  8, 8, 6f", "Front lever adv tuck  5x10s"] and pe.get_line_wrap_count(i) > 0:
+			fail("'%s' fits on one line on a phone" % pe.get_line(i))
+		var mt: Array = pe.margin_text(i)
+		var mf := pe.get_theme_font("font")
+		var mfs := maxi(12, pe.get_theme_font_size("font_size") - 6)
+		if not str(mt[0]).is_empty() and pe._fit(mf, str(mt[0]), mfs, pe.get_gutter_width(0) - 17.0) != str(mt[0]):
+			fail("margin '%s' fits the phone margin uncut" % mt[0])
+	if app.find_child("PageHead", true, false) != null:
+		fail("no page heading on a phone training day (the date is in the top bar)")
+	for k in app.find_children("Key_*", "Button", true, false):
+		if k.size.x < LogUI.TOUCH - 0.5 or k.size.y < LogUI.TOUCH - 0.5:
+			fail("key %s is >= 44 x 44 (%s)" % [k.name, k.size])
+	for n in ["RestMinus", "RestPlus"]:
+		var rb: Control = app.find_child(n, true, false)
+		if rb.size.x < LogUI.TOUCH - 0.5 or rb.size.y < LogUI.TOUCH - 0.5:
+			fail("%s is >= 44 x 44 (%s)" % [n, rb.size])
 	var bar: Control = app.find_child("KeyBar", true, false)
 	if bar == null or not bar.is_visible_in_tree():
 		fail("a training day has the key bar on a phone")
@@ -136,6 +186,15 @@ func run() -> void:
 	await fits("progress")
 	app.open_book(training.id)
 	await fits("the training calendar")
+	var dayb: Control = app.find_child("Day_" + today, true, false)
+	if dayb == null or dayb.size.x < LogUI.TOUCH - 0.5 or dayb.size.y < LogUI.TOUCH - 0.5:
+		fail("calendar days are >= 44 x 44 on a phone (%s)" % (dayb.size if dayb != null else "none"))
+	var jl: Control = app.find_child("JournalList", true, false)
+	if jl == null or jl.size.y < 100:
+		fail("the workout list shows under the calendar (%s)" % (jl.size if jl != null else "none"))
+	var jt: Control = app.find_child("JournalToday", true, false)
+	if jt == null or not jt.is_visible_in_tree():
+		fail("TODAY stays on the calendar's top bar on a phone")
 	app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	await frames(3)
 	if app.screen != "shelf":
