@@ -63,8 +63,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var id: String = b.id
 		spine.pressed.connect(func(): app.shelf_select(id))
 		spine.open_requested.connect(func(): app.shelf_open(id))
-		spine.menu_requested.connect(func():
-			app.shelf_select(id)
+		spine.menu_requested.connect(func():   # right-click, or a long press on a phone
+			if app.shelf_card != null and is_instance_valid(app.shelf_card) and app.shelf_card.visible:
+				app.shelf_select(id)
+			else:
+				app.shelf_book = id   # (no card: select without opening the book)
 			_book_menu(app, spine, id))
 		case.add_child(spine)
 	var add := LogBookcase.AddSlot.new()
