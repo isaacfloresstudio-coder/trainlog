@@ -95,3 +95,62 @@ the table, rename = delete + add, both-deleted, edit-vs-delete, first sync in ea
 them. Plus a loopback test that runs host and client in one process on 127.0.0.1 with two temp libraries and checks
 the final folders byte for byte, an interrupted-sync test, an auth-failure test, and (TrainLog) the reproduced
 double-set case.
+
+## Implementation notes (TrainLog engine, `scripts/sync/`)
+Layout: generic `sync_manifest.gd` (walk, excludes, hash cache, atomic writes, sync-deleted), `sync_plan.gd`
+(table + first-sync modes, pure), `sync_merge.gd` (diff3, JSON three-way helpers), `sync_pairing.gd` (identity,
+pair store, code, handshake, signing, UDP discovery), `sync_host.gd`, `sync_client.gd`; the only app-specific file is
+`sync_adapter_trainlog.gd` (InkWell copies it; TapeDeck implements the same hooks: `APP`, `APP_TITLE`, `excludes`,
+`has_view`/`view`, `apply_incoming`, `is_mergeable`/`merge`, `conflict_copy_bytes`, `register_conflict_copy`,
+`is_starter_library`, `combine_probe_paths`/`prepare_combine`, `conflict_notice`). Where the build differs from or
+adds to the text above:
+- **Request signing** adds a nonce: `X-Sync-Nonce` and `X-Sync-Auth = HMAC(secret, method|target|body_sha256|ts|nonce)`,
+  `target` = the request target exactly as sent (path + URI-encoded query). Without it two identical requests in
+  the same second sign the same and the host's replay guard (a signature is accepted once) would refuse the second.
+  Responses are signed too: `X-Sync-Auth = HMAC(secret, "resp"|status|request_auth|body_sha256)`; the client accepts
+  only signed 200s.
+- **Pairing never sends the secret in clear.** `/pair/start` carries the phone's RSA-2048 public key; the proof binds
+  it: `HMAC(code, phone_nonce|pc_nonce|sha256(public_key))`. The PC answers with the 32-byte secret RSA-encrypted
+  plus its own proof `HMAC(code, "pc"|pc_nonce|phone_nonce|sha256(public_key))`. Limit: a 6-digit code can be
+  brute-forced offline from a captured proof, so an active attacker on the Wi-Fi *during pairing* could still sit in
+  the middle (Godot has no PAKE); a passive listener can't get the secret. Pairing closes after one success.
+- **Endpoints added:** `GET /hello` (unsigned: app, device id/name, library id; used to match a discovered or
+  last-known address to the paired PC), `POST /pair/start`, `POST /pair/finish`, `POST /backup` (PC-side
+  before-first-sync copy). `PUT`/`DELETE /file` take `X-If-Sha256` (what the phone saw, `-` = nothing): 409 when the
+  PC's file changed during the sync, and the phone re-plans that path. Default TCP port 47811 (any free port if
+  taken; the UDP answer carries it). One request per connection, `Content-Length` only (no chunked).
+- **Base content for diff3.** The base is hashes only, but a three-way line merge needs the base text: the phone
+  keeps `.sync/objects/<sha256>` for mergeable files (pages, `book.json`, `state.json`), pruned to what some base
+  still refers to. A missing object means an empty base (the COMBINE BOTH behaviour).
+- **Rounds.** A sync repeats plan -> transfer (at most 5 rounds) until a plan comes back empty, then commits. Conflict
+  copies and their `book.json` registration go up in the next round; `.json` files are handled last in a round so
+  a `book.json` merge sees the registered copies. A local file that changed since the plan is left for the next round.
+- **state.json device keys** use a "sync view": its manifest hash is of the file minus device keys (sorted JSON), and
+  an incoming `state.json` keeps the receiving device's own keys. So the two files are equal in their shared keys,
+  not byte for byte. Device keys: `last_book`, `last_page`, `recent`, `carets`, `window`, and inside `settings`:
+  `ui_scale`, `font`, `size`, `sidebar`, `check_updates`, `rest_auto`. `settings` mixes the person's settings (units,
+  bodyweight) with the device's, so it is merged per sub-key, not as one top-level value.
+- **Pages merge their front matter first** (per key, `updated` = the later one), else every page edited on both
+  sides would conflict on its `updated:` line. The text below is taken whole when only one side changed it;
+  only Training day pages get diff3; other pages changed on both become conflict copies. diff3: insertions at the
+  same spot are clean only when one is a prefix of the other (takes the longer); changes on adjacent lines conflict
+  (as GNU diff3).
+- **Conflict copies** get a new page `id` in their front matter (otherwise the library would hold two pages with one
+  id) and are listed right after the original in `book.json`. The peer name is made file-name safe.
+- **book.json:** when the two book ids differ (COMBINE BOTH) the PC's wins; two page entries for one file keep the
+  ordering side's. A page deleted on one side and edited on the other comes back as a file (edit beats delete)
+  while `book.json` drops its entry; `LogStore` re-lists an unlisted page file on load.
+- **COMBINE BOTH** backs up *both* libraries (nothing is "replaced", but both get merged). Kind matching: the phone's
+  Training/Notes/Progress folder is renamed to the PC's folder name (if that name is free) and its Training book
+  takes the PC's id (`state.json` references follow), so same-day pages meet at one path. Default first-sync choice:
+  USE THE PC'S LIBRARY when the phone has only starter content, else COMBINE BOTH.
+- **Library identity:** the phone adopts the PC's `library_id` on every first sync (all modes). A sync where a base
+  exists but the ids differ is refused ("The PC has a different library open..."), so a PC that switched library
+  (SWITCH LIBRARY) can't make the phone delete everything.
+- `.trash/` is a TrainLog `SYNC_EXCLUDE` (per device; sync deletes go to `.backups/sync-deleted <date>/`). `*.sync-tmp`
+  and `*.sync-bak` (the Windows rename fallback) are excluded everywhere.
+- Hash cache: a file modified in the last 2 s is always re-hashed (mtimes have 1-second resolution).
+- The GDScript client reads a whole file into memory to upload it (HTTPClient can't stream a request body);
+  downloads and the host's PUT bodies stream to disk. Fine for pages; TapeDeck's C++ client should stream.
+- Android: the export preset has no INTERNET permission yet; sync needs it (the app only sends a broadcast and
+  receives a unicast answer, so no multicast lock).
