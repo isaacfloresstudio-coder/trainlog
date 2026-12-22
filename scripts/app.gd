@@ -50,6 +50,8 @@ var progress_days := 7         # PROGRESS window: 7 or 28 days
 # Rest timer (top bar on workout pages). Rest is remembered per exercise (state.rest[key]).
 var rest_key := ""             # the exercise the chip is showing
 var rest_left := 0             # seconds left while counting down
+var rest_end := 0.0            # wall-clock time (unix s) the countdown ends: survives a sleeping phone
+var rest_clock_offset := 0.0   # tests move the clock forward
 var rest_running := false
 var rest_fresh := false        # a new exercise just started: the chip is highlighted
 var rest_timer := Timer.new()
@@ -1942,8 +1944,15 @@ func rest_set_logged(key: String) -> void:
 		_rest_show()
 
 
+## The countdown runs on the wall clock (rest_end), not on timer ticks: a phone that locks or
+## sleeps mid-rest shows the right time when it wakes, and the end still buzzes.
+func rest_now() -> float:
+	return Time.get_unix_time_from_system() + rest_clock_offset
+
+
 func rest_start() -> void:
 	rest_left = rest_for(rest_key) if not rest_key.is_empty() else int(setting("rest_default"))
+	rest_end = rest_now() + rest_left
 	rest_running = true
 	rest_timer.start()
 	_rest_show()
@@ -1970,7 +1979,8 @@ func rest_step(direction: int) -> void:
 	else:
 		set_rest(rest_key, next)
 	if rest_running:
-		rest_left = maxi(0, rest_left + direction * REST_STEP)
+		rest_end += direction * REST_STEP
+		rest_left = maxi(0, ceili(rest_end - rest_now()))
 	else:
 		rest_left = next
 	_rest_show()
@@ -1979,13 +1989,23 @@ func rest_step(direction: int) -> void:
 func _rest_tick() -> void:
 	if not rest_running:
 		return
-	rest_left -= 1
+	rest_left = maxi(0, ceili(rest_end - rest_now()))
 	if rest_left <= 0:
 		rest_running = false
 		rest_timer.stop()
 		rest_left = 0
-		flash("Rest's up - next set")
+		_rest_done()
 	_rest_show()
+
+
+## Rest's over: a buzz on a phone; on a PC a quiet toast, and the taskbar flashes if TrainLog is
+## behind another window. (No sound - a gym or a shared room doesn't want beeps.)
+func _rest_done() -> void:
+	flash("Rest's up - next set")
+	if AppPhone.is_phone():
+		Input.vibrate_handheld(600)
+	elif DisplayServer.get_name() != "headless" and not get_window().has_focus():
+		DisplayServer.window_request_attention()
 
 
 ## Updates the chip in the top bar (if this screen has one).
