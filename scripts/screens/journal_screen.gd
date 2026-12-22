@@ -49,7 +49,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		app.journal_month = today.left(7)
 	var settings := LogUI.button("BOOK SETTINGS", "dark")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	var today_btn := LogUI.button("TODAY", "gold", "CTRL+N")
+	var today_btn := LogUI.button("TODAY", "gold", "Ctrl+N")
 	today_btn.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, today_btn]))
 

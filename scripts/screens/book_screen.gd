@@ -14,7 +14,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		return
 	var settings := LogUI.button("BOOK SETTINGS", "dark")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	var new_page := LogUI.button("+ PAGE", "gold", "CTRL+N")
+	var new_page := LogUI.button("+ PAGE", "gold", "Ctrl+N")
 	new_page.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, new_page]))
 

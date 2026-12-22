@@ -108,6 +108,8 @@ func _ready() -> void:
 		elif a.begins_with("--size="):
 			var wh := a.trim_prefix("--size=").split("x")
 			forced_size = Vector2(wh[0].to_float(), wh[1].to_float())
+	if AppPhone.is_phone():
+		LogUI.style_menus(theme)   # (again: --phone is only known now; menu rows get taller)
 	# Phone: Documents/Logbook needs "All files access"; ask once where the library should live.
 	if root_override.is_empty() and shot.is_empty() and AppPhone.is_android():
 		get_tree().quit_on_go_back = false
@@ -360,7 +362,7 @@ func delete_book_dialog(book: Dictionary) -> void:
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
 	row.add_child(cancel)
-	var del := LogUI.button("DELETE PROGRAM", "danger")
+	var del := LogUI.button("DELETE PROGRAM", "red")
 	del.name = "ConfirmDelete"
 	del.pressed.connect(func():
 		close_overlay()
@@ -673,7 +675,7 @@ func delete_page_dialog() -> void:
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
 	row.add_child(cancel)
-	var del := LogUI.button("DELETE PAGE", "danger")
+	var del := LogUI.button("DELETE PAGE", "red")
 	del.pressed.connect(func():
 		var book := current_book()
 		dirty = false

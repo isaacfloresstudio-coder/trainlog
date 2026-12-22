@@ -14,7 +14,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var tools := LogApp.workout_tools_on(book)
 	var training := str(book.kind) == "journal"
 	if not app.focus_writing:
-		var find := LogUI.button("FIND", "dark", "CTRL+K")
+		var find := LogUI.button("FIND", "dark", "Ctrl+K")
 		find.name = "FindButton"
 		find.tooltip_text = "Find a page, a line you wrote, or an action (Ctrl+K)"
 		find.pressed.connect(app.find_dialog)
@@ -223,9 +223,10 @@ static func _key_bar(app: LogApp, training: bool) -> Control:
 	bar.add_theme_stylebox_override("panel", st)
 	var col := LogUI.vbox(4)
 	bar.add_child(col)
-	var keys := LogUI.hbox(4)
+	var keys := LogUI.hbox(3)
 	col.add_child(keys)
-	for k in [["TAB", "\t"], ["x", "x"], [",", ", "], ["s", "s"], ["@", " @ "], ["kg", "kg"], ["%", "%"], ["f", "f"], ["\"", "\""]]:
+	# 8 keys in a row stay >= 44 px wide on a 400 px phone; TAB goes on the row below.
+	for k in [["x", "x"], [",", ", "], ["s", "s"], ["@", " @ "], ["kg", "kg"], ["%", "%"], ["f", "f"], ["\"", "\""]]:
 		var b := LogUI.button(str(k[0]), "paper")
 		b.name = "Key_" + {"TAB": "tab", ",": "comma", "@": "at", "%": "pct", "\"": "quote"}.get(k[0], str(k[0]))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -235,6 +236,11 @@ static func _key_bar(app: LogApp, training: bool) -> Control:
 		keys.add_child(b)
 	var row := LogUI.hbox(4)
 	col.add_child(row)
+	var tab := LogUI.button("TAB", "paper")
+	tab.name = "Key_tab"
+	tab.custom_minimum_size.x = 60
+	tab.pressed.connect(func(): key_press(app, "\t"))
+	row.add_child(tab)
 	var last := LogUI.button("LAST TIME", "dark" if not app.show_last else "gold")
 	last.name = "LastTimeButton"
 	last.pressed.connect(app.toggle_last)
