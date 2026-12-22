@@ -47,6 +47,7 @@ var exercise_key := ""         # the stats screen's exercise ("" = all exercises
 var exercise_from := {}        # where Esc goes back to from stats
 var exercise_via_list := false # this exercise was opened from the list (Esc = the list)
 var progress_days := 7         # PROGRESS window: 7 or 28 days
+var progress_notes := false    # a weekly Progress page is open for writing notes (else read-only)
 # Rest timer (top bar on workout pages). Rest is remembered per exercise (state.rest[key]).
 var rest_key := ""             # the exercise the chip is showing
 var rest_left := 0             # seconds left while counting down
@@ -459,6 +460,8 @@ func open_book(id: String) -> void:
 
 func open_page(b_id: String, p_id: String) -> void:
 	save_now()
+	if p_id != str(page.get("id", "")):
+		progress_notes = false   # (a weekly page always opens to read)
 	var book := store.find_book(b_id)
 	var loaded := store.load_page(book, p_id) if not book.is_empty() else {}
 	if loaded.is_empty():
@@ -484,6 +487,10 @@ func open_page(b_id: String, p_id: String) -> void:
 	# Open at the left edge even when the caret ends a long line: otherwise the start of every other
 	# line is cut off. The first key or click scrolls to the caret as usual.
 	editor.hold_left_edge()
+	if str(book.kind) == "progress" and not progress_notes:   # a weekly page reads from the top
+		editor.set_caret_line(0)
+		editor.set_caret_column(0)
+		editor.set_deferred("scroll_vertical", 0)
 	LogPageScreen._refresh_last(self)
 
 

@@ -59,14 +59,30 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	root.add_child(LogUI.margin(main, 16 if not phone else 6, 16 if not phone else 6, 16 if not phone else 6, 16 if not phone else 6))
 	main.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
 
-	# Calendar
-	var cal := LogUI.panel(LogUI.PAPER, 16 if not phone else 8)
-	cal.custom_minimum_size.x = clampf(app.content_width() * 0.55, 0.0, 420.0) if not phone else 0.0
+	# Calendar (desktop: in its own scroll, so a short window still reaches EXERCISES + CHARTS)
+	var small := not phone and app.content_width() < 760.0   # (a 640 px window: smaller days)
+	var cell := Vector2(40, 38) if small else (Vector2(48, 44) if not phone else Vector2(LogUI.TOUCH, LogUI.TOUCH))
+	var cal := LogUI.panel(LogUI.PAPER, 16 if not phone and not small else (12 if small else 8))
 	cal.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	main.add_child(cal)
-	if not phone:
-		LogUI.on_width(main, func(_w: float): cal.custom_minimum_size.x = clampf(app.content_width() * 0.55, 0.0, 420.0))
-	var cell := Vector2(48, 44) if not phone else Vector2(40, 36)
+	if phone:
+		main.add_child(cal)
+	else:
+		var cal_w := cell.x * 7.0 + 36.0 + (24.0 if small else 32.0)
+		var cal_scroll := ScrollContainer.new()
+		cal_scroll.name = "CalendarScroll"
+		cal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		cal_scroll.custom_minimum_size.x = maxf(cal_w, clampf(app.content_width() * 0.55, 0.0, 420.0)) + 14.0
+		cal_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		cal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cal_scroll.add_child(LogUI.margin(cal, 0, 0, 14, 4))
+		cal.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		main.add_child(cal_scroll)
+		LogUI.on_width(main, func(_w: float):
+			# (in place, not by rebuilding: a rebuild would close the START FROM dialog over it)
+			var c := Vector2(40, 38) if app.content_width() < 760.0 else Vector2(48, 44)
+			for d in cal.find_children("Day_*", "Button", true, false) + cal.find_children("DayHead_*", "Label", true, false):
+				d.custom_minimum_size = c if d is Button else Vector2(c.x, 0)
+			cal_scroll.custom_minimum_size.x = maxf(c.x * 7.0 + 36.0 + 32.0, clampf(app.content_width() * 0.55, 0.0, 420.0)) + 14.0)
 	var cv := LogUI.vbox(12)
 	cal.add_child(cv)
 	var nav := LogUI.hbox(8)
@@ -90,6 +106,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	grid.add_theme_constant_override("v_separation", 6)
 	for d in ["MO", "TU", "WE", "TH", "FR", "SA", "SU"]:
 		var l := LogUI.px(d, 8, LogUI.MUTED)
+		l.name = "DayHead_" + d
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.custom_minimum_size.x = cell.x
 		grid.add_child(l)

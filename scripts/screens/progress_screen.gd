@@ -9,6 +9,16 @@ extends RefCounted
 ## Every number is recomputed from your training pages (LogBody); nothing here is typed in.
 
 const WINDOWS := [[7, "LAST 7 DAYS"], [28, "LAST 4 WEEKS"]]
+## Below this much room (window minus margins and sidebar) the body map goes above the tables in
+## one column, the time window moves onto the page and the weeks are listed at the top.
+const ONE_COLUMN := 940.0
+
+
+static var _narrow := false   # (while building: rows use their narrow widths)
+
+
+static func one_column(app: LogApp) -> bool:
+	return AppPhone.is_phone() or app.content_width() < ONE_COLUMN
 
 
 static func build(app: LogApp, root: VBoxContainer) -> void:
@@ -25,13 +35,16 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 			app.progress_days = d
 			app.open_book(book.id))
 		chips.add_child(b)
-	var settings := LogUI.button("BOOK SETTINGS", "dark")
+	var settings := LogUI.button("EDIT", "dark")
+	settings.name = "BookEdit"
+	settings.tooltip_text = "Edit book: title, colour, note" + LogUI.keys(" (F2)")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	# Phone: the time window sits on the page (a top-bar overflow menu can't hold a pair of chips).
+	# One column (phone, narrow window): the time window sits on the page (a top-bar overflow menu
+	# can't hold a pair of chips).
+	var narrow := one_column(app)
+	_narrow = narrow
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]],
-		[settings] if AppPhone.is_phone() else [chips, settings]))
-	if new_pages > 0:
-		app.flash("%d new weekly page%s in Progress" % [new_pages, "" if new_pages == 1 else "s"])
+		[settings] if narrow else [chips, settings]))
 
 	var rep := LogBody.report(app.index, today, days)
 	var now: Dictionary = rep.now
@@ -49,6 +62,10 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(LogUI.margin(main, 14, 14, 14, 14))
 	main.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
+	# Crossing the one-column width (window resized, sidebar toggled) lays the screen out again.
+	LogUI.on_width(main, func(_w):
+		if app.screen == "book" and app.book_id == LogStore.PROGRESS_ID and one_column(app) != narrow and app.overlay == null:
+			app.open_book.call_deferred(LogStore.PROGRESS_ID))
 
 	# --- left: body map + totals
 	var left := LogUI.panel(LogUI.CARD, 14)
@@ -90,17 +107,28 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(LogUI.margin(col, 0, 0, 16, 0))
 	col.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if AppPhone.is_phone():   # phone: one column - the body map first, then the tables
+	if narrow:   # one column: the time window, the weeks, the body map, then the tables
 		main.remove_child(left)
 		col.add_child(left)
-		col.move_child(left, 0)
 		col.add_child(chips)
 		col.move_child(chips, 0)
+		if not book.pages.is_empty():
+			var weeks := _weeks_row(app, book)
+			col.add_child(weeks)
+			col.move_child(weeks, 1)
 		sum.custom_minimum_size.x = 0
 		disc.custom_minimum_size.x = 0
-		col.get_parent().add_theme_constant_override("margin_right", 6)
-		main.get_parent().add_theme_constant_override("margin_left", 6)
-		main.get_parent().add_theme_constant_override("margin_right", 6)
+		if AppPhone.is_phone():
+			col.get_parent().add_theme_constant_override("margin_right", 6)
+			main.get_parent().add_theme_constant_override("margin_left", 6)
+			main.get_parent().add_theme_constant_override("margin_right", 6)
+	if new_pages > 0:   # (a note on the page, not a toast over the muscle list)
+		var np := LogUI.label("%d new weekly page%s - %s" % [new_pages, "" if new_pages == 1 else "s", "in WEEKS above" if narrow else "under WEEKLY PAGES, and in the sidebar"], 14, LogUI.INK)
+		np.name = "NewWeekPages"
+		np.add_theme_stylebox_override("normal", LogUI.pad_box(LogUI.GOLD_LIGHT, LogUI.INK, 10, 6))
+		np.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(np)
+		col.move_child(np, 0)
 
 	var unit := "per week" if days > 7 else ""
 	var muscles := _section(col, "MUSCLES", "Working sets%s vs the %s before  ·  load index" % [(" " + unit) if not unit.is_empty() else "", "4 weeks" if days > 7 else "7 days"])
@@ -184,8 +212,10 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 				text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				detail.add_child(text)
 
-	# weekly pages
-	var wk := _section(col, "WEEKLY PAGES", "Written when a week ends, then left alone - open one to add your notes")
+	# weekly pages (one column: listed at the top instead)
+	if narrow:
+		return
+	var wk := _section(col, "WEEKLY PAGES", "Written when a week ends, then left alone - open one to read it or add notes")
 	wk.name = "WeeklyPages"
 	for e in book.pages:
 		var b := LogUI.button(str(e.file).get_basename().to_upper(), "paper")
@@ -196,6 +226,29 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		wk.add_child(b)
 	if book.pages.is_empty():
 		wk.add_child(_empty("Your first page is written after your first full week of training."))
+
+
+## One column: every weekly page as a short button (newest first), near the top of the screen -
+## there's no sidebar to list them.
+static func _weeks_row(app: LogApp, book: Dictionary) -> Control:
+	var p := LogUI.panel(LogUI.PAPER, 10)
+	p.name = "WeeksRow"
+	var v := LogUI.vbox(6)
+	p.add_child(v)
+	v.add_child(LogUI.px("WEEKS", 8, LogUI.HEADING))
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	v.add_child(flow)
+	for e in book.pages:
+		var monday := str(e.file).get_basename().trim_prefix("Week of ")
+		var b := LogUI.button(LogJournal.short_date(monday).get_slice(", ", 1).to_upper() if monday.length() == 10 else monday.to_upper(), "paper")
+		b.name = "WeekPage_" + str(e.file).get_basename()
+		b.tooltip_text = str(e.file).get_basename()
+		var id: String = e.id
+		b.pressed.connect(func(): app.open_page(book.id, id))
+		flow.add_child(b)
+	return p
 
 
 static func _section(col: VBoxContainer, title: String, sub: String) -> VBoxContainer:
@@ -220,12 +273,12 @@ static func _row(node_name: String, label: String, frac: float, value: String, c
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	var n := LogUI.label(label, 15, LogUI.TEXT)
 	var phone := AppPhone.is_phone()
-	n.custom_minimum_size.x = 190 if not phone else 112
+	n.custom_minimum_size.x = 112 if phone else (150 if _narrow else 170)
 	n.clip_text = true
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(n)
 	var track := Control.new()
-	track.custom_minimum_size = Vector2(120 if not phone else 40, 14)
+	track.custom_minimum_size = Vector2(40 if phone else (60 if _narrow else 80), 14)
 	track.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -240,11 +293,11 @@ static func _row(node_name: String, label: String, frac: float, value: String, c
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(v)
 	var c := LogUI.label(change, 13, LogUI.MUTED)
-	c.custom_minimum_size.x = 120 if not phone else 70
+	c.custom_minimum_size.x = 70 if phone else (88 if _narrow else 96)
 	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(c)
 	var nt := LogUI.label(note, 13, Color("b6452c") if note == "worth easing in" else LogUI.MUTED)
-	nt.custom_minimum_size.x = 110
+	nt.custom_minimum_size.x = 88 if _narrow else 100
 	row.add_child(nt)
 	if phone:   # the note moves into the name's tooltip-free colour cue: a caution tints the name
 		nt.visible = false

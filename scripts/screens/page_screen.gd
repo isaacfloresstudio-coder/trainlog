@@ -13,6 +13,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var book := app.current_book()
 	var tools := LogApp.workout_tools_on(book)
 	var training := str(book.kind) == "journal"
+	var weekly := str(book.kind) == "progress"   # Progress's weekly pages: read-only until ADD NOTES
 	if not app.focus_writing:
 		var find := LogUI.button("FIND", "dark", "Ctrl+K")
 		find.name = "FindButton"
@@ -28,6 +29,19 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 			buttons.append(last)
 		if training and not phone:
 			buttons.append(_rest_cluster(app))
+		if weekly:
+			var notes := LogUI.button("DONE" if app.progress_notes else "ADD NOTES", "gold" if app.progress_notes else "dark")
+			notes.name = "WeekNotes"
+			notes.tooltip_text = "Write under [Your notes] - the analysis above stays as it was written"
+			notes.pressed.connect(func():
+				app.progress_notes = not app.progress_notes
+				app.save_now()
+				app.open_page(book.id, str(app.page.id))
+				if app.progress_notes and app.editor != null:
+					app.editor.set_caret_line(app.editor.get_line_count() - 1)
+					app.editor.set_caret_column(app.editor.get_line(app.editor.get_line_count() - 1).length())
+					app.editor.grab_focus.call_deferred())
+			buttons.append(notes)
 		buttons.append(_page_menu(app, book))
 		root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper(), func(): app.open_book(book.id)], [(LogJournal.long_date(str(app.page.title)) if training else str(app.page.title)).to_upper()]], buttons))
 
@@ -90,6 +104,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		title.text = LogJournal.long_date(str(app.page.title)).to_upper()
 		title.editable = false
 		title.focus_mode = Control.FOCUS_NONE
+	elif weekly:   # (Progress names its own pages)
+		title.editable = false
+		title.focus_mode = Control.FOCUS_NONE
 	else:
 		app.title_edit = title
 	var routine := str(app.page.get("routine", ""))
@@ -132,6 +149,17 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	col.add_child(editor)
 	app.editor = editor
 	editor.clear_undo_history()
+	if weekly:
+		# Read like a printed page: padding, headings in colour ([Muscles ...]), no caret line.
+		editor.editable = app.progress_notes
+		editor.highlight_current_line = app.progress_notes
+		var pad := LogUI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0)
+		pad.content_margin_left = 22 if not phone else 10
+		pad.content_margin_right = 22 if not phone else 10
+		pad.content_margin_top = 10
+		for st in ["normal", "focus", "read_only"]:
+			editor.add_theme_stylebox_override(st, pad)
+		editor.add_theme_color_override("font_readonly_color", LogUI.TEXT)
 
 	var bar := LogUI.hbox(18)
 	var bs := PanelContainer.new()

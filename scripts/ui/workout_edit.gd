@@ -76,12 +76,32 @@ func hold_left_edge() -> void:
 	set_deferred("scroll_horizontal", 0)
 
 
+## The page shows whole lines only: the spare few pixels go under the last line. Otherwise a page
+## scrolled to its end (caret on the last line) starts with half a line cut off under the heading.
+func _whole_rows() -> void:
+	var st := get_theme_stylebox("normal") as StyleBoxFlat
+	var h := float(get_line_height())
+	if st == null or h <= 0.0 or not is_inside_tree():
+		return
+	var avail := size.y - st.content_margin_top
+	var spare := avail - floorf(avail / h) * h
+	if absf(st.content_margin_bottom - spare) > 0.5:
+		st.content_margin_bottom = spare
+		if get_caret_line() == get_line_count() - 1:
+			adjust_viewport_to_caret.call_deferred()
+
+
 func _snap_left() -> void:
 	if scroll_horizontal == 0 or wrap_mode != TextEdit.LINE_WRAPPING_NONE:
 		return
 	var right_edge := size.x - get_v_scroll_bar().size.x - 24.0
 	if get_caret_draw_pos().x + scroll_horizontal < right_edge:
 		scroll_horizontal = 0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:   # (text size changed: so did the line height)
+		_whole_rows.call_deferred()
 
 
 func _init(idx: LogIndex = null) -> void:
@@ -93,7 +113,10 @@ func _ready() -> void:
 		_drag.attach(self)
 	wrap_mode = TextEdit.LINE_WRAPPING_NONE
 	caret_changed.connect(func(): _snap_left.call_deferred())
-	resized.connect(func(): if _holding_left: set_deferred("scroll_horizontal", 0))
+	resized.connect(func():
+		_whole_rows()
+		if _holding_left:
+			set_deferred("scroll_horizontal", 0))
 	focus_entered.connect(func(): if _holding_left: set_deferred("scroll_horizontal", 0))
 	gui_input.connect(func(e):
 		if (e is InputEventKey or e is InputEventMouseButton) and e.pressed:
