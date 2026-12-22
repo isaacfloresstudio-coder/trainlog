@@ -47,9 +47,13 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var today := Time.get_date_string_from_system()
 	if app.journal_month.is_empty():
 		app.journal_month = today.left(7)
-	var settings := LogUI.button("BOOK SETTINGS", "dark")
+	var settings := LogUI.button("EDIT", "dark")
+	settings.name = "BookEdit"
+	settings.tooltip_text = "Edit book: title, colour, note" + LogUI.keys(" (F2)")
 	settings.pressed.connect(func(): app.book_dialog(book))
 	var today_btn := LogUI.button("TODAY", "gold", "Ctrl+N")
+	today_btn.name = "JournalToday"
+	today_btn.set_meta("keep_visible", true)   # (a phone: TODAY stays on the bar, not in MORE)
 	today_btn.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, today_btn]))
 
@@ -226,7 +230,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		list.add_child(row)
 		shown += 1
 	if shown == 0:
-		var none := LogUI.label("No workouts yet. TODAY (Ctrl+N) starts one - or click any day in the calendar to log it.", 16, LogUI.MUTED)
+		var none := LogUI.label("No workouts yet. TODAY%s starts one - or %s any day in the calendar to log it." % [LogUI.keys(" (Ctrl+N)"), "tap" if AppPhone.is_phone() else "click"], 16, LogUI.MUTED)
 		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		none.custom_minimum_size.x = 120
 		list.add_child(LogUI.margin(none, 6, 16, 6, 0))

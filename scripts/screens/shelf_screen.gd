@@ -30,6 +30,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	if phone:   # (no card on a phone: today's workout is one tap from the shelf)
 		var today := LogUI.button("TODAY", "gold")
 		today.name = "ShelfToday"
+		today.set_meta("keep_visible", true)   # (never moves into MORE)
 		today.pressed.connect(app.open_today)
 		buttons.append(today)
 	root.add_child(app.top_bar([["SHELF"]], buttons))
@@ -137,7 +138,7 @@ static func fill_card(app: LogApp) -> void:
 	var days := app.index.day_summaries(book) if journal else {}
 	if journal:
 		var done := days.values().filter(func(d): return int(d.sets) > 0).size()
-		sub_text = "%d workout%s" % [done, "" if done == 1 else "s"] + ("  -  last " + LogJournal.short_date(str(book.pages[0].get("file", "")).get_basename()) if not book.pages.is_empty() else "")
+		sub_text = "%d workout%s in all" % [done, "" if done == 1 else "s"]   # (the last one is named below)
 	var sub := LogUI.label(sub_text, 13, LogUI.MUTED)
 	sub.clip_text = true
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -229,7 +230,11 @@ static func _training_summary(app: LogApp, book: Dictionary, summaries: Array, d
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(l)
 	if not summaries.is_empty():
-		v.add_child(LogExerciseScreen.week_card(app, true))
+		var wk := app.index.week_totals(LogIndex.week_start(Time.get_date_string_from_system()))
+		var w := LogUI.label("%d workout%s this week  ·  %d set%s" % [wk.sessions, "" if wk.sessions == 1 else "s", wk.sets, "" if wk.sets == 1 else "s"], 13, LogUI.MUTED)
+		w.name = "TrainingWeek"
+		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(w)
 	return v
 
 
@@ -297,7 +302,7 @@ static func _footer(app: LogApp) -> Control:
 	var lib := LogUI.px(app.library_name().to_upper(), 8, LogUI.GOLD)
 	lib.name = "LibraryName"
 	lib.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	lib.tooltip_text = "This library is one person's: their Training, Routines, Notes and profile"
+	lib.tooltip_text = "This library is one person's: their Training, programs, Notes and profile"
 	row.add_child(lib)
 	var label := LogUI.px("SAVED IN", 8, LogUI.GOLD_LIGHT)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER

@@ -1,9 +1,10 @@
 class_name LogSidebar
 extends RefCounted
 
-## The left sidebar on book and page screens: Scratch pinned on top, every book, and the open
-## book's pages folded out under it - click any of them to go straight there without going back
-## to the shelf. Ctrl+\ shows/hides it; it steps aside on narrow windows and in focus mode.
+## The left sidebar on book and page screens: every book, and the open book's pages folded out
+## under it - click any of them to go straight there without going back to the shelf. Training's
+## days are not repeated here: they're listed once, beside its calendar.
+## Ctrl+\ shows/hides it; it steps aside on narrow windows and in focus mode.
 
 const WIDTH := 250.0
 const MIN_WINDOW := 900.0   # logical window width below which the sidebar hides itself
@@ -40,20 +41,20 @@ static func build(app: LogApp) -> Control:
 		var id: String = b.id
 		row.pressed.connect(func(): app.open_book(id))
 		list.add_child(row)
-		if open:
+		if open and str(b.kind) != "journal":
 			var entries: Array = b.pages.duplicate()
-			var journal := str(b.kind) == "journal"
-			if journal:   # newest day first
-				entries.sort_custom(func(x, y): return str(x.file) > str(y.file))
+			var journal := false
 			for e in entries:
 				list.add_child(_page_row(app, b, e, e.id == current_page, journal))
 			if entries.is_empty():
 				list.add_child(LogUI.margin(LogUI.label("no pages yet", 14, MUTED_ON_DARK), 38, 2, 8, 4))
 
 	var foot := LogUI.hbox(6)
-	var add_page := _foot_button("+ PAGE", "New page in this book - in Training, today's workout (Ctrl+N)")
+	var book := app.current_book()
+	var add_page := _foot_button(LogApp.add_label(book), {"journal": "Today's workout", "routines": "A new routine in this program"}.get(str(book.get("kind", "")), "New page in this book") + " (Ctrl+N)")
 	add_page.name = "SideNewPage"
 	add_page.pressed.connect(app.new_page)
+	add_page.visible = str(book.get("kind", "")) != "progress"   # (Progress writes its own pages)
 	foot.add_child(add_page)
 	var add_book := _foot_button("+ PROGRAM", "New program - a book of routines to follow")
 	add_book.name = "SideNewProgram"

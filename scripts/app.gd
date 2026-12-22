@@ -401,7 +401,7 @@ func delete_book_dialog(book: Dictionary) -> void:
 		return   # only programs can be deleted
 	var v := _overlay(480)
 	v.add_child(LogUI.px("DELETE PROGRAM?", 16))
-	var msg := LogUI.label("\"%s\" and its %d page%s move to the .trash folder in your library - nothing is erased." \
+	var msg := LogUI.label("\"%s\" and its %d routine%s move to the .trash folder in your library - nothing is erased." \
 		% [str(book.title), book.pages.size(), "" if book.pages.size() == 1 else "s"], 16, LogUI.TEXT)
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(msg)
@@ -553,6 +553,9 @@ func open_history() -> void:
 
 ## A short message in the top bar area (bottom-right toast).
 func flash(text: String) -> void:
+	var old := get_node_or_null("Flash")
+	if old != null:
+		old.free()   # one toast at a time (a new one replaces it, keeping the name)
 	var l := LogUI.label(text, 14, LogUI.INK)
 	l.add_theme_stylebox_override("normal", LogUI.pad_box(LogUI.GOLD_LIGHT, LogUI.INK, 12, 8))
 	l.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -604,7 +607,7 @@ func new_page() -> void:
 	var book := current_book() if screen != "shelf" else store.find_book(shelf_selection())
 	if book.is_empty():
 		book = store.find_book(str(store.state.get("last_book", "")))
-	if book.is_empty():
+	if book.is_empty() or str(book.kind) == "progress":   # (Progress writes its own pages)
 		book = store.find_book(LogStore.SCRAPS_ID)
 	if str(book.kind) == "journal":
 		open_training_day(book, Time.get_date_string_from_system())
@@ -929,6 +932,9 @@ func _handle_key(event: InputEvent) -> bool:
 	if k == KEY_ESCAPE:
 		back()
 		return true
+	if k == KEY_F2 and screen in ["book", "page"] and overlay == null and book_id != LogStore.SCRAPS_ID and not current_book().is_empty():
+		book_dialog(current_book())   # EDIT BOOK, as on the shelf card
+		return true
 	if screen == "shelf" and overlay == null and not event.ctrl_pressed and not event.alt_pressed:
 		return _shelf_key(k)
 	return false
@@ -1042,7 +1048,7 @@ func sync_parse_settings() -> void:
 
 # ------------------------------------------------------------------ libraries
 
-## One library = one person's logbook (its own Training, Routines, Notes and profile). The list
+## One library = one person's logbook (its own Training, programs, Notes and profile). The list
 ## of libraries you've used lives in this PC's app data, not in any library.
 const LIBRARIES_FILE := "user://libraries.json"
 
@@ -1110,7 +1116,7 @@ func library_dialog() -> void:
 	var v := _overlay(600)
 	v.name = "Libraries"
 	v.add_child(LogUI.px("LIBRARIES", 16))
-	var intro := LogUI.label("A library is one person's logbook: Training, Routines, Notes and their profile. Use one per person - their history never mixes with yours.", 14, LogUI.MUTED)
+	var intro := LogUI.label("A library is one person's logbook: Training, programs, Notes and their profile. Use one per person - their history never mixes with yours.", 14, LogUI.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(intro)
 	v.add_child(LogUI.px("THIS LIBRARY'S NAME", 8, LogUI.MUTED))
@@ -1790,8 +1796,9 @@ func find_dialog() -> void:
 
 ## [name, key hint, action] for the find box.
 func _find_actions() -> Array:
+	var here := current_book() if screen != "shelf" else store.find_book(shelf_selection())
 	var acts: Array = [
-		["New page", "Ctrl+N", new_page],
+		[{"journal": "Today's workout", "routines": "New routine"}.get(str(here.get("kind", "")), "New page"), "Ctrl+N", new_page],
 		["Quick note (Notes)", "Ctrl+J", jot],
 		["Progress - muscles and tendons", "", func(): open_book(LogStore.PROGRESS_ID)],
 		["New program", "", func(): book_dialog({})],
@@ -1799,6 +1806,7 @@ func _find_actions() -> Array:
 		["Settings", "Ctrl+,", settings_dialog],
 		["Show / hide the sidebar", "Ctrl+\\", toggle_sidebar],
 		["Import a .logbook", "", import_pack_dialog],
+		["Send a book (.logbook file)", "", send_dialog],
 		["Exercises - stats and charts", "", func(): open_exercise("")],
 		["Export every set as CSV", "", export_csv_dialog],
 	]
@@ -1810,7 +1818,7 @@ func _find_actions() -> Array:
 			acts.insert(4, ["Exercise reference (side panel)", "Ctrl+E", func(): set_side_tab("ref")])
 			acts.insert(4, ["Start / stop the rest timer", "", rest_toggle])
 	if screen in ["page", "book"] and book_id != LogStore.SCRAPS_ID:
-		acts.append(["Book settings", "", func(): book_dialog(current_book())])
+		acts.append(["Edit book", "F2", func(): book_dialog(current_book())])
 	return acts
 
 
@@ -2241,6 +2249,8 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 	# Phone: the wordmark only on the shelf; elsewhere the crumbs need the room.
 	logo.visible = not AppPhone.is_phone() or crumbs.size() <= 1
 	var middle: Array = []   # [slash, crumb] pairs that can go when the window is very narrow
+	if AppPhone.is_phone() and crumbs.size() == 1:
+		crumbs = []   # phone shelf: the wordmark is home; its buttons need the room
 	for i in crumbs.size():
 		var slash := LogUI.px("/", 8, LogUI.ON_WOOD)
 		row.add_child(slash)
@@ -2284,17 +2294,28 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 	more.add_child(menu)
 	row.add_child(more)
 	row.move_child(more, row.get_child_count() - buttons.size() - 1)
+	# A last button that is itself a menu (the page's "..."): once anything overflows, its items join
+	# MORE (ids 1000+) rather than showing two overflow buttons side by side.
+	var merge: Control = buttons[buttons.size() - 1] if not buttons.is_empty() and buttons[buttons.size() - 1].has_meta("overflow_fill") else null
 	menu.id_pressed.connect(func(id):
-		if buttons[id] is BaseButton:
+		if id >= 1000 and merge != null:
+			merge.get_meta("overflow_act").call(id)
+		elif buttons[id] is BaseButton:
 			buttons[id].pressed.emit()
 		elif buttons[id].has_meta("menu_action"):
 			buttons[id].get_meta("menu_action").call())
 	more.pressed.connect(func():
-		menu.clear()
+		menu.clear(true)
 		for i in buttons.size():
-			if not buttons[i].visible:
-				menu.add_item(buttons[i].text.get_slice("   ", 0) if buttons[i] is Button else str(buttons[i].get_meta("menu_text", "...")), i)
-		menu.position = Vector2i(more.global_position + Vector2(0, more.size.y + 2))
+			if not buttons[i].visible and buttons[i] != merge:
+				menu.add_item(buttons[i].text if buttons[i] is Button else str(buttons[i].get_meta("menu_text", "...")), i)
+		if merge != null and not merge.visible:
+			if menu.item_count > 0:
+				menu.add_separator()
+			merge.get_meta("overflow_fill").call(menu)
+		menu.reset_size()
+		var x := minf(more.global_position.x, get_viewport_rect().size.x - menu.get_contents_minimum_size().x - 8.0)
+		menu.position = Vector2i(Vector2(x, more.global_position.y + more.size.y + 2))
 		menu.popup())
 	LogUI.on_width(bar, func(_width: float):
 		# Measure against the window, not the bar: an over-wide bar is exactly what we prevent.
@@ -2313,13 +2334,18 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 		var more_w := more.get_combined_minimum_size().x + 14.0
 		for b in buttons:
 			b.visible = true
-		while need > room and hidden < buttons.size() - (0 if AppPhone.is_phone() and buttons.size() > 1 else 1):
-			need -= (buttons[hidden] as Control).get_combined_minimum_size().x + 14.0
-			buttons[hidden].visible = false
+		var pool: Array = buttons.filter(func(b): return b != merge and not b.has_meta("keep_visible"))
+		var keep := 0 if AppPhone.is_phone() and buttons.size() > 1 else 1
+		while need > room and hidden < pool.size() - keep:
+			need -= (pool[hidden] as Control).get_combined_minimum_size().x + 14.0
+			pool[hidden].visible = false
 			hidden += 1
 			if hidden == 1:
 				need += more_w
-		more.visible = hidden > 0
+				if merge != null and merge.visible:
+					need -= merge.get_combined_minimum_size().x + 14.0
+					merge.visible = false
+		more.visible = hidden > 0 or (merge != null and not merge.visible)
 		# Still too tight: drop the middle crumbs (book name); Esc / SHELF still go back.
 		for pair in middle:
 			if need <= room:
