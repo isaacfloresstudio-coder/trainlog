@@ -130,9 +130,14 @@ func _ready() -> void:
 		_remember_library(store.root)
 	apply_ui_scale(true, shot.is_empty() and root_override.is_empty())
 
-	# Reopen where you left off.
+	# Reopen where you left off - except a training day from before today: a new day opens TODAY.
+	_day_seen = Time.get_date_string_from_system()
 	var last := store.find_book(str(store.state.get("last_book", "")))
-	if not last.is_empty() and not store.page_entry(last, str(store.state.get("last_page", ""))).is_empty() and start in ["", "page", "history"]:
+	var reopen := not last.is_empty() and not store.page_entry(last, str(store.state.get("last_page", ""))).is_empty() and start in ["", "page", "history"]
+	if reopen and start.is_empty() and str(last.kind) == "journal" and _page_day(last, str(store.state.last_page)) < _day_seen:
+		open_book(last.id)
+		open_today()
+	elif reopen:
 		open_page(last.id, str(store.state.last_page))
 	elif start == "book" and store.books.size() > 1:
 		open_book(store.books[1].id)
@@ -259,14 +264,54 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		save_now()
-	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
 		_reload_if_changed_outside()
+		_rest_tick()   # (the phone may have slept: the rest timer catches up from the clock)
+		_new_day_check()
 
 
 # ------------------------------------------------------------------ navigation
 
 func current_book() -> Dictionary:
 	return store.find_book(book_id)
+
+
+## TODAY: today's workout in Training (asks how to start it while it's still blank).
+func open_today() -> void:
+	var book := store.book_of_kind("journal")
+	if book.is_empty():
+		return
+	shelf_book = str(book.id)
+	open_training_day(book, Time.get_date_string_from_system())
+
+
+## The add button's one name in each kind of book: TODAY in Training, + ROUTINE in a program.
+static func add_label(book: Dictionary) -> String:
+	return {"journal": "TODAY", "routines": "+ ROUTINE"}.get(str(book.get("kind", "")), "+ PAGE")
+
+
+## yyyy-mm-dd of a training page ("" if it isn't one).
+func _page_day(book: Dictionary, p_id: String) -> String:
+	var e := store.page_entry(book, p_id)
+	var f := str(e.get("file", "")).get_basename()
+	return f if f.length() == 10 and f[4] == "-" else ""
+
+
+var _day_seen := ""   # the date when TrainLog was opened / last came back to the front
+
+
+## Back in front on a new day (a phone left open overnight) on an old training day: go to TODAY.
+func _new_day_check() -> void:
+	var today := Time.get_date_string_from_system()
+	if _day_seen.is_empty() or today == _day_seen:
+		_day_seen = today
+		return
+	_day_seen = today
+	if overlay == null and screen == "page" and str(current_book().get("kind", "")) == "journal" \
+			and _page_day(current_book(), str(page.get("id", ""))) < today:
+		save_now()
+		open_book(book_id)
+		open_today()
 
 
 func _clear() -> void:
