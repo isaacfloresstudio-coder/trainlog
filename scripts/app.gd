@@ -10,7 +10,7 @@ extends Control
 ## Ctrl+J jot in Scratch, Ctrl+R LAST TIME panel, Alt+Up/Down rest time, Ctrl+, settings,
 ## Ctrl+H page history, Ctrl+Shift+F search every book, F11 focus mode, Esc back, Ctrl+S save now.
 ## Opening an .logbook file with TrainLog imports it.
-## Dev args (after --): --log-root=<dir>  --screen=shelf|book|page|newbook|jump|settings|focus  --shot=<png>
+## Dev args (after --): --log-root=<dir>  --screen=shelf|book|book:<title>|page|newbook|jump|settings|focus  --shot=<png>
 
 const SAVE_DELAY := 0.4
 const SNAPSHOT_EVERY_MS := 10 * 60 * 1000
@@ -142,6 +142,10 @@ func _ready() -> void:
 		open_page(last.id, str(store.state.last_page))
 	elif start == "book" and store.books.size() > 1:
 		open_book(store.books[1].id)
+	elif start.begins_with("book:"):   # --screen=book:<title> (screenshots)
+		for b in store.books:
+			if str(b.title) == start.trim_prefix("book:"):
+				open_book(b.id)
 	else:
 		show_shelf()
 	if start == "newbook":

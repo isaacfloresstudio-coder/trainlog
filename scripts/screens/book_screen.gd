@@ -19,6 +19,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	settings.pressed.connect(func(): app.book_dialog(book))
 	var new_page := LogUI.button(LogApp.add_label(book), "gold", "Ctrl+N")
 	new_page.name = "BookNewPage"
+	new_page.set_meta("keep_visible", true)   # (the main action stays on a phone's bar)
 	new_page.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, new_page]))
 
