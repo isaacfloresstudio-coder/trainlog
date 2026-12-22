@@ -97,7 +97,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		head.add_child(LogUI.label("from " + routine, 13, LogUI.MUTED))
 	var head_box := LogUI.margin(head, 14 if not phone else 8, 12 if not phone else 6, 14 if not phone else 8, 4)
 	head_box.name = "PageHead"   # (phone: hidden while the keyboard is up)
-	col.add_child(head_box)
+	# Phone: a training day's date is already in the top bar - the page starts with its first line.
+	if not (phone and training and not title.editable):
+		col.add_child(head_box)
+	else:
+		head_box.free()
 
 	var editor := LogWorkoutEdit.new(app.index)
 	editor.name = "Editor"
