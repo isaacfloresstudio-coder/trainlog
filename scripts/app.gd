@@ -1347,7 +1347,8 @@ func settings_dialog() -> void:
 	v.add_child(_choice_row([true, false], ["START AFTER EACH SET", "ONLY WHEN I CLICK IT"], "rest_auto", func(): _rest_show()))
 	v.add_child(LogUI.px("DEFAULT REST (NEW EXERCISES)", 8, LogUI.MUTED))
 	v.add_child(_choice_row([60, 90, 120, 180, 240], ["1:00", "1:30", "2:00", "3:00", "4:00"], "rest_default", func(): _rest_show()))
-	var rh := LogUI.label("Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
+	var rh := LogUI.label("Each exercise remembers its own rest. Starting an exercise shows it on the key bar: - / + change it." if AppPhone.is_phone() \
+		else "Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
 	rh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(rh)
 	var rule := ColorRect.new()
@@ -1374,11 +1375,11 @@ func settings_dialog() -> void:
 	v.add_child(row)
 	about_section(v)
 	var done := LogUI.button("DONE", "gold")
+	done.name = "SettingsDone"
 	done.pressed.connect(close_overlay)
-	var end := LogUI.hbox(0)
+	var end := overlay_foot()   # (sticky: DONE without scrolling to the bottom)
 	end.add_child(LogUI.spacer())
 	end.add_child(done)
-	v.add_child(end)
 
 
 ## Bottom of Settings: version, licence, privacy, and the LICENSES viewer.
@@ -1548,10 +1549,18 @@ func _overlay(width: int) -> VBoxContainer:
 	var view := get_viewport_rect().size
 	p.custom_minimum_size.x = minf(width, view.x - (64.0 if not AppPhone.is_phone() else 12.0))
 	center.add_child(p)
-	# Tall dialogs (settings on a small window) scroll instead of running off the screen.
+	# Tall dialogs (settings on a small window) scroll instead of running off the screen; a row put
+	# in overlay_foot() (DONE) stays under the scroll, always in reach.
+	var pv := LogUI.vbox(12)
+	p.add_child(pv)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	p.add_child(scroll)
+	pv.add_child(scroll)
+	var foot := LogUI.hbox(10)
+	foot.name = "OverlayFoot"
+	foot.visible = false
+	foot.child_entered_tree.connect(func(_c): foot.visible = true)
+	pv.add_child(foot)
 	var v := LogUI.vbox(16)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# a gutter on the right so the scrollbar never sits on top of the buttons
@@ -1560,13 +1569,20 @@ func _overlay(width: int) -> VBoxContainer:
 	scroll.add_child(gutter)
 	var fit := func():
 		if is_instance_valid(scroll):
+			var foot_h := (foot.get_combined_minimum_size().y + 12.0) if foot.visible else 0.0
 			scroll.custom_minimum_size.y = minf(v.get_combined_minimum_size().y,
-				get_viewport_rect().size.y - (96.0 if not AppPhone.is_phone() else 24.0) - AppPhone.keyboard_height(ui_scale))
+				get_viewport_rect().size.y - (96.0 if not AppPhone.is_phone() else 24.0) - AppPhone.keyboard_height(ui_scale) - foot_h)
 	scrim.set_meta("fit", fit)
 	v.minimum_size_changed.connect(fit)
+	foot.minimum_size_changed.connect(fit)
 	fit.call_deferred()
 	overlay = scrim
 	return v
+
+
+## The open dialog's sticky bottom row (outside its scroll): put DONE / CANCEL here.
+func overlay_foot() -> HBoxContainer:
+	return overlay.find_child("OverlayFoot", true, false) if overlay != null and is_instance_valid(overlay) else null
 
 
 ## Height for a result list inside a dialog: as much as the window allows.
@@ -1602,11 +1618,11 @@ func book_dialog(book: Dictionary) -> void:
 	v.add_child(what)
 	if book.get("id", "") != LogStore.SCRAPS_ID:
 		v.add_child(LogUI.px("COLOUR", 8, LogUI.MUTED))
-		var cols := LogUI.hbox(10)
+		var cols: Container = LogUI.hbox(10) if not AppPhone.is_phone() else HFlowContainer.new()   # (phone: 44 px swatches wrap)
 		var swatches: Array = []
 		for i in LogUI.BOOK_COLOURS.size():
 			var s := Button.new()
-			s.custom_minimum_size = Vector2(36, 36)
+			s.custom_minimum_size = Vector2(36, 36) if not AppPhone.is_phone() else Vector2(LogUI.TOUCH, LogUI.TOUCH)
 			s.focus_mode = Control.FOCUS_NONE
 			s.add_theme_stylebox_override("normal", LogUI.box(LogUI.BOOK_COLOURS[i], LogUI.GOLD_LIGHT if i == colour[0] else LogUI.INK, 4 if i == colour[0] else 2))
 			s.add_theme_stylebox_override("hover", LogUI.box(LogUI.BOOK_COLOURS[i], LogUI.GOLD_LIGHT, 4))
@@ -1675,7 +1691,7 @@ func find_dialog() -> void:
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.custom_minimum_size.y = 38
+		b.custom_minimum_size.y = 38 if not AppPhone.is_phone() else LogUI.TOUCH
 		b.add_theme_stylebox_override("hover", LogUI.pad_box(LogUI.PAPER_HI, LogUI.BORDER, 12, 7))
 		b.add_theme_stylebox_override("pressed", LogUI.pad_box(LogUI.GOLD, LogUI.INK, 12, 7))
 		var h := LogUI.hbox(12)
@@ -1685,7 +1701,10 @@ func find_dialog() -> void:
 		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var t := RichTextLabel.new()
 		t.bbcode_enabled = true
-		t.fit_content = true
+		# Not fit_content: its width would be the whole text and push the right-hand label (the
+		# book name) out of the row on a phone. The text clips instead.
+		t.fit_content = false
+		t.custom_minimum_size.y = 24
 		t.scroll_active = false
 		t.autowrap_mode = TextServer.AUTOWRAP_OFF
 		t.clip_contents = true
@@ -1696,7 +1715,7 @@ func find_dialog() -> void:
 		t.add_theme_font_size_override("normal_font_size", 16)
 		t.text = left_bb
 		h.add_child(t)
-		var r := LogUI.label(right, 14, LogUI.MUTED)
+		var r := LogUI.label(right, 14 if not AppPhone.is_phone() else 13, LogUI.MUTED)
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(r)

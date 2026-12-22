@@ -163,7 +163,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 
 	# Entries
 	var list_panel := LogUI.panel(LogUI.PAPER, 0)
+	list_panel.name = "JournalList"
 	list_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if phone:   # (under the calendar: the rest of the height, else it had none)
+		list_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		list_panel.custom_minimum_size.y = 160
 	main.add_child(list_panel)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

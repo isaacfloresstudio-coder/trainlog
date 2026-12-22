@@ -115,7 +115,7 @@ static func _row(name: String, cells: Array, action: Callable) -> Button:
 	b.name = name
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.custom_minimum_size.y = 42
+	b.custom_minimum_size.y = 42 if not AppPhone.is_phone() else LogUI.TOUCH
 	var line := LogUI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0)
 	line.border_width_bottom = 1
 	line.border_color = Color(LogUI.BORDER, 0.45)
@@ -392,7 +392,7 @@ static func ladder_box(app: LogApp, ex: Dictionary) -> Control:
 		var b := Button.new()
 		b.name = "Rung%d" % int(r.step)
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size.y = 30
+		b.custom_minimum_size.y = 30 if not AppPhone.is_phone() else LogUI.TOUCH
 		b.disabled = x.is_empty() or here
 		var fill := LogUI.GOLD_LIGHT if here else (LogUI.PAPER_HI if not x.is_empty() else Color(LogUI.PAPER, 0.5))
 		for st in ["normal", "disabled"]:

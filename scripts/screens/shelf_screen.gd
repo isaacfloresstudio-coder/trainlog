@@ -247,7 +247,7 @@ static func _page_row(app: LogApp, book: Dictionary, sum: Dictionary, i: int, la
 	b.add_theme_stylebox_override("normal", LogUI.box(fill, LogUI.INK, 2))
 	b.add_theme_stylebox_override("hover", LogUI.box(LogUI.GOLD_LIGHT, LogUI.INK, 2))
 	b.add_theme_stylebox_override("pressed", LogUI.box(LogUI.GOLD, LogUI.INK, 2))
-	b.custom_minimum_size.y = 40
+	b.custom_minimum_size.y = 40 if not AppPhone.is_phone() else LogUI.TOUCH
 	var row := LogUI.hbox(10)
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = 10
