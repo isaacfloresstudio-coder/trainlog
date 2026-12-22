@@ -126,10 +126,10 @@ func run() -> void:
 		fail("Ctrl+K 'river' Enter opens the line that has it (%s, '%s')" % [app.page.get("title", ""), app.editor.get_selected_text()])
 	# title match ranks first; Down moves to the next result
 	await key(KEY_K, true)
-	await type_text("new page")
+	await type_text("new routine")   # (in a program the action is named for what it makes)
 	await key(KEY_ENTER)
 	if app.screen != "page" or str(app.page.title) != "Untitled":
-		fail("Ctrl+K 'new page' runs the New page action (%s)" % app.page.get("title", ""))
+		fail("Ctrl+K 'new routine' runs the New routine action (%s)" % app.page.get("title", ""))
 	app.title_edit.text = "Fresh"
 	app.save_now()
 	await key(KEY_K, true)

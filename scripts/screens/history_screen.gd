@@ -8,7 +8,7 @@ extends RefCounted
 
 static func build(app: LogApp, root: VBoxContainer) -> void:
 	var book := app.current_book()
-	var back := LogUI.button("BACK TO PAGE", "dark", "ESC")
+	var back := LogUI.button("BACK TO PAGE", "dark", "Esc")
 	back.pressed.connect(func(): app.open_page(book.id, str(app.page.id)))
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper(), func(): app.open_book(book.id)],
 		[str(app.page.title).to_upper(), func(): app.open_page(book.id, str(app.page.id))], ["HISTORY"]], [back]))

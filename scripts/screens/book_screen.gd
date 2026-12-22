@@ -12,9 +12,14 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	if str(book.kind) == "progress":
 		LogProgressScreen.build(app, root)
 		return
-	var settings := LogUI.button("BOOK SETTINGS", "dark")
+	var program := str(book.kind) == "routines"
+	var settings := LogUI.button("EDIT", "dark")
+	settings.name = "BookEdit"
+	settings.tooltip_text = "Edit book: title, colour, note" + LogUI.keys(" (F2)")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	var new_page := LogUI.button("+ PAGE", "gold", "CTRL+N")
+	var new_page := LogUI.button(LogApp.add_label(book), "gold", "Ctrl+N")
+	new_page.name = "BookNewPage"
+	new_page.set_meta("keep_visible", true)   # (the main action stays on a phone's bar)
 	new_page.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, new_page]))
 
@@ -32,13 +37,16 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	sw.add_theme_stylebox_override("panel", LogUI.box(LogUI.book_colour(int(book.colour)), LogUI.INK, 2))
 	head.add_child(sw)
 	var title := LogUI.px(str(book.title).to_upper(), 16)
+	title.name = "BookTitle"
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title.custom_minimum_size.x = 60
-	if AppPhone.is_phone():
-		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The whole title when there's room (the note beside it gives way first); clipped only when
+	# the window can't hold it.
+	var full_w := LogUI.pixel_font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 4.0
+	LogUI.on_width(title, func(_w): title.custom_minimum_size.x = minf(full_w, maxf(60.0, app.content_width() - (300.0 if not AppPhone.is_phone() else 190.0))))
 	head.add_child(title)
-	var kind := LogUI.px(str(book.kind).to_upper(), 8, LogUI.INK)
+	var kind := LogUI.px(str(LogStore.KIND_LABELS.get(str(book.kind), "NOTES")), 8, LogUI.INK)
+	kind.name = "BookKind"
 	kind.add_theme_stylebox_override("normal", LogUI.pad_box(LogUI.PAPER_HI, LogUI.INK, 5, 4))
 	head.add_child(kind)
 	var note := LogUI.label(str(book.note) if not str(book.note).is_empty() else "Drag pages to reorder.", 14, LogUI.MUTED)
@@ -46,7 +54,8 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(note)
 	note.visible = not AppPhone.is_phone()   # phone: no room beside the title
-	head.add_child(LogUI.label("%d page%s" % [book.pages.size(), "" if book.pages.size() == 1 else "s"], 14, LogUI.MUTED))
+	var n: int = book.pages.size()
+	head.add_child(LogUI.label(("%d routine%s" if program else "%d page%s") % [n, "" if n == 1 else "s"], 14, LogUI.MUTED))
 	col.add_child(LogUI.margin(head, 20 if not AppPhone.is_phone() else 12, 16, 20 if not AppPhone.is_phone() else 12, 14))
 	var rule := ColorRect.new()
 	rule.color = LogUI.BORDER
@@ -62,7 +71,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	scroll.add_child(LogUI.margin(list, 12, 6, 12, 12))
 	list.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if book.pages.is_empty():
-		list.add_child(LogUI.margin(LogUI.label("No pages yet - Ctrl+N or + PAGE starts one.", 16, LogUI.MUTED), 10, 20, 10, 0))
+		list.add_child(LogUI.margin(LogUI.label("No %s yet - %s%s starts one." % ["routines" if program else "pages", LogApp.add_label(book), LogUI.keys(" (Ctrl+N)")], 16, LogUI.MUTED), 10, 20, 10, 0))
 	for i in book.pages.size():
 		list.add_child(_row(app, book, i))
 

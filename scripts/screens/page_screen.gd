@@ -13,8 +13,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var book := app.current_book()
 	var tools := LogApp.workout_tools_on(book)
 	var training := str(book.kind) == "journal"
+	var weekly := str(book.kind) == "progress"   # Progress's weekly pages: read-only until ADD NOTES
 	if not app.focus_writing:
-		var find := LogUI.button("FIND", "dark", "CTRL+K")
+		var find := LogUI.button("FIND", "dark", "Ctrl+K")
 		find.name = "FindButton"
 		find.tooltip_text = "Find a page, a line you wrote, or an action (Ctrl+K)"
 		find.pressed.connect(app.find_dialog)
@@ -28,6 +29,19 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 			buttons.append(last)
 		if training and not phone:
 			buttons.append(_rest_cluster(app))
+		if weekly:
+			var notes := LogUI.button("DONE" if app.progress_notes else "ADD NOTES", "gold" if app.progress_notes else "dark")
+			notes.name = "WeekNotes"
+			notes.tooltip_text = "Write under [Your notes] - the analysis above stays as it was written"
+			notes.pressed.connect(func():
+				app.progress_notes = not app.progress_notes
+				app.save_now()
+				app.open_page(book.id, str(app.page.id))
+				if app.progress_notes and app.editor != null:
+					app.editor.set_caret_line(app.editor.get_line_count() - 1)
+					app.editor.set_caret_column(app.editor.get_line(app.editor.get_line_count() - 1).length())
+					app.editor.grab_focus.call_deferred())
+			buttons.append(notes)
 		buttons.append(_page_menu(app, book))
 		root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper(), func(): app.open_book(book.id)], [(LogJournal.long_date(str(app.page.title)) if training else str(app.page.title)).to_upper()]], buttons))
 
@@ -90,6 +104,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		title.text = LogJournal.long_date(str(app.page.title)).to_upper()
 		title.editable = false
 		title.focus_mode = Control.FOCUS_NONE
+	elif weekly:   # (Progress names its own pages)
+		title.editable = false
+		title.focus_mode = Control.FOCUS_NONE
 	else:
 		app.title_edit = title
 	var routine := str(app.page.get("routine", ""))
@@ -97,7 +114,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		head.add_child(LogUI.label("from " + routine, 13, LogUI.MUTED))
 	var head_box := LogUI.margin(head, 14 if not phone else 8, 12 if not phone else 6, 14 if not phone else 8, 4)
 	head_box.name = "PageHead"   # (phone: hidden while the keyboard is up)
-	col.add_child(head_box)
+	# Phone: a training day's date is already in the top bar - the page starts with its first line.
+	if not (phone and training and not title.editable):
+		col.add_child(head_box)
+	else:
+		head_box.free()
 
 	var editor := LogWorkoutEdit.new(app.index)
 	editor.name = "Editor"
@@ -128,6 +149,17 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	col.add_child(editor)
 	app.editor = editor
 	editor.clear_undo_history()
+	if weekly:
+		# Read like a printed page: padding, headings in colour ([Muscles ...]), no caret line.
+		editor.editable = app.progress_notes
+		editor.highlight_current_line = app.progress_notes
+		var pad := LogUI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0)
+		pad.content_margin_left = 22 if not phone else 10
+		pad.content_margin_right = 22 if not phone else 10
+		pad.content_margin_top = 10
+		for st in ["normal", "focus", "read_only"]:
+			editor.add_theme_stylebox_override(st, pad)
+		editor.add_theme_color_override("font_readonly_color", LogUI.TEXT)
 
 	var bar := LogUI.hbox(18)
 	var bs := PanelContainer.new()
@@ -167,7 +199,10 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 				if is_instance_valid(side):
 					side.custom_minimum_size.y = clampf(app.root_box.size.y * 0.3, 90.0, 240.0)
 			app.root_box.resized.connect(fit_sheet)
-			side.tree_exiting.connect(func(): app.root_box.resized.disconnect(fit_sheet))
+			# (tree_exiting also fires when the sidebar re-parents the page, before the sheet is freed)
+			side.tree_exiting.connect(func():
+				if app.root_box.resized.is_connected(fit_sheet):
+					app.root_box.resized.disconnect(fit_sheet))
 			fit_sheet.call()
 		else:
 			side.custom_minimum_size.x = 300
@@ -175,13 +210,19 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var side_col := LogUI.vbox(10)
 		side.add_child(side_col)
 		var tabs := LogUI.hbox(6)
-		for tb in [["last", "LAST TIME", "SideTabLast", "The last times you did this exercise (Ctrl+R hides the panel)"],
-				["ref", "REFERENCE", "SideTabRef", "What TrainLog reads on this line: muscles, tendons, how to write it (Ctrl+E)"]]:
+		var tab_list := [["last", "LAST TIME", "SideTabLast", "The last times you did this exercise (Ctrl+R hides the panel)"],
+				["ref", "REFERENCE", "SideTabRef", "What TrainLog reads on this line: muscles, tendons, how to write it (Ctrl+E)"]]
+		if phone:   # (the key bar's LAST TIME already names the sheet: one switch to the other view)
+			tab_list = [["ref", "REFERENCE  >", "SideTabRef", ""]] if app.side_tab == "last" else [["last", "<  LAST TIME", "SideTabLast", ""]]
+		for tb in tab_list:
 			var b := LogUI.button(str(tb[1]), "gold" if app.side_tab == tb[0] else "dark")
+			if phone:
+				b.size_flags_horizontal = Control.SIZE_SHRINK_END
 			b.name = str(tb[2])
 			b.tooltip_text = str(tb[3])
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			b.custom_minimum_size.x = 0
+			if not phone:
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				b.custom_minimum_size.x = 0
 			var which: String = tb[0]
 			b.pressed.connect(func(): app.set_side_tab(which))
 			tabs.add_child(b)
@@ -223,9 +264,10 @@ static func _key_bar(app: LogApp, training: bool) -> Control:
 	bar.add_theme_stylebox_override("panel", st)
 	var col := LogUI.vbox(4)
 	bar.add_child(col)
-	var keys := LogUI.hbox(4)
+	var keys := LogUI.hbox(3)
 	col.add_child(keys)
-	for k in [["TAB", "\t"], ["x", "x"], [",", ", "], ["s", "s"], ["@", " @ "], ["kg", "kg"], ["%", "%"], ["f", "f"], ["\"", "\""]]:
+	# 8 keys in a row stay >= 44 px wide on a 400 px phone; TAB goes on the row below.
+	for k in [["x", "x"], [",", ", "], ["s", "s"], ["@", " @ "], ["kg", "kg"], ["%", "%"], ["f", "f"], ["\"", "\""]]:
 		var b := LogUI.button(str(k[0]), "paper")
 		b.name = "Key_" + {"TAB": "tab", ",": "comma", "@": "at", "%": "pct", "\"": "quote"}.get(k[0], str(k[0]))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -235,6 +277,11 @@ static func _key_bar(app: LogApp, training: bool) -> Control:
 		keys.add_child(b)
 	var row := LogUI.hbox(4)
 	col.add_child(row)
+	var tab := LogUI.button("TAB", "paper")
+	tab.name = "Key_tab"
+	tab.custom_minimum_size.x = 60
+	tab.pressed.connect(func(): key_press(app, "\t"))
+	row.add_child(tab)
 	var last := LogUI.button("LAST TIME", "dark" if not app.show_last else "gold")
 	last.name = "LastTimeButton"
 	last.pressed.connect(app.toggle_last)
@@ -344,7 +391,6 @@ static func _refresh_last(app: LogApp) -> void:
 	for c in box.get_children():
 		box.remove_child(c)   # now, so the new rows keep their names (LastName, LastRow...)
 		c.queue_free()
-	box.add_child(LogUI.px("LAST TIME", 8, LogUI.MUTED))
 	if key.is_empty():
 		var hint := LogUI.label("Put the cursor on an exercise to see the last times you did it.", 14, LogUI.MUTED)
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -416,43 +462,46 @@ static func _refresh_last(app: LogApp) -> void:
 	box.add_child(more)
 
 
-## The page's "..." menu: everything that used to be a top-bar button or sat on the paper.
+## The page's "..." menu: history, focus, move, delete. (The rest timer is on the top bar / key bar
+## only.) When the top bar runs out of room, these items join its MORE menu instead of a second
+## overflow button beside it (top_bar reads the "overflow_fill" / "overflow_act" metas).
 static func _page_menu(app: LogApp, book: Dictionary) -> Button:
 	var more := LogUI.button("..." if not AppPhone.is_phone() else "PAGE", "dark")
 	more.name = "PageMenu"
-	more.tooltip_text = "History, focus, rest timer, move, delete"
+	more.tooltip_text = "History, focus, move, delete"
 	var menu := PopupMenu.new()
 	menu.name = "PageMenuPopup"
 	more.add_child(menu)
-	var fill := func():
-		menu.clear()
-		for c in menu.get_children():
-			c.queue_free()
-		if str(book.kind) == "journal":
-			menu.add_item("Rest timer: start / stop", 2)
-		menu.add_item("History", 3)
-		if not AppPhone.is_phone(): menu.set_item_accelerator(menu.get_item_index(3), KEY_MASK_CTRL | KEY_H)
-		menu.add_item("Focus", 4)
-		if not AppPhone.is_phone(): menu.set_item_accelerator(menu.get_item_index(4), KEY_F11)
+	var fill_into := func(m: PopupMenu, base: int):
+		m.add_item("History", base + 3)
+		if not AppPhone.is_phone(): m.set_item_accelerator(m.get_item_index(base + 3), KEY_MASK_CTRL | KEY_H)
+		m.add_item("Focus", base + 4)
+		if not AppPhone.is_phone(): m.set_item_accelerator(m.get_item_index(base + 4), KEY_F11)
 		if str(book.kind) != "journal" and app.store.books.size() > 1:
 			var mv := PopupMenu.new()
-			var targets: Array = app.store.books.filter(func(b): return b.id != book.id and str(b.kind) != "journal")
+			var targets: Array = app.store.books.filter(func(b): return b.id != book.id and str(b.kind) in ["notes", "routines"])
 			for i in targets.size():
 				mv.add_item(str(targets[i].title), 100 + i)
 			mv.id_pressed.connect(func(id): app.move_page_to(targets[id - 100]))
 			if not targets.is_empty():
-				menu.add_submenu_node_item("Move to book", mv, 5)
-		menu.add_separator()
-		menu.add_item("Delete page...", 20)
-	menu.id_pressed.connect(func(id: int):
-		if id == 2:
-			app.rest_toggle()
-		elif id == 3:
+				m.add_submenu_node_item("Move to book", mv, base + 5)
+		m.add_separator()
+		m.add_item("Delete page...", base + 20)
+	var act := func(id: int):
+		if id == 3:
 			app.open_history()
 		elif id == 4:
 			app.toggle_focus()
 		elif id == 20:
-			app.delete_page_dialog())
+			app.delete_page_dialog()
+	more.set_meta("overflow_fill", func(m: PopupMenu): fill_into.call(m, 1000))
+	more.set_meta("overflow_act", func(id: int): act.call(id - 1000))
+	var fill := func():
+		menu.clear()
+		for c in menu.get_children():
+			c.queue_free()
+		fill_into.call(menu, 0)
+	menu.id_pressed.connect(act)
 	more.pressed.connect(func():
 		fill.call()
 		var anchor: Control = more if more.is_visible_in_tree() else app.find_child("TopMore", true, false)

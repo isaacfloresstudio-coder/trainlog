@@ -47,9 +47,13 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	var today := Time.get_date_string_from_system()
 	if app.journal_month.is_empty():
 		app.journal_month = today.left(7)
-	var settings := LogUI.button("BOOK SETTINGS", "dark")
+	var settings := LogUI.button("EDIT", "dark")
+	settings.name = "BookEdit"
+	settings.tooltip_text = "Edit book: title, colour, note" + LogUI.keys(" (F2)")
 	settings.pressed.connect(func(): app.book_dialog(book))
-	var today_btn := LogUI.button("TODAY", "gold", "CTRL+N")
+	var today_btn := LogUI.button("TODAY", "gold", "Ctrl+N")
+	today_btn.name = "JournalToday"
+	today_btn.set_meta("keep_visible", true)   # (a phone: TODAY stays on the bar, not in MORE)
 	today_btn.pressed.connect(app.new_page)
 	root.add_child(app.top_bar([["SHELF", app.show_shelf], [str(book.title).to_upper()]], [settings, today_btn]))
 
@@ -59,14 +63,30 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	root.add_child(LogUI.margin(main, 16 if not phone else 6, 16 if not phone else 6, 16 if not phone else 6, 16 if not phone else 6))
 	main.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
 
-	# Calendar
-	var cal := LogUI.panel(LogUI.PAPER, 16 if not phone else 8)
-	cal.custom_minimum_size.x = clampf(app.content_width() * 0.55, 0.0, 420.0) if not phone else 0.0
+	# Calendar (desktop: in its own scroll, so a short window still reaches EXERCISES + CHARTS)
+	var small := not phone and app.content_width() < 760.0   # (a 640 px window: smaller days)
+	var cell := Vector2(40, 38) if small else (Vector2(48, 44) if not phone else Vector2(LogUI.TOUCH, LogUI.TOUCH))
+	var cal := LogUI.panel(LogUI.PAPER, 16 if not phone and not small else (12 if small else 8))
 	cal.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	main.add_child(cal)
-	if not phone:
-		LogUI.on_width(main, func(_w: float): cal.custom_minimum_size.x = clampf(app.content_width() * 0.55, 0.0, 420.0))
-	var cell := Vector2(48, 44) if not phone else Vector2(40, 36)
+	if phone:
+		main.add_child(cal)
+	else:
+		var cal_w := cell.x * 7.0 + 36.0 + (24.0 if small else 32.0)
+		var cal_scroll := ScrollContainer.new()
+		cal_scroll.name = "CalendarScroll"
+		cal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		cal_scroll.custom_minimum_size.x = maxf(cal_w, clampf(app.content_width() * 0.55, 0.0, 420.0)) + 14.0
+		cal_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		cal.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cal_scroll.add_child(LogUI.margin(cal, 0, 0, 14, 4))
+		cal.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		main.add_child(cal_scroll)
+		LogUI.on_width(main, func(_w: float):
+			# (in place, not by rebuilding: a rebuild would close the START FROM dialog over it)
+			var c := Vector2(40, 38) if app.content_width() < 760.0 else Vector2(48, 44)
+			for d in cal.find_children("Day_*", "Button", true, false) + cal.find_children("DayHead_*", "Label", true, false):
+				d.custom_minimum_size = c if d is Button else Vector2(c.x, 0)
+			cal_scroll.custom_minimum_size.x = maxf(c.x * 7.0 + 36.0 + 32.0, clampf(app.content_width() * 0.55, 0.0, 420.0)) + 14.0)
 	var cv := LogUI.vbox(12)
 	cal.add_child(cv)
 	var nav := LogUI.hbox(8)
@@ -90,6 +110,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 	grid.add_theme_constant_override("v_separation", 6)
 	for d in ["MO", "TU", "WE", "TH", "FR", "SA", "SU"]:
 		var l := LogUI.px(d, 8, LogUI.MUTED)
+		l.name = "DayHead_" + d
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.custom_minimum_size.x = cell.x
 		grid.add_child(l)
@@ -146,7 +167,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 
 	# Entries
 	var list_panel := LogUI.panel(LogUI.PAPER, 0)
+	list_panel.name = "JournalList"
 	list_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if phone:   # (under the calendar: the rest of the height, else it had none)
+		list_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		list_panel.custom_minimum_size.y = 160
 	main.add_child(list_panel)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -205,7 +230,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		list.add_child(row)
 		shown += 1
 	if shown == 0:
-		var none := LogUI.label("No workouts yet. TODAY (Ctrl+N) starts one - or click any day in the calendar to log it.", 16, LogUI.MUTED)
+		var none := LogUI.label("No workouts yet. TODAY%s starts one - or %s any day in the calendar to log it." % [LogUI.keys(" (Ctrl+N)"), "tap" if AppPhone.is_phone() else "click"], 16, LogUI.MUTED)
 		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		none.custom_minimum_size.x = 120
 		list.add_child(LogUI.margin(none, 6, 16, 6, 0))

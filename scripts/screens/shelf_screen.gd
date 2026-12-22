@@ -3,20 +3,37 @@ extends RefCounted
 
 ## SHELF, laid out like TapeDeck's library so the apps feel the same: the bookcase (Training and
 ## Notes on the top shelf; the PROGRAMS shelf below with every program book and a dashed + for a
-## new one), a paper card for the selected book (its pages - click one to open it - and OPEN /
-## TODAY or + PAGE / EDIT / DELETE for programs) and the library bar at the bottom.
+## new one), a paper card for the selected book (OPEN / TODAY or + ROUTINE or + PAGE / EDIT, and
+## DELETE for programs) and the library bar at the bottom. IMPORT and SEND sit in the top bar.
 ## Click a book = select it; double-click, Enter or OPEN = open it where you left off.
-## Keys: arrows pick a book, 1-9 open that page, F2 book settings, Delete deletes a program.
+## Keys: arrows pick a book, 1-9 open that page, F2 edit book, Delete deletes a program.
 
 
 static func build(app: LogApp, root: VBoxContainer) -> void:
+	var phone := AppPhone.is_phone()
 	var imp := LogUI.button("IMPORT", "dark")
-	imp.tooltip_text = "Bring in a .logbook file (a book exported from TrainLog)"
+	imp.name = "ShelfImport"
+	imp.tooltip_text = "Bring in a .logbook file (a book someone SENT you, or one from your other device)"
 	imp.pressed.connect(app.import_pack_dialog)
+	var send := LogUI.button("SEND", "dark")
+	send.name = "ShelfSend"
+	send.tooltip_text = "Pack the selected book into one .logbook file in Documents/TrainLog Exports (opens the folder)"
+	send.pressed.connect(func():
+		if phone or app.shelf_card == null or not is_instance_valid(app.shelf_card) or not app.shelf_card.visible:
+			app.send_dialog()   # (no card showing which book is selected)
+		else:
+			app.send_book(app.store.find_book(app.shelf_selection())))
 	var settings := LogUI.button("SETTINGS", "dark")
 	settings.tooltip_text = "Writing font, text size, display size, units, rest timer (Ctrl+,)"
 	settings.pressed.connect(app.settings_dialog)
-	root.add_child(app.top_bar([["SHELF"]], [imp, settings]))
+	var buttons: Array = [imp, send, settings]
+	if phone:   # (no card on a phone: today's workout is one tap from the shelf)
+		var today := LogUI.button("TODAY", "gold")
+		today.name = "ShelfToday"
+		today.set_meta("keep_visible", true)   # (never moves into MORE)
+		today.pressed.connect(app.open_today)
+		buttons.append(today)
+	root.add_child(app.top_bar([["SHELF"]], buttons))
 
 	var main := LogUI.hbox(10)
 	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -46,8 +63,11 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var id: String = b.id
 		spine.pressed.connect(func(): app.shelf_select(id))
 		spine.open_requested.connect(func(): app.shelf_open(id))
-		spine.menu_requested.connect(func():
-			app.shelf_select(id)
+		spine.menu_requested.connect(func():   # right-click, or a long press on a phone
+			if app.shelf_card != null and is_instance_valid(app.shelf_card) and app.shelf_card.visible:
+				app.shelf_select(id)
+			else:
+				app.shelf_book = id   # (no card: select without opening the book)
 			_book_menu(app, spine, id))
 		case.add_child(spine)
 	var add := LogBookcase.AddSlot.new()
@@ -121,7 +141,7 @@ static func fill_card(app: LogApp) -> void:
 	var days := app.index.day_summaries(book) if journal else {}
 	if journal:
 		var done := days.values().filter(func(d): return int(d.sets) > 0).size()
-		sub_text = "%d workout%s" % [done, "" if done == 1 else "s"] + ("  -  last " + LogJournal.short_date(str(book.pages[0].get("file", "")).get_basename()) if not book.pages.is_empty() else "")
+		sub_text = "%d workout%s in all" % [done, "" if done == 1 else "s"]   # (the last one is named below)
 	var sub := LogUI.label(sub_text, 13, LogUI.MUTED)
 	sub.clip_text = true
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -132,43 +152,53 @@ static func fill_card(app: LogApp) -> void:
 	meta.add_child(badge)
 	inner.add_child(meta)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	inner.add_child(scroll)
-	var list := LogUI.vbox(6)
-	list.name = "CardPages"
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	var last := app.last_page_in(book)
-	for i in summaries.size():
-		list.add_child(_page_row(app, book, summaries[i], i, str(summaries[i].id) == last, journal, days))
-	if summaries.is_empty():
-		var none := LogUI.label("No pages yet. %s starts one." % ("TODAY" if journal else "+ PAGE"), 14, LogUI.MUTED)
-		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		list.add_child(LogUI.margin(none, 4, 6, 4, 0))
+	if journal:
+		# Training's days are listed once, beside its calendar: the card says how it's going.
+		inner.add_child(_training_summary(app, book, summaries, days))
+		inner.add_child(LogUI.spacer_v())
+	else:
+		var scroll := ScrollContainer.new()
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		inner.add_child(scroll)
+		var list := LogUI.vbox(6)
+		list.name = "CardPages"
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(list)
+		var last := app.last_page_in(book)
+		for i in summaries.size():
+			list.add_child(_page_row(app, book, summaries[i], i, str(summaries[i].id) == last, journal, days))
+		if summaries.is_empty():
+			var none := LogUI.label("No %s yet. %s starts one." % ["routines" if str(book.kind) == "routines" else "pages", LogApp.add_label(book)], 14, LogUI.MUTED)
+			none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			list.add_child(LogUI.margin(none, 4, 6, 4, 0))
 
-	# OPEN | + PAGE | EDIT   ...   DELETE (set apart, so it isn't hit by accident)
+	# OPEN | TODAY / + ROUTINE / + PAGE | EDIT   ...   DELETE (set apart, so it isn't hit by accident)
 	var row := LogUI.hbox(6)
+	var id: String = book.id
+	var program := str(book.kind) == "routines"
+	var empty_training: bool = journal and book.pages.is_empty()
 	var open := LogUI.button("OPEN", "gold")
 	open.name = "CardOpen"
 	open.tooltip_text = "Where you left off in this book (Enter, or double-click the book)"
-	var id: String = book.id
 	open.pressed.connect(func(): app.shelf_open(id))
-	var program := str(book.kind) == "routines"
-	var add := LogUI.button("TODAY" if journal else ("+ ROUTINE" if program else "+ PAGE"), "dark")
+	var add := LogUI.button(LogApp.add_label(book), "gold" if empty_training else "dark")
 	add.name = "CardNewPage"
-	add.tooltip_text = "Today's workout - start from last time, a routine or a blank page (Ctrl+N)" if journal else "New page in this book (Ctrl+N)"
+	add.tooltip_text = ("Today's workout - start from last time, a routine or a blank page" if journal else ("A new routine in this program" if program else "New page in this book")) + LogUI.keys(" (Ctrl+N)")
 	add.pressed.connect(func():
 		app.shelf_book = id
 		app.new_page())
 	var edit := LogUI.button("EDIT", "dark")
 	edit.name = "CardEdit"
-	edit.tooltip_text = "Title, colour, note, export (F2)"
+	edit.tooltip_text = "Title, colour, note" + LogUI.keys(" (F2)")
 	edit.pressed.connect(func(): app.book_dialog(book))
-	for b in [open, add, edit]:
+	# A Training book with no days yet: TODAY is the one thing to do (OPEN would do the same).
+	var first: Array = [add, edit] if empty_training else [open, add, edit]
+	if str(book.kind) == "progress":
+		first = [open, edit]
+	for b in first:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.y = 40   # same height as TapeDeck's card buttons
+		b.custom_minimum_size.y = maxf(40.0, b.custom_minimum_size.y)   # same height as TapeDeck's card buttons
 		row.add_child(b)
 	if program:
 		var gap := Control.new()
@@ -176,12 +206,39 @@ static func fill_card(app: LogApp) -> void:
 		row.add_child(gap)
 		var del := LogUI.button("DELETE", "red")
 		del.name = "CardDelete"
-		del.tooltip_text = "Move this program to .trash in your library (Delete)"
+		del.tooltip_text = "Move this program to .trash in your library" + LogUI.keys(" (Delete)")
 		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		del.custom_minimum_size.y = 40
+		del.custom_minimum_size.y = maxf(40.0, del.custom_minimum_size.y)
 		del.pressed.connect(func(): app.delete_book_dialog(book))
 		row.add_child(del)
 	inner.add_child(row)
+
+
+## The Training card: the last workout and this week in two short lines (the days themselves are
+## in the calendar's list - one place, not three).
+static func _training_summary(app: LogApp, book: Dictionary, summaries: Array, days: Dictionary) -> Control:
+	var v := LogUI.vbox(6)
+	v.name = "TrainingSummary"
+	var last_sum: Dictionary = {}
+	for s in summaries:
+		if int(days.get(str(s.id), {}).get("sets", 0)) > 0 and (last_sum.is_empty() or str(s.title) > str(last_sum.title)):
+			last_sum = s
+	var line := "No workouts yet - TODAY starts your first."
+	if not last_sum.is_empty():
+		var what := str(last_sum.get("routine", "")) if not str(last_sum.get("routine", "")).is_empty() else str(last_sum.get("tag", ""))
+		var sets := int(days.get(str(last_sum.id), {}).get("sets", 0))
+		line = "Last workout: %s%s  ·  %d set%s" % [LogJournal.short_date(str(last_sum.title)), ("  ·  " + what) if not what.is_empty() else "", sets, "" if sets == 1 else "s"]
+	var l := LogUI.label(line, 15, LogUI.HEADING)
+	l.name = "TrainingLast"
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(l)
+	if not summaries.is_empty():
+		var wk := app.index.week_totals(LogIndex.week_start(Time.get_date_string_from_system()))
+		var w := LogUI.label("%d workout%s this week  ·  %d set%s" % [wk.sessions, "" if wk.sessions == 1 else "s", wk.sets, "" if wk.sets == 1 else "s"], 13, LogUI.MUTED)
+		w.name = "TrainingWeek"
+		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(w)
+	return v
 
 
 static func _page_row(app: LogApp, book: Dictionary, sum: Dictionary, i: int, last: bool, journal: bool, days: Dictionary = {}) -> Button:
@@ -198,7 +255,7 @@ static func _page_row(app: LogApp, book: Dictionary, sum: Dictionary, i: int, la
 	b.add_theme_stylebox_override("normal", LogUI.box(fill, LogUI.INK, 2))
 	b.add_theme_stylebox_override("hover", LogUI.box(LogUI.GOLD_LIGHT, LogUI.INK, 2))
 	b.add_theme_stylebox_override("pressed", LogUI.box(LogUI.GOLD, LogUI.INK, 2))
-	b.custom_minimum_size.y = 40
+	b.custom_minimum_size.y = 40 if not AppPhone.is_phone() else LogUI.TOUCH
 	var row := LogUI.hbox(10)
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = 10
@@ -248,7 +305,7 @@ static func _footer(app: LogApp) -> Control:
 	var lib := LogUI.px(app.library_name().to_upper(), 8, LogUI.GOLD)
 	lib.name = "LibraryName"
 	lib.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	lib.tooltip_text = "This library is one person's: their Training, Routines, Notes and profile"
+	lib.tooltip_text = "This library is one person's: their Training, programs, Notes and profile"
 	row.add_child(lib)
 	var label := LogUI.px("SAVED IN", 8, LogUI.GOLD_LIGHT)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -280,11 +337,15 @@ static func _book_menu(app: LogApp, spine: Control, id: String) -> void:
 	var menu := PopupMenu.new()
 	menu.name = "BookMenu"
 	menu.add_item("Open", 1)
-	menu.add_item("Today's workout" if str(book.kind) == "journal" else "New page", 2)
-	menu.add_item("Book settings...", 3)
+	if str(book.kind) != "progress":
+		menu.add_item({"journal": "Today", "routines": "+ Routine"}.get(str(book.kind), "+ Page"), 2)
+	menu.add_item("Edit...", 3)
+	if not AppPhone.is_phone(): menu.set_item_accelerator(menu.get_item_index(3), KEY_F2)
+	menu.add_item("Send (.logbook file)", 5)
 	if str(book.kind) == "routines":
 		menu.add_separator()
 		menu.add_item("Delete program...", 4)
+		if not AppPhone.is_phone(): menu.set_item_accelerator(menu.get_item_index(4), KEY_DELETE)
 	spine.add_child(menu)
 	menu.id_pressed.connect(func(item: int):
 		if item == 1:
@@ -295,7 +356,9 @@ static func _book_menu(app: LogApp, spine: Control, id: String) -> void:
 		elif item == 3:
 			app.book_dialog(app.store.find_book(id))
 		elif item == 4:
-			app.delete_book_dialog(app.store.find_book(id)))
+			app.delete_book_dialog(app.store.find_book(id))
+		elif item == 5:
+			app.send_book(app.store.find_book(id)))
 	menu.popup_hide.connect(menu.queue_free)
 	menu.reset_size()
 	var p := spine.get_global_mouse_position()

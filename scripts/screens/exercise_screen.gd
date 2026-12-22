@@ -8,6 +8,13 @@ extends RefCounted
 ## Training card's STATS.
 
 const WEEKS := 12
+## Below this much room the stats card goes under the list in one scrolling column (a 640 px
+## window had lost the sets column to the 340 px card).
+const ONE_COLUMN := 900.0
+
+
+static func one_column(app: LogApp) -> bool:
+	return AppPhone.is_phone() or app.content_width() < ONE_COLUMN
 
 
 static func build(app: LogApp, root: VBoxContainer) -> void:
@@ -31,8 +38,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 
 	var main: BoxContainer = LogUI.hbox(16)
 	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if AppPhone.is_phone():
-		# phone: one column (the list, then the stats) in a single scroll
+	var narrow := one_column(app)
+	if narrow:
+		# phone / narrow window: one column (the list, then the stats) in a single scroll
 		main = LogUI.vbox(10)
 		main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var outer := ScrollContainer.new()
@@ -40,15 +48,28 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		outer.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		outer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		outer.add_child(main)
-		root.add_child(LogUI.margin(outer, 6, 6, 6, 6))
+		var m := 6 if AppPhone.is_phone() else 12
+		root.add_child(LogUI.margin(outer, m, m, m, m))
 		outer.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
 	else:
 		root.add_child(LogUI.margin(main, 16, 16, 16, 16))
 		main.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
+	# Crossing the one-column width (window resized) lays the screen out again.
+	LogUI.on_width(main, func(_w):
+		if app.screen == "exercise" and app.exercise_key == key and one_column(app) != narrow and app.overlay == null:
+			(func():
+				var via := app.exercise_via_list
+				app.open_exercise(key)
+				app.exercise_via_list = via).call_deferred())
+	_one_col = narrow
 	if ex.is_empty():
 		_all(app, main, list)
 	else:
 		_one(app, main, ex)
+
+
+static var _one_col := false   # (while building)
+static var ladder_all := false # PROGRESSION shows every rung (else two either side of yours)
 
 
 static func _paper(main: BoxContainer, title: String, sub: String) -> VBoxContainer:
@@ -75,7 +96,7 @@ static func _paper(main: BoxContainer, title: String, sub: String) -> VBoxContai
 	var rows := LogUI.vbox(0)
 	rows.name = "StatsRows"
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if AppPhone.is_phone():   # (the whole screen scrolls)
+	if _one_col:   # (the whole screen scrolls)
 		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		s.clip_text = false
 		col.add_child(LogUI.margin(rows, 4, 4, 4, 8))
@@ -94,7 +115,7 @@ static func _row(name: String, cells: Array, action: Callable) -> Button:
 	b.name = name
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.custom_minimum_size.y = 42
+	b.custom_minimum_size.y = 42 if not AppPhone.is_phone() else LogUI.TOUCH
 	var line := LogUI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0)
 	line.border_width_bottom = 1
 	line.border_color = Color(LogUI.BORDER, 0.45)
@@ -145,6 +166,8 @@ static func _all(app: LogApp, main: BoxContainer, list: Array) -> void:
 		]
 		if AppPhone.is_phone():   # name and best only
 			cells = [cells[0], ["★ " + str(x.best_text), 14, LogUI.TEXT, 150, true]]
+		elif _one_col:   # narrow window: no ×BW column
+			cells = cells.slice(0, 4)
 		rows.add_child(_row("Ex_" + str(x.name), cells, func(): app.open_exercise(key)))
 	var side := _week_card(app)
 	main.add_child(side)
@@ -188,8 +211,22 @@ static func _one(app: LogApp, main: BoxContainer, ex: Dictionary) -> void:
 
 	var side := LogUI.panel(LogUI.CARD, 16)
 	side.name = "StatsSide"
-	side.custom_minimum_size.x = 340 if not AppPhone.is_phone() else 0
+	side.custom_minimum_size.x = 340 if not _one_col else 0
 	main.add_child(side)
+	# The 12-week chart sits under the sessions (that column has the room; on the card its labels
+	# were cut off at the bottom).
+	var unit := "seconds" if str(ex.unit) == "s" else "reps"
+	var cv := LogUI.vbox(8)
+	cv.name = "ChartBox"
+	cv.add_child(LogUI.px("LAST %d WEEKS" % WEEKS, 8, LogUI.MUTED))
+	var weeks := app.index.weekly(str(ex.key), WEEKS, Time.get_date_string_from_system())
+	cv.add_child(chart(weeks, "StatsChart"))
+	var done := weeks.filter(func(w): return int(w.total) > 0).size()
+	var cap := LogUI.label("Total %s per week (one-sided exercises count both sides)  ·  done in %d of the last %d weeks" % [unit, done, WEEKS], 13, LogUI.MUTED)
+	cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cap.custom_minimum_size.x = 160
+	cv.add_child(cap)
+	rows.add_child(LogUI.margin(cv, 8, 18, 8, 8))
 	var v := LogUI.vbox(10)
 	side.add_child(v)
 	v.add_child(LogUI.px("BEST SET", 8, LogUI.MUTED))
@@ -238,13 +275,6 @@ static func _one(app: LogApp, main: BoxContainer, ex: Dictionary) -> void:
 		rs.reverse()
 		v.add_child(LogUI.px(("ADDED % BW" if str(rs[0].ratio.what) == "added" else "×BW") + " PER SESSION", 8, LogUI.MUTED))
 		v.add_child(series_chart(rs.map(func(x): return {"value": float(x.ratio.value), "label": "%s: %s" % [LogJournal.short_date(str(x.date)), x.ratio.text]}), "StatsRatioChart"))
-	var unit := "seconds" if str(ex.unit) == "s" else "reps"
-	v.add_child(LogUI.px("LAST %d WEEKS" % WEEKS, 8, LogUI.MUTED))
-	var weeks := app.index.weekly(str(ex.key), WEEKS, Time.get_date_string_from_system())
-	v.add_child(chart(weeks, "StatsChart"))
-	v.add_child(LogUI.label("Total %s per week (one-sided exercises count both sides)" % unit, 13, LogUI.MUTED))
-	var done := weeks.filter(func(w): return int(w.total) > 0).size()
-	v.add_child(LogUI.label("Done in %d of the last %d weeks" % [done, WEEKS], 14, LogUI.TEXT))
 
 
 ## A pixel bar chart: one ink-outlined bar per week, the current week gold.
@@ -310,7 +340,7 @@ static func week_card(app: LogApp, compact := false) -> Control:
 static func _week_card(app: LogApp) -> Control:
 	var side := LogUI.panel(LogUI.CARD, 16)
 	side.name = "StatsSide"
-	side.custom_minimum_size.x = 340 if not AppPhone.is_phone() else 0
+	side.custom_minimum_size.x = 340 if not _one_col else 0
 	var v := LogUI.vbox(10)
 	side.add_child(v)
 	v.add_child(LogUI.px("THIS WEEK VS LAST", 8, LogUI.MUTED))
@@ -348,6 +378,12 @@ static func ladder_box(app: LogApp, ex: Dictionary) -> Control:
 	var v := LogUI.vbox(4)
 	v.name = "Progression"
 	v.add_child(LogUI.px("PROGRESSION  ·  " + str(mine.ladder).to_upper(), 8, LogUI.MUTED))
+	# Two rungs either side of yours (and the next one up); SHOW ALL for the whole ladder.
+	var at := 0
+	for i in rungs.size():
+		if rungs[i].name == mine.name:
+			at = i
+	var far: Array = []
 	for r in rungs:
 		var here: bool = r.name == mine.name
 		var x: Dictionary = logged.get(str(r.name), {})
@@ -356,7 +392,7 @@ static func ladder_box(app: LogApp, ex: Dictionary) -> Control:
 		var b := Button.new()
 		b.name = "Rung%d" % int(r.step)
 		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size.y = 30
+		b.custom_minimum_size.y = 30 if not AppPhone.is_phone() else LogUI.TOUCH
 		b.disabled = x.is_empty() or here
 		var fill := LogUI.GOLD_LIGHT if here else (LogUI.PAPER_HI if not x.is_empty() else Color(LogUI.PAPER, 0.5))
 		for st in ["normal", "disabled"]:
@@ -383,6 +419,19 @@ static func ladder_box(app: LogApp, ex: Dictionary) -> Control:
 			var k: String = x.key
 			b.pressed.connect(func(): app.open_exercise(k))
 		v.add_child(b)
+		var i := rungs.find(r)
+		if absi(i - at) > 2 and int(r.step) != top_step + 1:
+			far.append(b)
+			b.visible = ladder_all
+	if not far.is_empty():
+		var all := LogUI.button("SHOW ALL %d" % rungs.size() if not ladder_all else "SHOW FEWER", "dark")
+		all.name = "LadderAll"
+		all.pressed.connect(func():
+			ladder_all = not ladder_all
+			for b in far:
+				b.visible = ladder_all
+			all.text = "SHOW ALL %d" % rungs.size() if not ladder_all else "SHOW FEWER")
+		v.add_child(all)
 	if not str(mine.get("note", "")).is_empty():
 		var note := LogUI.label(str(mine.note), 12, LogUI.MUTED)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

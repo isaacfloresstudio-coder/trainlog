@@ -94,7 +94,6 @@ static func label(text: String, size: int = 14, colour: Color = TEXT) -> Label:
 	return l
 
 
-## Pixel button. style: "paper" | "gold" | "dark" | "danger" | "red" (DELETE on the shelf card)
 ## Popup menus (MORE, + SECTION, right-click) in the paper/ink look instead of Godot's grey.
 static func style_menus(t: Theme) -> void:
 	init_fonts()
@@ -105,7 +104,7 @@ static func style_menus(t: Theme) -> void:
 		t.set_color(k, "PopupMenu", INK if k != "font_accelerator_color" else MUTED)
 	t.set_color("font_disabled_color", "PopupMenu", Color(MUTED, 0.6))
 	t.set_font_size("font_size", "PopupMenu", 15)
-	t.set_constant("v_separation", "PopupMenu", 10)
+	t.set_constant("v_separation", "PopupMenu", 10 if not AppPhone.is_phone() else 26)   # phone: rows >= 44 px to tap
 	t.set_constant("item_start_padding", "PopupMenu", 10)
 	t.set_constant("item_end_padding", "PopupMenu", 16)
 	t.set_stylebox("panel", "TooltipPanel", pad_box(PAPER_HI, INK, 8, 6))
@@ -135,16 +134,27 @@ static func _watch(node: Control, run: Callable) -> void:
 	node.tree_exiting.connect(func(): if vp.size_changed.is_connected(run): vp.size_changed.disconnect(run), CONNECT_ONE_SHOT)
 
 
+## Phone: anything tapped is at least this tall/wide (logical px).
+const TOUCH := 44.0
+
+
+## Pixel button. style: "paper" | "gold" | "dark" | "red" (DELETE: the one destructive colour).
+## key_hint ("Ctrl+N") goes in the tooltip on desktop, never in the label; callers that set their
+## own tooltip_text name the shortcut there.
 static func button(text: String, style: String = "paper", key_hint: String = "") -> Button:
 	init_fonts()
 	var b := Button.new()
-	b.text = text + ("   " + key_hint if not key_hint.is_empty() and not AppPhone.is_phone() else "")
+	b.text = text
+	if not key_hint.is_empty() and not AppPhone.is_phone():
+		b.tooltip_text = key_hint
 	var pv := 14 if AppPhone.is_phone() else 9   # phone: taller touch targets
+	if AppPhone.is_phone():
+		b.custom_minimum_size = Vector2(TOUCH, TOUCH)
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_override("font", pixel_font)
 	b.add_theme_font_size_override("font_size", 8)
-	var fill: Color = {"paper": PAPER, "gold": GOLD, "dark": WOOD_SHADE, "danger": Color("e9a493"), "red": REC.darkened(0.2)}[style]
+	var fill: Color = {"paper": PAPER, "gold": GOLD, "dark": WOOD_SHADE, "red": REC.darkened(0.2)}[style]
 	var fg := ON_WOOD if style in ["dark", "red"] else INK
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(k, fg)
@@ -162,6 +172,11 @@ static func _bevel(fill: Color, h: int, v: int, pressed: bool = false) -> StyleB
 	s.shadow_size = 0
 	s.shadow_offset = Vector2(0, 0) if pressed else Vector2(2, 2)
 	return s
+
+
+## " (Ctrl+N)" on desktop, "" on a phone (no keyboard shortcuts there).
+static func keys(hint: String) -> String:
+	return "" if AppPhone.is_phone() else hint
 
 
 static func chip(status: String) -> Label:
@@ -204,6 +219,13 @@ static func vbox(sep: int = 8) -> VBoxContainer:
 static func spacer() -> Control:
 	var c := Control.new()
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return c
+
+
+## Takes the spare height in a VBox.
+static func spacer_v() -> Control:
+	var c := Control.new()
+	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	return c
 
 

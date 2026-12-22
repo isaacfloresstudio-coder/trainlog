@@ -10,7 +10,7 @@ extends Control
 ## Ctrl+J jot in Scratch, Ctrl+R LAST TIME panel, Alt+Up/Down rest time, Ctrl+, settings,
 ## Ctrl+H page history, Ctrl+Shift+F search every book, F11 focus mode, Esc back, Ctrl+S save now.
 ## Opening an .logbook file with TrainLog imports it.
-## Dev args (after --): --log-root=<dir>  --screen=shelf|book|page|newbook|jump|settings|focus  --shot=<png>
+## Dev args (after --): --log-root=<dir>  --screen=shelf|book|book:<title>|page|newbook|jump|settings|focus  --shot=<png>
 
 const SAVE_DELAY := 0.4
 const SNAPSHOT_EVERY_MS := 10 * 60 * 1000
@@ -47,9 +47,12 @@ var exercise_key := ""         # the stats screen's exercise ("" = all exercises
 var exercise_from := {}        # where Esc goes back to from stats
 var exercise_via_list := false # this exercise was opened from the list (Esc = the list)
 var progress_days := 7         # PROGRESS window: 7 or 28 days
+var progress_notes := false    # a weekly Progress page is open for writing notes (else read-only)
 # Rest timer (top bar on workout pages). Rest is remembered per exercise (state.rest[key]).
 var rest_key := ""             # the exercise the chip is showing
 var rest_left := 0             # seconds left while counting down
+var rest_end := 0.0            # wall-clock time (unix s) the countdown ends: survives a sleeping phone
+var rest_clock_offset := 0.0   # tests move the clock forward
 var rest_running := false
 var rest_fresh := false        # a new exercise just started: the chip is highlighted
 var rest_timer := Timer.new()
@@ -108,6 +111,8 @@ func _ready() -> void:
 		elif a.begins_with("--size="):
 			var wh := a.trim_prefix("--size=").split("x")
 			forced_size = Vector2(wh[0].to_float(), wh[1].to_float())
+	if AppPhone.is_phone():
+		LogUI.style_menus(theme)   # (again: --phone is only known now; menu rows get taller)
 	# Phone: Documents/Logbook needs "All files access"; ask once where the library should live.
 	if root_override.is_empty() and shot.is_empty() and AppPhone.is_android():
 		get_tree().quit_on_go_back = false
@@ -126,12 +131,21 @@ func _ready() -> void:
 		_remember_library(store.root)
 	apply_ui_scale(true, shot.is_empty() and root_override.is_empty())
 
-	# Reopen where you left off.
+	# Reopen where you left off - except a training day from before today: a new day opens TODAY.
+	_day_seen = Time.get_date_string_from_system()
 	var last := store.find_book(str(store.state.get("last_book", "")))
-	if not last.is_empty() and not store.page_entry(last, str(store.state.get("last_page", ""))).is_empty() and start in ["", "page", "history"]:
+	var reopen := not last.is_empty() and not store.page_entry(last, str(store.state.get("last_page", ""))).is_empty() and start in ["", "page", "history"]
+	if reopen and start.is_empty() and str(last.kind) == "journal" and _page_day(last, str(store.state.last_page)) < _day_seen:
+		open_book(last.id)
+		open_today()
+	elif reopen:
 		open_page(last.id, str(store.state.last_page))
 	elif start == "book" and store.books.size() > 1:
 		open_book(store.books[1].id)
+	elif start.begins_with("book:"):   # --screen=book:<title> (screenshots)
+		for b in store.books:
+			if str(b.title) == start.trim_prefix("book:"):
+				open_book(b.id)
 	else:
 		show_shelf()
 	if start == "newbook":
@@ -255,14 +269,54 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		save_now()
-	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
 		_reload_if_changed_outside()
+		_rest_tick()   # (the phone may have slept: the rest timer catches up from the clock)
+		_new_day_check()
 
 
 # ------------------------------------------------------------------ navigation
 
 func current_book() -> Dictionary:
 	return store.find_book(book_id)
+
+
+## TODAY: today's workout in Training (asks how to start it while it's still blank).
+func open_today() -> void:
+	var book := store.book_of_kind("journal")
+	if book.is_empty():
+		return
+	shelf_book = str(book.id)
+	open_training_day(book, Time.get_date_string_from_system())
+
+
+## The add button's one name in each kind of book: TODAY in Training, + ROUTINE in a program.
+static func add_label(book: Dictionary) -> String:
+	return {"journal": "TODAY", "routines": "+ ROUTINE"}.get(str(book.get("kind", "")), "+ PAGE")
+
+
+## yyyy-mm-dd of a training page ("" if it isn't one).
+func _page_day(book: Dictionary, p_id: String) -> String:
+	var e := store.page_entry(book, p_id)
+	var f := str(e.get("file", "")).get_basename()
+	return f if f.length() == 10 and f[4] == "-" else ""
+
+
+var _day_seen := ""   # the date when TrainLog was opened / last came back to the front
+
+
+## Back in front on a new day (a phone left open overnight) on an old training day: go to TODAY.
+func _new_day_check() -> void:
+	var today := Time.get_date_string_from_system()
+	if _day_seen.is_empty() or today == _day_seen:
+		_day_seen = today
+		return
+	_day_seen = today
+	if overlay == null and screen == "page" and str(current_book().get("kind", "")) == "journal" \
+			and _page_day(current_book(), str(page.get("id", ""))) < today:
+		save_now()
+		open_book(book_id)
+		open_today()
 
 
 func _clear() -> void:
@@ -351,7 +405,7 @@ func delete_book_dialog(book: Dictionary) -> void:
 		return   # only programs can be deleted
 	var v := _overlay(480)
 	v.add_child(LogUI.px("DELETE PROGRAM?", 16))
-	var msg := LogUI.label("\"%s\" and its %d page%s move to the .trash folder in your library - nothing is erased." \
+	var msg := LogUI.label("\"%s\" and its %d routine%s move to the .trash folder in your library - nothing is erased." \
 		% [str(book.title), book.pages.size(), "" if book.pages.size() == 1 else "s"], 16, LogUI.TEXT)
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(msg)
@@ -360,7 +414,7 @@ func delete_book_dialog(book: Dictionary) -> void:
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
 	row.add_child(cancel)
-	var del := LogUI.button("DELETE PROGRAM", "danger")
+	var del := LogUI.button("DELETE PROGRAM", "red")
 	del.name = "ConfirmDelete"
 	del.pressed.connect(func():
 		close_overlay()
@@ -410,6 +464,8 @@ func open_book(id: String) -> void:
 
 func open_page(b_id: String, p_id: String) -> void:
 	save_now()
+	if p_id != str(page.get("id", "")):
+		progress_notes = false   # (a weekly page always opens to read)
 	var book := store.find_book(b_id)
 	var loaded := store.load_page(book, p_id) if not book.is_empty() else {}
 	if loaded.is_empty():
@@ -435,6 +491,10 @@ func open_page(b_id: String, p_id: String) -> void:
 	# Open at the left edge even when the caret ends a long line: otherwise the start of every other
 	# line is cut off. The first key or click scrolls to the caret as usual.
 	editor.hold_left_edge()
+	if str(book.kind) == "progress" and not progress_notes:   # a weekly page reads from the top
+		editor.set_caret_line(0)
+		editor.set_caret_column(0)
+		editor.set_deferred("scroll_vertical", 0)
 	LogPageScreen._refresh_last(self)
 
 
@@ -497,6 +557,9 @@ func open_history() -> void:
 
 ## A short message in the top bar area (bottom-right toast).
 func flash(text: String) -> void:
+	var old := get_node_or_null("Flash")
+	if old != null:
+		old.free()   # one toast at a time (a new one replaces it, keeping the name)
 	var l := LogUI.label(text, 14, LogUI.INK)
 	l.add_theme_stylebox_override("normal", LogUI.pad_box(LogUI.GOLD_LIGHT, LogUI.INK, 12, 8))
 	l.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -548,7 +611,7 @@ func new_page() -> void:
 	var book := current_book() if screen != "shelf" else store.find_book(shelf_selection())
 	if book.is_empty():
 		book = store.find_book(str(store.state.get("last_book", "")))
-	if book.is_empty():
+	if book.is_empty() or str(book.kind) == "progress":   # (Progress writes its own pages)
 		book = store.find_book(LogStore.SCRAPS_ID)
 	if str(book.kind) == "journal":
 		open_training_day(book, Time.get_date_string_from_system())
@@ -673,7 +736,7 @@ func delete_page_dialog() -> void:
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
 	row.add_child(cancel)
-	var del := LogUI.button("DELETE PAGE", "danger")
+	var del := LogUI.button("DELETE PAGE", "red")
 	del.pressed.connect(func():
 		var book := current_book()
 		dirty = false
@@ -873,6 +936,9 @@ func _handle_key(event: InputEvent) -> bool:
 	if k == KEY_ESCAPE:
 		back()
 		return true
+	if k == KEY_F2 and screen in ["book", "page"] and overlay == null and book_id != LogStore.SCRAPS_ID and not current_book().is_empty():
+		book_dialog(current_book())   # EDIT BOOK, as on the shelf card
+		return true
 	if screen == "shelf" and overlay == null and not event.ctrl_pressed and not event.alt_pressed:
 		return _shelf_key(k)
 	return false
@@ -986,7 +1052,7 @@ func sync_parse_settings() -> void:
 
 # ------------------------------------------------------------------ libraries
 
-## One library = one person's logbook (its own Training, Routines, Notes and profile). The list
+## One library = one person's logbook (its own Training, programs, Notes and profile). The list
 ## of libraries you've used lives in this PC's app data, not in any library.
 const LIBRARIES_FILE := "user://libraries.json"
 
@@ -1054,7 +1120,7 @@ func library_dialog() -> void:
 	var v := _overlay(600)
 	v.name = "Libraries"
 	v.add_child(LogUI.px("LIBRARIES", 16))
-	var intro := LogUI.label("A library is one person's logbook: Training, Routines, Notes and their profile. Use one per person - their history never mixes with yours.", 14, LogUI.MUTED)
+	var intro := LogUI.label("A library is one person's logbook: Training, programs, Notes and their profile. Use one per person - their history never mixes with yours.", 14, LogUI.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(intro)
 	v.add_child(LogUI.px("THIS LIBRARY'S NAME", 8, LogUI.MUTED))
@@ -1291,7 +1357,8 @@ func settings_dialog() -> void:
 	v.add_child(_choice_row([true, false], ["START AFTER EACH SET", "ONLY WHEN I CLICK IT"], "rest_auto", func(): _rest_show()))
 	v.add_child(LogUI.px("DEFAULT REST (NEW EXERCISES)", 8, LogUI.MUTED))
 	v.add_child(_choice_row([60, 90, 120, 180, 240], ["1:00", "1:30", "2:00", "3:00", "4:00"], "rest_default", func(): _rest_show()))
-	var rh := LogUI.label("Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
+	var rh := LogUI.label("Each exercise remembers its own rest. Starting an exercise shows it on the key bar: - / + change it." if AppPhone.is_phone() \
+		else "Each exercise remembers its own rest. Starting an exercise shows it in the top bar: - / + or Alt+Up / Alt+Down change it.", 14, LogUI.MUTED)
 	rh.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(rh)
 	var rule := ColorRect.new()
@@ -1318,11 +1385,11 @@ func settings_dialog() -> void:
 	v.add_child(row)
 	about_section(v)
 	var done := LogUI.button("DONE", "gold")
+	done.name = "SettingsDone"
 	done.pressed.connect(close_overlay)
-	var end := LogUI.hbox(0)
+	var end := overlay_foot()   # (sticky: DONE without scrolling to the bottom)
 	end.add_child(LogUI.spacer())
 	end.add_child(done)
-	v.add_child(end)
 
 
 ## Bottom of Settings: version, licence, privacy, and the LICENSES viewer.
@@ -1492,10 +1559,18 @@ func _overlay(width: int) -> VBoxContainer:
 	var view := get_viewport_rect().size
 	p.custom_minimum_size.x = minf(width, view.x - (64.0 if not AppPhone.is_phone() else 12.0))
 	center.add_child(p)
-	# Tall dialogs (settings on a small window) scroll instead of running off the screen.
+	# Tall dialogs (settings on a small window) scroll instead of running off the screen; a row put
+	# in overlay_foot() (DONE) stays under the scroll, always in reach.
+	var pv := LogUI.vbox(12)
+	p.add_child(pv)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	p.add_child(scroll)
+	pv.add_child(scroll)
+	var foot := LogUI.hbox(10)
+	foot.name = "OverlayFoot"
+	foot.visible = false
+	foot.child_entered_tree.connect(func(_c): foot.visible = true)
+	pv.add_child(foot)
 	var v := LogUI.vbox(16)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# a gutter on the right so the scrollbar never sits on top of the buttons
@@ -1504,13 +1579,20 @@ func _overlay(width: int) -> VBoxContainer:
 	scroll.add_child(gutter)
 	var fit := func():
 		if is_instance_valid(scroll):
+			var foot_h := (foot.get_combined_minimum_size().y + 12.0) if foot.visible else 0.0
 			scroll.custom_minimum_size.y = minf(v.get_combined_minimum_size().y,
-				get_viewport_rect().size.y - (96.0 if not AppPhone.is_phone() else 24.0) - AppPhone.keyboard_height(ui_scale))
+				get_viewport_rect().size.y - (96.0 if not AppPhone.is_phone() else 24.0) - AppPhone.keyboard_height(ui_scale) - foot_h)
 	scrim.set_meta("fit", fit)
 	v.minimum_size_changed.connect(fit)
+	foot.minimum_size_changed.connect(fit)
 	fit.call_deferred()
 	overlay = scrim
 	return v
+
+
+## The open dialog's sticky bottom row (outside its scroll): put DONE / CANCEL here.
+func overlay_foot() -> HBoxContainer:
+	return overlay.find_child("OverlayFoot", true, false) if overlay != null and is_instance_valid(overlay) else null
 
 
 ## Height for a result list inside a dialog: as much as the window allows.
@@ -1526,12 +1608,13 @@ func close_overlay() -> void:
 		editor.grab_focus.call_deferred()
 
 
-## A new PROGRAM (book = {}) or a book's settings. Training and Notes are one each - only
-## programs are created and deleted (another person = another library: SWITCH LIBRARY).
+## A new PROGRAM (book = {}) or EDIT BOOK (title, colour, note). Training and Notes are one each -
+## only programs are created and deleted (another person = another library: SWITCH LIBRARY).
+## No DELETE or SEND here: those live on the shelf card, its right-click menu and the Delete key.
 func book_dialog(book: Dictionary) -> void:
 	var editing := not book.is_empty()
 	var v := _overlay(540)
-	v.add_child(LogUI.px("BOOK SETTINGS" if editing else "NEW PROGRAM", 16))
+	v.add_child(LogUI.px("EDIT BOOK" if editing else "NEW PROGRAM", 16))
 	v.add_child(LogUI.px("TITLE", 8, LogUI.MUTED))
 	var title := LogUI.line_edit(str(book.get("title", "")))
 	title.placeholder_text = "e.g. Upper/Lower split"
@@ -1540,16 +1623,16 @@ func book_dialog(book: Dictionary) -> void:
 	title.grab_focus.call_deferred()
 	var kind := [str(book.get("kind", "routines"))]
 	var colour := [int(book.get("colour", (store.books.size() - 1) % LogUI.BOOK_COLOURS.size()))]
-	var what := LogUI.label({"journal": "Your workouts - one page per day.", "routines": "A program: its routines are pages (e.g. Upper Body, Lower Body). TODAY in Training can start from any of them. They never count as training themselves.", "notes": "Anything that isn't a workout. Ctrl+J opens its quick page."}.get(kind[0], ""), 14, LogUI.MUTED)
+	var what := LogUI.label({"journal": "Your workouts - one page per day.", "routines": "A program: its routines are pages (e.g. Upper Body, Lower Body). TODAY in Training can start from any of them. They never count as training themselves.", "notes": "Anything that isn't a workout." + LogUI.keys(" Ctrl+J opens its quick page.")}.get(kind[0], ""), 14, LogUI.MUTED)
 	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(what)
 	if book.get("id", "") != LogStore.SCRAPS_ID:
 		v.add_child(LogUI.px("COLOUR", 8, LogUI.MUTED))
-		var cols := LogUI.hbox(10)
+		var cols: Container = LogUI.hbox(10) if not AppPhone.is_phone() else HFlowContainer.new()   # (phone: 44 px swatches wrap)
 		var swatches: Array = []
 		for i in LogUI.BOOK_COLOURS.size():
 			var s := Button.new()
-			s.custom_minimum_size = Vector2(36, 36)
+			s.custom_minimum_size = Vector2(36, 36) if not AppPhone.is_phone() else Vector2(LogUI.TOUCH, LogUI.TOUCH)
 			s.focus_mode = Control.FOCUS_NONE
 			s.add_theme_stylebox_override("normal", LogUI.box(LogUI.BOOK_COLOURS[i], LogUI.GOLD_LIGHT if i == colour[0] else LogUI.INK, 4 if i == colour[0] else 2))
 			s.add_theme_stylebox_override("hover", LogUI.box(LogUI.BOOK_COLOURS[i], LogUI.GOLD_LIGHT, 4))
@@ -1565,15 +1648,6 @@ func book_dialog(book: Dictionary) -> void:
 	note.placeholder_text = "optional - e.g. Jan-Mar strength block"
 	v.add_child(note)
 	var row := LogUI.hbox(10)
-	if editing:
-		var ex := LogUI.button("EXPORT .LOGBOOK")
-		ex.tooltip_text = "One file with every page and its history - to back up or move to another PC"
-		ex.pressed.connect(func(): close_overlay(); export_pack_dialog(book))
-		row.add_child(ex)
-	if editing and str(book.kind) == "routines":
-		var del := LogUI.button("DELETE", "danger")
-		del.pressed.connect(func(): close_overlay(); delete_book_dialog(book))
-		row.add_child(del)
 	row.add_child(LogUI.spacer())
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
@@ -1627,7 +1701,7 @@ func find_dialog() -> void:
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.custom_minimum_size.y = 38
+		b.custom_minimum_size.y = 38 if not AppPhone.is_phone() else LogUI.TOUCH
 		b.add_theme_stylebox_override("hover", LogUI.pad_box(LogUI.PAPER_HI, LogUI.BORDER, 12, 7))
 		b.add_theme_stylebox_override("pressed", LogUI.pad_box(LogUI.GOLD, LogUI.INK, 12, 7))
 		var h := LogUI.hbox(12)
@@ -1637,7 +1711,10 @@ func find_dialog() -> void:
 		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var t := RichTextLabel.new()
 		t.bbcode_enabled = true
-		t.fit_content = true
+		# Not fit_content: its width would be the whole text and push the right-hand label (the
+		# book name) out of the row on a phone. The text clips instead.
+		t.fit_content = false
+		t.custom_minimum_size.y = 24
 		t.scroll_active = false
 		t.autowrap_mode = TextServer.AUTOWRAP_OFF
 		t.clip_contents = true
@@ -1648,7 +1725,7 @@ func find_dialog() -> void:
 		t.add_theme_font_size_override("normal_font_size", 16)
 		t.text = left_bb
 		h.add_child(t)
-		var r := LogUI.label(right, 14, LogUI.MUTED)
+		var r := LogUI.label(right, 14 if not AppPhone.is_phone() else 13, LogUI.MUTED)
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(r)
@@ -1723,8 +1800,9 @@ func find_dialog() -> void:
 
 ## [name, key hint, action] for the find box.
 func _find_actions() -> Array:
+	var here := current_book() if screen != "shelf" else store.find_book(shelf_selection())
 	var acts: Array = [
-		["New page", "Ctrl+N", new_page],
+		[{"journal": "Today's workout", "routines": "New routine"}.get(str(here.get("kind", "")), "New page"), "Ctrl+N", new_page],
 		["Quick note (Notes)", "Ctrl+J", jot],
 		["Progress - muscles and tendons", "", func(): open_book(LogStore.PROGRESS_ID)],
 		["New program", "", func(): book_dialog({})],
@@ -1732,6 +1810,7 @@ func _find_actions() -> Array:
 		["Settings", "Ctrl+,", settings_dialog],
 		["Show / hide the sidebar", "Ctrl+\\", toggle_sidebar],
 		["Import a .logbook", "", import_pack_dialog],
+		["Send a book (.logbook file)", "", send_dialog],
 		["Exercises - stats and charts", "", func(): open_exercise("")],
 		["Export every set as CSV", "", export_csv_dialog],
 	]
@@ -1743,7 +1822,7 @@ func _find_actions() -> Array:
 			acts.insert(4, ["Exercise reference (side panel)", "Ctrl+E", func(): set_side_tab("ref")])
 			acts.insert(4, ["Start / stop the rest timer", "", rest_toggle])
 	if screen in ["page", "book"] and book_id != LogStore.SCRAPS_ID:
-		acts.append(["Book settings", "", func(): book_dialog(current_book())])
+		acts.append(["Edit book", "F2", func(): book_dialog(current_book())])
 	return acts
 
 
@@ -1940,8 +2019,15 @@ func rest_set_logged(key: String) -> void:
 		_rest_show()
 
 
+## The countdown runs on the wall clock (rest_end), not on timer ticks: a phone that locks or
+## sleeps mid-rest shows the right time when it wakes, and the end still buzzes.
+func rest_now() -> float:
+	return Time.get_unix_time_from_system() + rest_clock_offset
+
+
 func rest_start() -> void:
 	rest_left = rest_for(rest_key) if not rest_key.is_empty() else int(setting("rest_default"))
+	rest_end = rest_now() + rest_left
 	rest_running = true
 	rest_timer.start()
 	_rest_show()
@@ -1968,7 +2054,8 @@ func rest_step(direction: int) -> void:
 	else:
 		set_rest(rest_key, next)
 	if rest_running:
-		rest_left = maxi(0, rest_left + direction * REST_STEP)
+		rest_end += direction * REST_STEP
+		rest_left = maxi(0, ceili(rest_end - rest_now()))
 	else:
 		rest_left = next
 	_rest_show()
@@ -1977,13 +2064,23 @@ func rest_step(direction: int) -> void:
 func _rest_tick() -> void:
 	if not rest_running:
 		return
-	rest_left -= 1
+	rest_left = maxi(0, ceili(rest_end - rest_now()))
 	if rest_left <= 0:
 		rest_running = false
 		rest_timer.stop()
 		rest_left = 0
-		flash("Rest's up - next set")
+		_rest_done()
 	_rest_show()
+
+
+## Rest's over: a buzz on a phone; on a PC a quiet toast, and the taskbar flashes if TrainLog is
+## behind another window. (No sound - a gym or a shared room doesn't want beeps.)
+func _rest_done() -> void:
+	flash("Rest's up - next set")
+	if AppPhone.is_phone():
+		Input.vibrate_handheld(600)
+	elif DisplayServer.get_name() != "headless" and not get_window().has_focus():
+		DisplayServer.window_request_attention()
 
 
 ## Updates the chip in the top bar (if this screen has one).
@@ -2009,16 +2106,87 @@ func _rest_show() -> void:
 		label.text = name.to_upper() if rest_fresh and not name.is_empty() else ""
 
 
-func export_pack_dialog(book: Dictionary) -> void:
-	var name := LogStore.safe_name(str(book.title)) + ".logbook"
-	_file_dialog("Export " + str(book.title), name, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, func(path: String):
-		if not path.to_lower().ends_with(".logbook"):
-			path += ".logbook"
-		export_pack(book, path))
+# ------------------------------------------------------------------ SEND / IMPORT
+
+## Tests point SEND here so they never write to the real Documents/TrainLog Exports.
+static var send_dir_override := ""
+
+
+## Where SEND puts its file: Documents/TrainLog Exports on a PC; Download on a phone (where Quick
+## Share, email and the Files app look).
+static func send_dir() -> String:
+	if not send_dir_override.is_empty():
+		return send_dir_override
+	if AppPhone.is_android():
+		return "/storage/emulated/0/Download"
+	return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join("TrainLog Exports")
+
+
+## SEND: the book packed into one .logbook file (every page and its history), named after the book.
+## A second SEND of the same book replaces the old file. A PC opens the folder; a phone says where
+## it went. Returns the file's path ("" if it couldn't be written).
+func send_book(book: Dictionary) -> String:
+	if book.is_empty():
+		return ""
+	save_now()
+	var dir := send_dir()
+	DirAccess.make_dir_recursive_absolute(dir)
+	var path := dir.path_join(LogStore.safe_name(str(book.title)) + ".logbook")
+	var tmp := path + ".part"   # the old file is only replaced once the new one is complete
+	var ok := store.export_book(book, tmp)
+	if ok:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+		ok = DirAccess.rename_absolute(tmp, path) == OK
+	elif FileAccess.file_exists(tmp):
+		DirAccess.remove_absolute(tmp)
+	if not ok:
+		flash("Couldn't write " + AppPhone.show_path(path))
+		return ""
+	if AppPhone.is_phone():
+		flash("Saved to Download: " + path.get_file() if AppPhone.is_android() else "Saved " + AppPhone.show_path(path))
+	else:
+		flash("Sent %s to %s" % [str(book.title), AppPhone.show_path(path)])
+		if send_dir_override.is_empty() and DisplayServer.get_name() != "headless":
+			OS.shell_open(dir)
+	return path
+
+
+## SEND on a phone's shelf (no card to say which book): pick the book.
+func send_dialog() -> void:
+	var v := _overlay(480)
+	v.name = "SendDialog"
+	v.add_child(LogUI.px("SEND A BOOK", 16))
+	var hint := LogUI.label("Packs the book into one .logbook file in %s - share it from there, then IMPORT it on the other device." % ("Download" if AppPhone.is_phone() else AppPhone.show_path(send_dir())), 14, LogUI.MUTED)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(hint)
+	for b in store.books:
+		var book: Dictionary = b
+		var btn := LogUI.button(str(b.title).to_upper(), "paper")
+		btn.name = "Send_" + str(b.title)
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.pressed.connect(func():
+			close_overlay()
+			send_book(book))
+		v.add_child(btn)
+	var row := LogUI.hbox(10)
+	row.add_child(LogUI.spacer())
+	var cancel := LogUI.button("CANCEL")
+	cancel.pressed.connect(close_overlay)
+	row.add_child(cancel)
+	v.add_child(row)
+
+
+## IMPORT starts in Downloads when there is one (Quick Share, browsers and email put files there).
+static func import_start_dir() -> String:
+	if AppPhone.is_android() and DirAccess.dir_exists_absolute("/storage/emulated/0/Download"):
+		return "/storage/emulated/0/Download"
+	var dl := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	return dl if not dl.is_empty() and DirAccess.dir_exists_absolute(dl) else OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 
 
 func import_pack_dialog() -> void:
-	_file_dialog("Import a TrainLog book (merges into yours)", "", DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, import_pack)
+	_file_dialog("Import a TrainLog book (merges into yours)", "", DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, import_pack, "*.logbook ; TrainLog book", import_start_dir())
 
 
 func export_pack(book: Dictionary, path: String) -> bool:
@@ -2037,8 +2205,8 @@ func import_pack(path: String) -> Dictionary:
 	return r
 
 
-func _file_dialog(title: String, file_name: String, mode: int, done: Callable, filter := "*.logbook ; TrainLog book") -> void:
-	var start := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+func _file_dialog(title: String, file_name: String, mode: int, done: Callable, filter := "*.logbook ; TrainLog book", start_dir := "") -> void:
+	var start := start_dir if not start_dir.is_empty() else OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 	if DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE) and not AppPhone.is_android():   # (Android's picker hands back content:// links, not files)
 		DisplayServer.file_dialog_show(title, start, file_name, false, mode, PackedStringArray([filter]) if not filter.is_empty() else PackedStringArray(),
 			func(ok: bool, paths: PackedStringArray, _filter: int):
@@ -2085,6 +2253,8 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 	# Phone: the wordmark only on the shelf; elsewhere the crumbs need the room.
 	logo.visible = not AppPhone.is_phone() or crumbs.size() <= 1
 	var middle: Array = []   # [slash, crumb] pairs that can go when the window is very narrow
+	if AppPhone.is_phone() and crumbs.size() == 1:
+		crumbs = []   # phone shelf: the wordmark is home; its buttons need the room
 	for i in crumbs.size():
 		var slash := LogUI.px("/", 8, LogUI.ON_WOOD)
 		row.add_child(slash)
@@ -2128,17 +2298,28 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 	more.add_child(menu)
 	row.add_child(more)
 	row.move_child(more, row.get_child_count() - buttons.size() - 1)
+	# A last button that is itself a menu (the page's "..."): once anything overflows, its items join
+	# MORE (ids 1000+) rather than showing two overflow buttons side by side.
+	var merge: Control = buttons[buttons.size() - 1] if not buttons.is_empty() and buttons[buttons.size() - 1].has_meta("overflow_fill") else null
 	menu.id_pressed.connect(func(id):
-		if buttons[id] is BaseButton:
+		if id >= 1000 and merge != null:
+			merge.get_meta("overflow_act").call(id)
+		elif buttons[id] is BaseButton:
 			buttons[id].pressed.emit()
 		elif buttons[id].has_meta("menu_action"):
 			buttons[id].get_meta("menu_action").call())
 	more.pressed.connect(func():
-		menu.clear()
+		menu.clear(true)
 		for i in buttons.size():
-			if not buttons[i].visible:
-				menu.add_item(buttons[i].text.get_slice("   ", 0) if buttons[i] is Button else str(buttons[i].get_meta("menu_text", "...")), i)
-		menu.position = Vector2i(more.global_position + Vector2(0, more.size.y + 2))
+			if not buttons[i].visible and buttons[i] != merge:
+				menu.add_item(buttons[i].text if buttons[i] is Button else str(buttons[i].get_meta("menu_text", "...")), i)
+		if merge != null and not merge.visible:
+			if menu.item_count > 0:
+				menu.add_separator()
+			merge.get_meta("overflow_fill").call(menu)
+		menu.reset_size()
+		var x := minf(more.global_position.x, get_viewport_rect().size.x - menu.get_contents_minimum_size().x - 8.0)
+		menu.position = Vector2i(Vector2(x, more.global_position.y + more.size.y + 2))
 		menu.popup())
 	LogUI.on_width(bar, func(_width: float):
 		# Measure against the window, not the bar: an over-wide bar is exactly what we prevent.
@@ -2157,13 +2338,18 @@ func top_bar(crumbs: Array, buttons: Array) -> Control:
 		var more_w := more.get_combined_minimum_size().x + 14.0
 		for b in buttons:
 			b.visible = true
-		while need > room and hidden < buttons.size() - (0 if AppPhone.is_phone() and buttons.size() > 1 else 1):
-			need -= (buttons[hidden] as Control).get_combined_minimum_size().x + 14.0
-			buttons[hidden].visible = false
+		var pool: Array = buttons.filter(func(b): return b != merge and not b.has_meta("keep_visible"))
+		var keep := 0 if AppPhone.is_phone() and buttons.size() > 1 else 1
+		while need > room and hidden < pool.size() - keep:
+			need -= (pool[hidden] as Control).get_combined_minimum_size().x + 14.0
+			pool[hidden].visible = false
 			hidden += 1
 			if hidden == 1:
 				need += more_w
-		more.visible = hidden > 0
+				if merge != null and merge.visible:
+					need -= merge.get_combined_minimum_size().x + 14.0
+					merge.visible = false
+		more.visible = hidden > 0 or (merge != null and not merge.visible)
 		# Still too tight: drop the middle crumbs (book name); Esc / SHELF still go back.
 		for pair in middle:
 			if need <= room:

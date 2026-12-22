@@ -21,6 +21,8 @@ signal set_logged(key: String)          # Enter after a line with sets (rest tim
 const GUTTER_TOTAL := 0
 const RIGHT_W := 92.0
 const RIGHT_W_PHONE := 58.0
+const PHONE_GUTTER_MIN := 56.0   # phone: the left margin is kept narrow so set lines fit unwrapped
+const PHONE_GUTTER_MAX := 84.0
 const TAG_NAMES := ["Warm-up", "Skills", "Strength", "Push", "Pull", "Legs", "Core", "Compound", "Conditioning", "Mobility", "Accessories", "Finisher", "Cool-down"]
 const MARK_COLOURS := {"short": Color("a0372e"), "up": Color("637947"), "same": Color("9b8a78"), "down": Color("a78a73"), "best": Color("b07a1e"), "new": Color("8c3b5e")}
 
@@ -74,12 +76,32 @@ func hold_left_edge() -> void:
 	set_deferred("scroll_horizontal", 0)
 
 
+## The page shows whole lines only: the spare few pixels go under the last line. Otherwise a page
+## scrolled to its end (caret on the last line) starts with half a line cut off under the heading.
+func _whole_rows() -> void:
+	var st := get_theme_stylebox("normal") as StyleBoxFlat
+	var h := float(get_line_height())
+	if st == null or h <= 0.0 or not is_inside_tree():
+		return
+	var avail := size.y - st.content_margin_top
+	var spare := avail - floorf(avail / h) * h
+	if absf(st.content_margin_bottom - spare) > 0.5:
+		st.content_margin_bottom = spare
+		if get_caret_line() == get_line_count() - 1:
+			adjust_viewport_to_caret.call_deferred()
+
+
 func _snap_left() -> void:
 	if scroll_horizontal == 0 or wrap_mode != TextEdit.LINE_WRAPPING_NONE:
 		return
 	var right_edge := size.x - get_v_scroll_bar().size.x - 24.0
 	if get_caret_draw_pos().x + scroll_horizontal < right_edge:
 		scroll_horizontal = 0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_THEME_CHANGED:   # (text size changed: so did the line height)
+		_whole_rows.call_deferred()
 
 
 func _init(idx: LogIndex = null) -> void:
@@ -91,7 +113,10 @@ func _ready() -> void:
 		_drag.attach(self)
 	wrap_mode = TextEdit.LINE_WRAPPING_NONE
 	caret_changed.connect(func(): _snap_left.call_deferred())
-	resized.connect(func(): if _holding_left: set_deferred("scroll_horizontal", 0))
+	resized.connect(func():
+		_whole_rows()
+		if _holding_left:
+			set_deferred("scroll_horizontal", 0))
 	focus_entered.connect(func(): if _holding_left: set_deferred("scroll_horizontal", 0))
 	gui_input.connect(func(e):
 		if (e is InputEventKey or e is InputEventMouseButton) and e.pressed:
@@ -116,7 +141,9 @@ func _ready() -> void:
 	add_gutter(GUTTER_TOTAL)
 	set_gutter_type(GUTTER_TOTAL, TextEdit.GUTTER_TYPE_CUSTOM)
 	set_gutter_custom_draw(GUTTER_TOTAL, _draw_total)
-	set_gutter_width(GUTTER_TOTAL, 104 if not AppPhone.is_phone() else 72)
+	set_gutter_width(GUTTER_TOTAL, 104 if not AppPhone.is_phone() else int(PHONE_GUTTER_MIN))
+	if AppPhone.is_phone():
+		caret_changed.connect(func(): if workout_tools: _phone_caret_margin())
 	set_gutter_draw(GUTTER_TOTAL, workout_tools)
 	text_changed.connect(refresh)
 	caret_changed.connect(_on_caret)
@@ -194,18 +221,32 @@ func refresh() -> void:
 
 
 ## Margin text for a line: [main, second] (second: rep-equivalents under a line with holds).
+## Phone: the margin is narrow so the set lines fit unwrapped - the main total only (the load is on
+## the line itself), a hold's pause under it, and the rep-equivalents on the caret line only.
 func margin_text(line: int) -> Array:
 	var e := line_info(line)
 	var ty := str(e.get("type", ""))
+	var phone := AppPhone.is_phone()
 	if ty == "exercise" and not e.planned and not (e.sets as Array).is_empty():
 		var sub := ""
 		if LogParse.held_seconds(e) > 0:
 			sub = "= %s rep-eq" % LogParse.fmt_eq(LogParse.rep_eq(e))
 		elif LogParse.short_hold(e):
 			sub = "not counted"
-		return [LogParse.total_text(e), sub]
+		var total := LogParse.total_text(e)
+		if phone and total.contains(" · "):
+			var extra := total.get_slice(" · ", 1)
+			total = total.get_slice(" · ", 0)
+			var is_load := extra.begins_with("+") or extra.begins_with("-") or extra.ends_with("kg") or extra.ends_with("lb")
+			if not is_load and (sub.is_empty() or line != get_caret_line()):
+				sub = extra
+		if phone and sub.ends_with("rep-eq") and line != get_caret_line():
+			sub = ""
+		return [total, sub]
 	if ty == "tag" and bool(e.get("counted", false)):
 		var n := int(e.set_count)
+		if phone:   # "5 sets" over "5 chains": two short lines instead of one cut-off one
+			return ["%d set%s" % [n, "" if n == 1 else "s"], "%d chain%s" % [int(e.chains), "" if int(e.chains) == 1 else "s"]]
 		return ["%d set%s · %d chain%s" % [n, "" if n == 1 else "s", int(e.chains), "" if int(e.chains) == 1 else "s"],
 			"≈%s a set" % LogParse.format_time(roundi(float(e.longest_s)))]
 	if ty == "tag" and int(e.get("block_sets", 0)) > 0:
@@ -220,14 +261,24 @@ func _fit_gutter() -> void:
 	var font := get_theme_font("font")
 	var fs := maxi(12, get_theme_font_size("font_size") - 6)
 	var phone := AppPhone.is_phone()
-	var w := 104.0 if not phone else 72.0
+	var w := 104.0 if not phone else PHONE_GUTTER_MIN
 	for i in info.size():
 		var mt := margin_text(i)
 		if not str(mt[0]).is_empty():
-			w = maxf(w, font.get_string_size(str(mt[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 32.0)
-	w = minf(w, 220.0 if not phone else 112.0)
+			w = maxf(w, font.get_string_size(str(mt[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + (32.0 if not phone else 22.0))
+	w = minf(w, 220.0 if not phone else PHONE_GUTTER_MAX)
 	if absf(get_gutter_width(GUTTER_TOTAL) - w) > 1.0:
 		set_gutter_width(GUTTER_TOTAL, int(w))
+
+
+var _margin_caret := -1
+
+
+## Phone: the rep-equivalents follow the caret, so the margin redraws when it changes lines.
+func _phone_caret_margin() -> void:
+	if get_caret_line() != _margin_caret:
+		_margin_caret = get_caret_line()
+		queue_redraw()
 
 
 func _is_my_name(name: String) -> bool:
@@ -311,16 +362,17 @@ func _draw_total(line: int, _gutter: int, area: Rect2) -> void:
 	var font := get_theme_font("font")
 	var fs := maxi(12, get_theme_font_size("font_size") - 6)
 	var sfs := maxi(10, fs - 3)
-	text = _fit(font, text, fs, area.size.x - 20)
+	var inset := 18.0 if not AppPhone.is_phone() else 15.0   # (room for a compound's bracket)
+	text = _fit(font, text, fs, area.size.x - inset - 2.0)
 	var mid := area.position.y + (area.size.y + font.get_ascent(fs) - font.get_descent(fs)) / 2.0
 	var y := mid if sub.is_empty() else mid - font.get_height(sfs) * 0.5
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	draw_string(font, Vector2(area.end.x - 18 - w, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+	draw_string(font, Vector2(area.end.x - inset - w, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 	if not sub.is_empty():
-		sub = _fit(font, sub, sfs, area.size.x - 20)
+		sub = _fit(font, sub, sfs, area.size.x - inset - 2.0)
 		var sw := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs).x
 		var scol := LogUI.REC if sub == "not counted" else Color(LogUI.MUTED, 0.9)
-		draw_string(font, Vector2(area.end.x - 18 - sw, y + font.get_height(sfs) + 1), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs, scol)
+		draw_string(font, Vector2(area.end.x - inset - sw, y + font.get_height(sfs) + 1), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs, scol)
 
 
 func _fit(font: Font, text: String, fs: int, room: float) -> String:
@@ -337,8 +389,18 @@ func _draw() -> void:
 	if get_line_count() > 0:
 		y0 = float(get_rect_at_line_column(get_first_visible_line(), 0).position.y)
 	var y := y0 + h - 4.0
+	var rule := Color(0.62, 0.45, 0.30, 0.25)
+	if workout_tools and wrap_mode != TextEdit.LINE_WRAPPING_NONE and get_line_count() > 0:
+		# Wrapped workout pages (phone): one rule under each whole line, so the wrapped end of a long
+		# line reads as part of it, not as a line of its own.
+		var line := get_first_visible_line()
+		while line < get_line_count() and y < size.y:
+			y += h * get_line_wrap_count(line)
+			draw_line(Vector2(x, y), Vector2(size.x - 12, y), rule, 1.0)
+			y += h
+			line += 1
 	while y < size.y:
-		draw_line(Vector2(x, y), Vector2(size.x - 12, y), Color(0.62, 0.45, 0.30, 0.25), 1.0)
+		draw_line(Vector2(x, y), Vector2(size.x - 12, y), rule, 1.0)
 		y += h
 	if not workout_tools or get_line_count() == 0:
 		return
