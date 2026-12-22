@@ -222,6 +222,13 @@ static func spacer() -> Control:
 	return c
 
 
+## Takes the spare height in a VBox.
+static func spacer_v() -> Control:
+	var c := Control.new()
+	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return c
+
+
 static func margin(child: Control, l: int, t: int, r: int, b: int) -> MarginContainer:
 	var m := MarginContainer.new()
 	m.add_theme_constant_override("margin_left", l)

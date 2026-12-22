@@ -1575,12 +1575,13 @@ func close_overlay() -> void:
 		editor.grab_focus.call_deferred()
 
 
-## A new PROGRAM (book = {}) or a book's settings. Training and Notes are one each - only
-## programs are created and deleted (another person = another library: SWITCH LIBRARY).
+## A new PROGRAM (book = {}) or EDIT BOOK (title, colour, note). Training and Notes are one each -
+## only programs are created and deleted (another person = another library: SWITCH LIBRARY).
+## No DELETE or SEND here: those live on the shelf card, its right-click menu and the Delete key.
 func book_dialog(book: Dictionary) -> void:
 	var editing := not book.is_empty()
 	var v := _overlay(540)
-	v.add_child(LogUI.px("BOOK SETTINGS" if editing else "NEW PROGRAM", 16))
+	v.add_child(LogUI.px("EDIT BOOK" if editing else "NEW PROGRAM", 16))
 	v.add_child(LogUI.px("TITLE", 8, LogUI.MUTED))
 	var title := LogUI.line_edit(str(book.get("title", "")))
 	title.placeholder_text = "e.g. Upper/Lower split"
@@ -1589,7 +1590,7 @@ func book_dialog(book: Dictionary) -> void:
 	title.grab_focus.call_deferred()
 	var kind := [str(book.get("kind", "routines"))]
 	var colour := [int(book.get("colour", (store.books.size() - 1) % LogUI.BOOK_COLOURS.size()))]
-	var what := LogUI.label({"journal": "Your workouts - one page per day.", "routines": "A program: its routines are pages (e.g. Upper Body, Lower Body). TODAY in Training can start from any of them. They never count as training themselves.", "notes": "Anything that isn't a workout. Ctrl+J opens its quick page."}.get(kind[0], ""), 14, LogUI.MUTED)
+	var what := LogUI.label({"journal": "Your workouts - one page per day.", "routines": "A program: its routines are pages (e.g. Upper Body, Lower Body). TODAY in Training can start from any of them. They never count as training themselves.", "notes": "Anything that isn't a workout." + LogUI.keys(" Ctrl+J opens its quick page.")}.get(kind[0], ""), 14, LogUI.MUTED)
 	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(what)
 	if book.get("id", "") != LogStore.SCRAPS_ID:
@@ -1614,15 +1615,6 @@ func book_dialog(book: Dictionary) -> void:
 	note.placeholder_text = "optional - e.g. Jan-Mar strength block"
 	v.add_child(note)
 	var row := LogUI.hbox(10)
-	if editing:
-		var ex := LogUI.button("EXPORT .LOGBOOK")
-		ex.tooltip_text = "One file with every page and its history - to back up or move to another PC"
-		ex.pressed.connect(func(): close_overlay(); export_pack_dialog(book))
-		row.add_child(ex)
-	if editing and str(book.kind) == "routines":
-		var del := LogUI.button("DELETE", "danger")
-		del.pressed.connect(func(): close_overlay(); delete_book_dialog(book))
-		row.add_child(del)
 	row.add_child(LogUI.spacer())
 	var cancel := LogUI.button("CANCEL")
 	cancel.pressed.connect(close_overlay)
@@ -2076,16 +2068,87 @@ func _rest_show() -> void:
 		label.text = name.to_upper() if rest_fresh and not name.is_empty() else ""
 
 
-func export_pack_dialog(book: Dictionary) -> void:
-	var name := LogStore.safe_name(str(book.title)) + ".logbook"
-	_file_dialog("Export " + str(book.title), name, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, func(path: String):
-		if not path.to_lower().ends_with(".logbook"):
-			path += ".logbook"
-		export_pack(book, path))
+# ------------------------------------------------------------------ SEND / IMPORT
+
+## Tests point SEND here so they never write to the real Documents/TrainLog Exports.
+static var send_dir_override := ""
+
+
+## Where SEND puts its file: Documents/TrainLog Exports on a PC; Download on a phone (where Quick
+## Share, email and the Files app look).
+static func send_dir() -> String:
+	if not send_dir_override.is_empty():
+		return send_dir_override
+	if AppPhone.is_android():
+		return "/storage/emulated/0/Download"
+	return OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join("TrainLog Exports")
+
+
+## SEND: the book packed into one .logbook file (every page and its history), named after the book.
+## A second SEND of the same book replaces the old file. A PC opens the folder; a phone says where
+## it went. Returns the file's path ("" if it couldn't be written).
+func send_book(book: Dictionary) -> String:
+	if book.is_empty():
+		return ""
+	save_now()
+	var dir := send_dir()
+	DirAccess.make_dir_recursive_absolute(dir)
+	var path := dir.path_join(LogStore.safe_name(str(book.title)) + ".logbook")
+	var tmp := path + ".part"   # the old file is only replaced once the new one is complete
+	var ok := store.export_book(book, tmp)
+	if ok:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+		ok = DirAccess.rename_absolute(tmp, path) == OK
+	elif FileAccess.file_exists(tmp):
+		DirAccess.remove_absolute(tmp)
+	if not ok:
+		flash("Couldn't write " + AppPhone.show_path(path))
+		return ""
+	if AppPhone.is_phone():
+		flash("Saved to Download: " + path.get_file() if AppPhone.is_android() else "Saved " + AppPhone.show_path(path))
+	else:
+		flash("Sent %s to %s" % [str(book.title), AppPhone.show_path(path)])
+		if send_dir_override.is_empty() and DisplayServer.get_name() != "headless":
+			OS.shell_open(dir)
+	return path
+
+
+## SEND on a phone's shelf (no card to say which book): pick the book.
+func send_dialog() -> void:
+	var v := _overlay(480)
+	v.name = "SendDialog"
+	v.add_child(LogUI.px("SEND A BOOK", 16))
+	var hint := LogUI.label("Packs the book into one .logbook file in %s - share it from there, then IMPORT it on the other device." % ("Download" if AppPhone.is_phone() else AppPhone.show_path(send_dir())), 14, LogUI.MUTED)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(hint)
+	for b in store.books:
+		var book: Dictionary = b
+		var btn := LogUI.button(str(b.title).to_upper(), "paper")
+		btn.name = "Send_" + str(b.title)
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.pressed.connect(func():
+			close_overlay()
+			send_book(book))
+		v.add_child(btn)
+	var row := LogUI.hbox(10)
+	row.add_child(LogUI.spacer())
+	var cancel := LogUI.button("CANCEL")
+	cancel.pressed.connect(close_overlay)
+	row.add_child(cancel)
+	v.add_child(row)
+
+
+## IMPORT starts in Downloads when there is one (Quick Share, browsers and email put files there).
+static func import_start_dir() -> String:
+	if AppPhone.is_android() and DirAccess.dir_exists_absolute("/storage/emulated/0/Download"):
+		return "/storage/emulated/0/Download"
+	var dl := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	return dl if not dl.is_empty() and DirAccess.dir_exists_absolute(dl) else OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 
 
 func import_pack_dialog() -> void:
-	_file_dialog("Import a TrainLog book (merges into yours)", "", DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, import_pack)
+	_file_dialog("Import a TrainLog book (merges into yours)", "", DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, import_pack, "*.logbook ; TrainLog book", import_start_dir())
 
 
 func export_pack(book: Dictionary, path: String) -> bool:
@@ -2104,8 +2167,8 @@ func import_pack(path: String) -> Dictionary:
 	return r
 
 
-func _file_dialog(title: String, file_name: String, mode: int, done: Callable, filter := "*.logbook ; TrainLog book") -> void:
-	var start := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+func _file_dialog(title: String, file_name: String, mode: int, done: Callable, filter := "*.logbook ; TrainLog book", start_dir := "") -> void:
+	var start := start_dir if not start_dir.is_empty() else OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 	if DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE) and not AppPhone.is_android():   # (Android's picker hands back content:// links, not files)
 		DisplayServer.file_dialog_show(title, start, file_name, false, mode, PackedStringArray([filter]) if not filter.is_empty() else PackedStringArray(),
 			func(ok: bool, paths: PackedStringArray, _filter: int):
