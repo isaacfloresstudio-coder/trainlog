@@ -13,7 +13,7 @@ extends RefCounted
 ##      phone -> POST /pair/finish {device_id, proof = HMAC(code, phone_nonce|pc_nonce|sha256(public_key))}
 ##      PC    <- {secret_enc = RSA(public_key, pair_secret) base64, proof = HMAC(code, "pc"|pc_nonce|phone_nonce|sha256(public_key))}
 ##    5 wrong codes and the PC makes a new code.
-##  - Every later request: X-Sync-Device, X-Sync-Ts, X-Sync-Auth = HMAC(secret, method|target|body_sha256|ts);
+##  - Every later request: X-Sync-Device, X-Sync-Ts, X-Sync-Nonce, X-Sync-Auth = HMAC(secret, method|target|body_sha256|ts|nonce);
 ##    every response: X-Sync-Auth = HMAC(secret, "resp"|status|request_auth|body_sha256).
 ##  - Discovery: UDP broadcast "SUITE-SYNC?<app>" to port 47810; the host answers
 ##    "SUITE-SYNC!<app>|<name>|<tcp port>|<library_id>" (Responder / Probe below).
@@ -209,8 +209,13 @@ static func proof(code_text: String, msg: String) -> String:
 	return hmac_hex(code_text.to_utf8_buffer(), msg)
 
 
-static func request_auth(secret_hex: String, method: String, target: String, body_sha: String, ts: String) -> String:
-	return hmac_hex(secret_hex.hex_decode(), "%s|%s|%s|%s" % [method, target, body_sha, ts])
+## nonce (X-Sync-Nonce, may be empty) makes two identical requests in the same second differ,
+## so the host can refuse replays.
+static func request_auth(secret_hex: String, method: String, target: String, body_sha: String, ts: String, nonce: String = "") -> String:
+	var msg := "%s|%s|%s|%s" % [method, target, body_sha, ts]
+	if not nonce.is_empty():
+		msg += "|" + nonce
+	return hmac_hex(secret_hex.hex_decode(), msg)
 
 
 static func response_auth(secret_hex: String, status: int, req_auth: String, body_sha: String) -> String:
