@@ -91,6 +91,7 @@ func _manifest(root: String) -> void:
 	_write(root.path_join("Notes/a.md.tmp"), "x")
 	_write(root.path_join("Notes/a.md.bak"), "x")
 	_write(root.path_join("Notes/a.md.sync-tmp"), "x")
+	_write(root.path_join("Notes/a.sync-tmp.md"), "x")
 	_write(root.path_join("Notes/desktop.ini"), "x")
 	_write(root.path_join("Notes/Thumbs.db"), "x")
 	_write(root.path_join("Notes/b c.md"), "keep")
@@ -122,7 +123,10 @@ func _manifest(root: String) -> void:
 	check(str(m4["Notes/b c.md"].sha256) == "changed!".sha256_text(), "changed file re-hashed")
 	# atomic write + delete to .backups/sync-deleted
 	check(SyncManifest.write_bytes_atomic(root.path_join("Notes/b c.md"), "v2".to_utf8_buffer()) and FileAccess.get_file_as_string(root.path_join("Notes/b c.md")) == "v2"
-		and not FileAccess.file_exists(root.path_join("Notes/b c.md.sync-tmp")), "atomic replace")
+		and not FileAccess.file_exists(root.path_join("Notes/b c.sync-tmp.md")), "atomic replace")
+	check(SyncManifest.scratch_for("x/Notes/a.md") == "x/Notes/a.sync-tmp.md" and SyncManifest.scratch_for("x/v1.2/take.wav", "sync-bak") == "x/v1.2/take.sync-bak.wav"
+		and SyncManifest.scratch_for("x/v1.2/README") == "x/v1.2/README.sync-tmp", "scratch names keep the extension")
+	check(SyncManifest.is_scratch_name("a.md.sync-tmp") and SyncManifest.is_scratch_name("a.sync-tmp.md") and not SyncManifest.is_scratch_name("a.md"), "scratch names recognised")
 	check(SyncManifest.move_to_deleted(root, "Notes/b c.md"), "move_to_deleted")
 	var dest := root.path_join(".backups/sync-deleted %s/Notes/b c.md" % Time.get_date_string_from_system())
 	check(FileAccess.file_exists(dest) and not FileAccess.file_exists(root.path_join("Notes/b c.md")), "deleted file kept in .backups/sync-deleted")
