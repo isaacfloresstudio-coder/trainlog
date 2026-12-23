@@ -231,6 +231,23 @@ func _run() -> void:
 	check(r.ok and r.conflicts == 0, "the next sync resumes: %s" % [r])
 	_same_libraries("after the resumed sync")
 
+	# ---- a file the phone wrote but then can't see (Android scoped storage): stop, never delete it on the PC
+	pc = _store(pc_root)
+	notes = pc.find_book(LogStore.SCRAPS_ID)
+	var lost := pc.create_page(notes, "Lost write")
+	lost.body = "keep me\n"
+	pc.save_page(notes, lost)
+	var lost_base := LogStore.read_text(phone_root.path_join(".sync/base-%s.json" % peer))
+	client.after_download_for_test = func(path: String): DirAccess.remove_absolute(path)
+	r = await client.sync("127.0.0.1", host.port, peer)
+	client.after_download_for_test = Callable()
+	check(not r.ok and r.error == "local_write_lost" and r.message.contains("Nothing was deleted"), "a lost local write stops the sync: %s" % [r])
+	check(_count_files(pc_root, "Lost write") > 0, "a lost local write keeps the PC file")
+	check(LogStore.read_text(phone_root.path_join(".sync/base-%s.json" % peer)) == lost_base, "a lost local write commits nothing")
+	r = await client.sync("127.0.0.1", host.port, peer)
+	check(r.ok, "the next sync recovers: %s" % [r])
+	_same_libraries("after the lost-write recovery")
+
 	# ---- bad auth
 	var forged := SyncPairing.new(tmp.path_join("forged/sync_pairs.json"), tmp.path_join("phone_user/sync_device.json"), "Phone")
 	var fp := phone_pairing.get_pair(peer).duplicate()
@@ -405,7 +422,7 @@ func _count_files(dir: String, suffix: String) -> int:
 		return 0
 	d.include_hidden = true
 	for f in d.get_files():
-		if f.ends_with(suffix):
+		if f.contains(suffix):   # old "a.md.sync-tmp" and new "a.sync-tmp.md"
 			n += 1
 	for sub in d.get_directories():
 		n += _count_files(dir.path_join(sub), suffix)
