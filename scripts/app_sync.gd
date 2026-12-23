@@ -206,6 +206,7 @@ static func local_addresses() -> Array:
 			continue
 		if s.begins_with("192.168.") or s.begins_with("10.") or (s.begins_with("172.") and int(s.get_slice(".", 1)) >= 16 and int(s.get_slice(".", 1)) <= 31):
 			out.append(s)
+	out.sort_custom(func(x, y): return (0 if x.begins_with("192.168.") else 1) < (0 if y.begins_with("192.168.") else 1))   # (home Wi-Fi first)
 	return out
 
 
@@ -506,7 +507,7 @@ func code_dialog(h: Dictionary) -> void:
 	var v := app._overlay(480)
 	v.name = "SyncCodeDialog"
 	v.add_child(LogUI.px("TYPE THE CODE", 16))
-	v.add_child(_wrap("The 6-digit code %s shows in SETTINGS > SYNC WITH PHONE." % ("\"%s\"" % h.name if str(h.name) != str(h.ip) else "the PC"), 15))
+	v.add_child(_wrap("The 6-digit code on %s, in SETTINGS > SYNC WITH PHONE." % (str(h.name) if str(h.name) != str(h.ip) else "your PC"), 15))
 	var code := LogUI.line_edit("", 24)
 	code.name = "SyncCodeEdit"
 	code.placeholder_text = "123456"
@@ -628,19 +629,9 @@ func run_sync(first_mode: String) -> Dictionary:
 	busy = true
 	app.save_now()
 	app.store.save_state()
-	var pc := str(peers()[0].get("name", "PC")) if not peers().is_empty() else "PC"
-	var v := app._overlay(440)
-	v.name = "SyncProgress"
-	app.overlay.set_meta("sticky", true)   # (a stray tap doesn't hide a running sync)
-	v.add_child(LogUI.px("SYNCING WITH %s" % pc.to_upper(), 16))
-	var line := _wrap("Looking for %s on this Wi-Fi..." % pc, 15)
-	line.name = "SyncProgressLine"
-	v.add_child(line)
-	var bar := ProgressBar.new()
-	bar.name = "SyncProgressBar"
-	bar.show_percentage = false
-	bar.custom_minimum_size.y = 10
-	v.add_child(bar)
+	var parts := progress_overlay()
+	var line: Label = parts[0]
+	var bar: ProgressBar = parts[1]
 	var on_progress := func(done: int, total: int, _path: String):
 		if is_instance_valid(line):
 			line.text = "Copying %d of %d..." % [mini(done + 1, total), total] if done < total else "Finishing..."
@@ -663,6 +654,26 @@ func run_sync(first_mode: String) -> Dictionary:
 	else:
 		result_dialog(r)
 	return r
+
+
+## "SYNCING WITH PC" with a progress line and bar: [line, bar].
+func progress_overlay() -> Array:
+	var pc := str(peers()[0].get("name", "PC")) if not peers().is_empty() else "PC"
+	var v := app._overlay(440)
+	v.name = "SyncProgress"
+	app.overlay.set_meta("sticky", true)   # (a stray tap doesn't hide a running sync)
+	v.add_child(LogUI.px("SYNCING WITH %s" % pc.to_upper(), 16))
+	var line := _wrap("Looking for %s on this Wi-Fi..." % pc, 15)
+	line.name = "SyncProgressLine"
+	v.add_child(line)
+	var bar := ProgressBar.new()
+	bar.name = "SyncProgressBar"
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = 10
+	bar.add_theme_stylebox_override("background", LogUI.box(LogUI.PAPER_HI, LogUI.INK, 2))
+	bar.add_theme_stylebox_override("fill", LogUI.box(LogUI.GOLD, LogUI.INK, 2))
+	v.add_child(bar)
+	return [line, bar]
 
 
 ## A sync that needs reading: conflicts (with the copies to open) or an error in plain words.

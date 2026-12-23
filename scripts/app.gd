@@ -1530,7 +1530,7 @@ func about_section(v: VBoxContainer) -> void:
 	v.add_child(rule)
 	v.add_child(LogUI.px("ABOUT", 8, LogUI.MUTED))
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
-	var about := LogUI.label("%s%s  ·  © 2026 Isaac Flores  ·  free and open source (MIT licence). No accounts and no tracking; the only internet use is the optional update check below." % ["TrainLog", (" " + version) if not version.is_empty() else ""], 14, LogUI.TEXT)
+	var about := LogUI.label("%s%s  ·  © 2026 Isaac Flores  ·  free and open source (MIT licence). No accounts and no tracking; the only internet use is the optional update check below (SYNC WITH PHONE stays on your own Wi-Fi)." % ["TrainLog", (" " + version) if not version.is_empty() else ""], 14, LogUI.TEXT)
 	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(about)
 	if not OS.has_feature("mobile"):   # (updates are Windows downloads)

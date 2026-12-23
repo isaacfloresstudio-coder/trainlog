@@ -152,23 +152,33 @@ Training and Notes can be renamed and recoloured but not deleted. Libraries from
 
 The card, sidebar, Ctrl+K find, history (Ctrl+H), focus (F11) and display size (Ctrl+= / Ctrl+- / Ctrl+0) work as in InkWell.
 
+## Sync with your phone (Wi-Fi)
+Keeps the library on the PC and the one on your phone the same, over your own Wi-Fi: no cloud, no account, no other app.
+- **Pair once.** On the PC: **SETTINGS > SYNC WITH PHONE > PAIR A PHONE** shows a 6-digit code (and this PC's address). On the phone: tap **SYNC** on the shelf; it lists the PCs running TrainLog on the Wi-Fi (or type the PC's address), tap yours and type the code. The first time, Windows may ask to allow TrainLog on private networks: allow it.
+- **First sync** asks once which library to keep: **USE THE PC'S LIBRARY ON THIS PHONE** (suggested for a new phone), **USE THIS PHONE'S LIBRARY ON THE PC**, or **COMBINE BOTH**. Whatever is replaced is copied to `.backups/before-first-sync <time>` first (COMBINE BOTH backs up both).
+- **After that, one tap:** SYNC copies what changed, both ways, and says `SYNCED: 3 up, 5 down`. The PC only needs TrainLog open (with **Keep sync on while TrainLog is open**, on by default once a phone is paired); a page open on the PC reloads by itself, and its unsaved edits are saved first.
+- **Changed on both:** the same training day is merged line by line. Anything else edited on both is kept twice: the copy is a page named `<page> (conflict PC <date>)`, labelled *PC's version* in the lists and the calendar, with **KEEP THIS ONE** / **DELETE THIS ONE** on it. A copy of a training day isn't counted in stats while the original is there.
+- Deleted pages travel too (the other side keeps them in `.backups/sync-deleted <date>`). **FORGET** (in SETTINGS on either side) unpairs. The shelf footer shows `phone synced 2 min ago` (PC) / `last synced ...` (phone).
+
 ## Settings
 - Writing font and text size.
 - Display size.
 - **UNITS** (kg / lb): how load changes are shown.
 - **REST TIMER:** start after each set, or only on click.
 - **DEFAULT REST** for new exercises.
+- **SYNC WITH PHONE** (PC) / **SYNC WITH PC** (phone): pairing, paired devices with FORGET, keep sync on.
 
 ## Build / test
 - Exe: `build_exe.bat` (double-click) → `build\windows\TrainLog.exe`.
 - Tests: `bash tools/run_tests.sh <godot.exe>` (each test gets its own APPDATA; never touches `Documents\Logbook`).
 - Third-party notices: `godot --headless --path . -s res://tools/make_notices.gd` rewrites `THIRD_PARTY_NOTICES.txt` from the running Godot (its engine libraries) plus the bundled fonts. Run it after updating Godot or adding a font or data file.
-- Screenshots: `godot --path . -- --log-root=<dir> --screen=shelf|book|page|journal|newworkout|settings --ui-scale=2 --size=1280x760 --shot=<png>`. Sample library: `godot --headless --path . -s res://tools/make_demo.gd -- <dir>`.
+- Sync screens: `godot --path . -s res://tools/sync_shots.gd -- --which=pc|phone --out=<dir> [--phone] --ui-scale=1 --size=1280x800` (run with APPDATA pointed at a temp folder; sync stays on 127.0.0.1). Test: `tests/sync_ui_smoke_test.gd` (a PC and a phone TrainLog in one process, real taps).
+- Screenshots: `godot --path . -- --log-root=<dir> --screen=shelf|book|page|journal|newworkout|settings|settings-sync --ui-scale=2 --size=1280x760 --shot=<png>` (add `--sync-local --sync-user=<temp dir>` so a screenshot never listens on the network or reads your pairs). Sample library: `godot --headless --path . -s res://tools/make_demo.gd -- <dir>`.
 
 The rings exercises come from PocketLog's exercise catalog (copied, read-only). TrainLog stores workouts locally.
 
 ## Privacy
-TrainLog has no accounts and no network code: your workouts stay in plain text files in the library folder you choose.
+TrainLog has no accounts and no cloud: your workouts stay in plain text files in the library folder you choose. The only network use is the optional update check and, if you pair a phone, the sync between your own PC and phone on your local Wi-Fi (every request signed with a key made at pairing).
 
 ## Licence
 TrainLog is free and open source under the [MIT licence](LICENSE.txt), copyright (c) 2026 Isaac Flores. It is built with the [Godot Engine](https://godotengine.org) (MIT) and bundles the Press Start 2P, Atkinson Hyperlegible, Lora and Courier Prime fonts (SIL Open Font License). Every third-party licence is listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), and in the app under **Settings > ABOUT > LICENSES**.

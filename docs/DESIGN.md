@@ -34,6 +34,15 @@ Mockup: `docs/mockup/Logbook Mockup.html` (frames A to D). Screenshot: `docs/moc
   - **Build:** `build_apk.bat` (or `tools\build.bat apk|all [install]`) -> `build/android/TrainLog.apk`, debug-signed, arm64.
   - **Key bar:** TAB (finish a name / fill last time), `x` `,` `s` `@` `kg` `%` `f` `"`, LAST TIME (a sheet under the page, closed by default) and the rest timer (- / REST / +; starts after each set by default on the phone).
   - Exercise stats scroll as one column (list, then charts); Progress puts the body map above the tables, which drop their note column (a tendon caution tints the name).
+- **Wi-Fi sync with the phone** (Dec 22, branch feature/sync-ui; spec and engine notes in `docs/SYNC.md`):
+  - **PC:** SETTINGS > SYNC WITH PHONE: this PC's name, PAIR A PHONE (6-digit code + this PC's LAN address while pairing; pairing ends when Settings closes), paired phones with FORGET, *Keep sync on while TrainLog is open* (a device choice in `user://sync_prefs.json`, on unless turned off, so on after the first pairing), and the Windows private-network note. The `SyncHost` listens while a phone is paired and that is on, or while pairing. The shelf footer says `phone synced 2 min ago` (nothing if never paired).
+  - **Phone:** SYNC on the shelf top bar (44 px, never folded into MORE) and `last synced ...` in the footer. Not paired: a pairing screen (UDP discovery list + typed address), the code, then the first-sync choice (three modes, suggested one marked). Paired: one tap, a progress line, then `SYNCED: 3 up, 5 down` as a toast, or a notice with OPEN buttons for conflict copies, or the error in plain words with TRY AGAIN. SETTINGS > SYNC WITH PC: the PC with FORGET, SYNC NOW.
+  - **Reload after a sync** (`LogApp.reload_from_disk`): a fresh `LogStore` + `LogIndex`; the open page reopens if it changed, other screens rebuild (after an open dialog closes). The PC reloads on `synced`, or 2 s after the last file if a sync was cut off; an incoming `state.json` is taken at once so a later save can't write old settings back.
+  - **Unsaved edits (3.5), the safe choice:** the PC saves the open page before answering any signed request (`SyncHost.request_started`), so the phone always sees the edits and its upload is refused with 409 (`X-If-Sha256`) if the page changed meanwhile - the next round merges it or makes a conflict copy. If a new version still lands on a page with unsaved edits, the edits stay on the page and the incoming text becomes a conflict copy (`LogSync._keep_edits`). Nothing is overwritten either way.
+  - **Conflict copies** are pages: labelled *<peer>'s version* in the shelf card, book list, sidebar, the Training list and the calendar's day preview (each version's OPEN opens itself); a banner on the copy offers KEEP THIS ONE (its text goes into the original, whose old text stays in history) / DELETE THIS ONE (to `.trash`). `LogIndex` keeps a training-day copy out of stats while its original exists (`_copies`), so sets aren't counted twice.
+  - **Device-only state:** the engine's list is kept as is (`last_book`, `last_page`, `recent`, `carets`, `window`, `settings.ui_scale/font/size/sidebar/check_updates/rest_auto`). Everything else in `state.json` is the person's (units, bodyweight, style, rest per exercise, profiles, library name) and syncs. The only new device choice, *keep sync on*, lives in `user://`, not in the library.
+  - **Android:** `permissions/internet=true` (the phone sends a broadcast and gets a unicast answer: no multicast lock or Wi-Fi permissions).
+  - **Tests:** `tests/sync_ui_smoke_test.gd` (PC + phone apps in two SubViewports on 127.0.0.1, real taps); screenshots via `tools/sync_shots.gd`.
 - **Next:** phase 5 (optional PocketLog pack), not started.
 - **Implementation notes:**
   - The training-log kind keeps InkWell's id `journal` (calendar and date pages); `LogStore.KIND_LABELS` shows TRAINING / ROUTINES / NOTES.
@@ -149,7 +158,7 @@ The parser is forgiving: anything it can't read is just a note.
 - Same app and same files, exported to Android.
 - **Layout:** single column; the sidebar is a drawer; the LAST TIME panel is a bottom sheet you tap open from the line.
 - **Quick-key bar above the keyboard:** `x`, `,`, `s`, `@`, `kg`, `f`, `Tab`, `Same as last`, plus the rest timer.
-- **Files:** the library lives in `Documents/Logbook`, which is visible in the Files app. Copying between PC and phone uses an exported `.logbook` pack, like InkWell's `.inkbook`; there's no cloud.
+- **Files:** the library lives in `Documents/Logbook`, which is visible in the Files app. PC and phone stay the same with **SYNC** over Wi-Fi (see Status and `docs/SYNC.md`); `.logbook` packs (SEND / IMPORT) are for backups and sharing; there's no cloud.
 
 ## 7. Storage
 - `Documents/Logbook/<Book>/<page>.md`, with front matter `date`, `routine` and `updated`. The body is the text exactly as written. Parsing is always recomputed and never stored, so editing the text is the only truth.
