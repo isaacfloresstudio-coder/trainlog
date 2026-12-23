@@ -119,6 +119,9 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		col.add_child(head_box)
 	else:
 		head_box.free()
+	var cf := LogStore.conflict_of(str(app.page.get("file", "")))
+	if not cf.is_empty() and not weekly:
+		col.add_child(_conflict_bar(app, book, cf))
 
 	var editor := LogWorkoutEdit.new(app.index)
 	editor.name = "Editor"
@@ -252,6 +255,43 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 ## Phone: the keys a workout line needs (the phone keyboard hides x , @ behind a symbols page),
 ## Tab (finish the name / fill last time's numbers), LAST TIME, and on training days the rest timer.
 ## Sits just above the on-screen keyboard. Its buttons never take focus, so the keyboard stays up.
+## A sync conflict copy: whose version this is, and the two ways out (keep this one / delete it).
+static func _conflict_bar(app: LogApp, book: Dictionary, cf: Dictionary) -> Control:
+	var phone := AppPhone.is_phone()
+	var has_other: bool = book.pages.any(func(e): return str(e.file) == str(cf.original))
+	var bar := PanelContainer.new()
+	bar.name = "ConflictBar"
+	bar.add_theme_stylebox_override("panel", LogUI.pad_box(LogUI.GOLD_LIGHT, LogUI.PLUM, 10 if not phone else 8, 8))
+	var v := LogUI.vbox(8)
+	bar.add_child(v)
+	var other := str(cf.original).get_basename()
+	if str(book.kind) == "journal":
+		other = LogJournal.short_date(other)
+	var text := "%s's version, kept by the sync on %s because this page changed on both. The other version is \"%s\": keep the one you want." \
+		% [str(cf.peer), LogJournal.short_date(str(cf.date)), other]
+	if not has_other:
+		text = "%s's version, kept by the sync on %s. The other version was deleted - keep this one to make it the page again." % [str(cf.peer), LogJournal.short_date(str(cf.date))]
+	var l := LogUI.label(text, 14 if not phone else 13, LogUI.INK)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 120
+	v.add_child(l)
+	var row := LogUI.hbox(8)
+	var keep := LogUI.button("KEEP THIS ONE", "gold")
+	keep.name = "ConflictKeep"
+	keep.tooltip_text = "Puts this text into \"%s\" (its old text stays in that page's history) and removes this copy" % other if has_other else "Makes this the page"
+	keep.pressed.connect(func(): app.resolve_conflict(true))
+	row.add_child(keep)
+	if has_other:
+		var del := LogUI.button("DELETE THIS ONE", "red")
+		del.name = "ConflictDelete"
+		del.tooltip_text = "Moves this copy to .trash; \"%s\" stays as it is" % other
+		del.pressed.connect(func(): app.resolve_conflict(false))
+		row.add_child(del)
+	row.add_child(LogUI.spacer())
+	v.add_child(row)
+	return LogUI.margin(bar, 14 if not phone else 8, 6, 14 if not phone else 8, 4)
+
+
 static func _key_bar(app: LogApp, training: bool) -> Control:
 	var bar := PanelContainer.new()
 	bar.name = "KeyBar"

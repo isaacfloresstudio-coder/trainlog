@@ -553,7 +553,22 @@ func touch_recent(book_id: String, page_id: String) -> void:
 	save_state()
 
 
-## Summary for lists: title, first line, word count, status, updated.
+static var _conflict_re: RegEx
+
+
+## A sync conflict copy's file name ("Ideas (conflict PC 2026-12-22).md", "... 2026-12-22) 2.md"):
+## {original: "Ideas.md", peer: "PC", date: "2026-12-22"}; {} for any other file.
+static func conflict_of(file: String) -> Dictionary:
+	if _conflict_re == null:
+		_conflict_re = RegEx.create_from_string("^(.*) \\(conflict (.+) (\\d{4}-\\d{2}-\\d{2})\\)(?: \\d+)?(\\.[A-Za-z0-9]+)$")
+	var m := _conflict_re.search(file)
+	if m == null:
+		return {}
+	return {"original": m.get_string(1) + m.get_string(4), "peer": m.get_string(2), "date": m.get_string(3)}
+
+
+## Summary for lists: title, first line, word count, status, updated; "conflict" = the peer's name
+## when the page is a sync conflict copy ("" otherwise).
 func page_summary(book: Dictionary, entry: Dictionary) -> Dictionary:
 	var page := _parse_page(read_text(page_path(book, entry)))
 	var first := ""
@@ -568,7 +583,8 @@ func page_summary(book: Dictionary, entry: Dictionary) -> Dictionary:
 			tag = line.strip_edges().trim_prefix("[").get_slice("]", 0).strip_edges()
 			break
 	return {"id": entry.id, "tag": tag, "routine": str(page.get("routine", "")), "title": page.title if not str(page.title).is_empty() else str(entry.file).get_basename(),
-		"first": first, "words": word_count(page.body), "status": page.status, "updated": page.updated}
+		"first": first, "words": word_count(page.body), "status": page.status, "updated": page.updated,
+		"conflict": str(conflict_of(str(entry.file)).get("peer", ""))}
 
 
 static func word_count(text: String) -> int:

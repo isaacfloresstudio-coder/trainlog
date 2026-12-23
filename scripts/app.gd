@@ -10,7 +10,8 @@ extends Control
 ## Ctrl+J jot in Scratch, Ctrl+R LAST TIME panel, Alt+Up/Down rest time, Ctrl+, settings,
 ## Ctrl+H page history, Ctrl+Shift+F search every book, F11 focus mode, Esc back, Ctrl+S save now.
 ## Opening an .logbook file with TrainLog imports it.
-## Dev args (after --): --log-root=<dir>  --screen=shelf|book|book:<title>|page|newbook|jump|settings|focus  --shot=<png>
+## Dev args (after --): --log-root=<dir>  --screen=shelf|book|book:<title>|page|newbook|jump|settings|settings-sync|focus  --shot=<png>
+##   --sync-local (sync only on 127.0.0.1, any free port: screenshots)  --sync-user=<dir> (pair files there, not user://)
 
 const SAVE_DELAY := 0.4
 const SNAPSHOT_EVERY_MS := 10 * 60 * 1000
@@ -68,6 +69,8 @@ var saved_label: Label
 var ui_scale := 1.0
 var scale_forced := 0.0        # --ui-scale=<f> (screenshots/tests)
 var forced_size := BASE_SIZE   # --size=<w>x<h> logical window size with --ui-scale
+var sync: LogSync              # Wi-Fi sync with the phone / the PC (scripts/app_sync.gd)
+var _rebuild_pending := false  # a sync changed files while a dialog was open: rebuild once it closes
 
 
 func _ready() -> void:
@@ -111,6 +114,13 @@ func _ready() -> void:
 		elif a.begins_with("--size="):
 			var wh := a.trim_prefix("--size=").split("x")
 			forced_size = Vector2(wh[0].to_float(), wh[1].to_float())
+		elif a == "--sync-local":
+			LogSync.bind_override = "127.0.0.1"
+			LogSync.port_override = 0
+			LogSync.discovery_port_override = 48000 + randi() % 900
+			LogSync.discovery_targets = ["127.0.0.1"]
+		elif a.begins_with("--sync-user="):
+			LogSync.user_dir_override = a.trim_prefix("--sync-user=")
 	if AppPhone.is_phone():
 		LogUI.style_menus(theme)   # (again: --phone is only known now; menu rows get taller)
 	# Phone: Documents/Logbook needs "All files access"; ask once where the library should live.
@@ -125,6 +135,10 @@ func _ready() -> void:
 	store.load_all()
 	index = LogIndex.new(store)
 	sync_parse_settings()
+	sync = LogSync.new()
+	sync.name = "Sync"
+	add_child(sync)
+	sync.setup(self)
 	if AppPhone.is_phone():
 		show_last = false   # phone: LAST TIME is a sheet you open from the key bar
 	if root_override.is_empty() and shot.is_empty():
@@ -154,6 +168,12 @@ func _ready() -> void:
 		jump_dialog()
 	elif start == "settings":
 		settings_dialog()
+	elif start == "settings-sync":   # (screenshots: Settings scrolled to SYNC WITH PHONE)
+		settings_dialog()
+		var sec: Control = overlay.find_child("SyncSection", true, false)
+		get_tree().create_timer(0.2).timeout.connect(func():
+			if is_instance_valid(sec):
+				(overlay.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer).ensure_control_visible(sec))
 	elif start == "licenses":
 		licenses_dialog()
 	elif start == "welcome" or (str(setting("style")).is_empty() and root_override.is_empty() and shot.is_empty() and start.is_empty() and DisplayServer.get_name() != "headless"):
@@ -556,7 +576,7 @@ func open_history() -> void:
 
 
 ## A short message in the top bar area (bottom-right toast).
-func flash(text: String) -> void:
+func flash(text: String, seconds: float = 4.0) -> void:
 	var old := get_node_or_null("Flash")
 	if old != null:
 		old.free()   # one toast at a time (a new one replaces it, keeping the name)
@@ -569,7 +589,10 @@ func flash(text: String) -> void:
 	l.offset_bottom = -24
 	l.name = "Flash"
 	add_child(l)
-	get_tree().create_timer(4.0).timeout.connect(func(): if is_instance_valid(l): l.queue_free())
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if text.length() > 60 else TextServer.AUTOWRAP_OFF
+	if text.length() > 60:
+		l.custom_minimum_size.x = minf(520.0, get_viewport_rect().size.x - 48.0)
+	get_tree().create_timer(seconds).timeout.connect(func(): if is_instance_valid(l): l.queue_free())
 	print("FLASH ", text)
 
 
@@ -811,6 +834,111 @@ func save_now() -> void:
 	if saved_label != null and is_instance_valid(saved_label):
 		saved_label.text = "SAVED" if ok else "NOT SAVED - CHECK DISK"
 		saved_label.add_theme_color_override("font_color", LogUI.LEAF if ok else LogUI.REC)
+
+
+# ------------------------------------------------------------------ after a sync
+
+## The open page as a library-relative path ("Training/2026-12-18.md"), "" if no page is open.
+func open_page_rel() -> String:
+	if not screen in ["page", "history"] or page.is_empty() or store == null:
+		return ""
+	var book := current_book()
+	var e := store.page_entry(book, str(page.get("id", "")))
+	if e.is_empty():
+		return ""
+	return str(book.folder).get_file() + "/" + str(e.file)
+
+
+## A sync wrote `changed` (library-relative paths): books, settings and every cache come back from
+## disk. The open page reopens if it changed and has no unsaved edits (unsaved edits are saved
+## before the PC answers a sync, so this is the normal case); other screens are rebuilt - after
+## the open dialog closes, if there is one (rebuilding frees dialogs).
+func reload_from_disk(changed: Array) -> void:
+	var rel := open_page_rel()
+	store = LogStore.new(store.root)
+	store.load_all()
+	index = LogIndex.new(store)
+	sync_parse_settings()
+	if screen == "page" and not rel.is_empty() and not rel in changed and not store.page_entry(current_book(), str(page.id)).is_empty():
+		return   # (the page you're on didn't change: leave it, caret and all)
+	if screen == "history":
+		return
+	if overlay != null and is_instance_valid(overlay):
+		_rebuild_pending = true
+		return
+	_rebuild_after_sync()
+
+
+func _rebuild_after_sync() -> void:
+	if screen == "page" or screen == "history":
+		if store.page_entry(current_book(), str(page.get("id", ""))).is_empty():
+			dirty = false
+			page = {}
+			if current_book().is_empty():
+				show_shelf()
+			else:
+				open_book(book_id)
+		elif not dirty:
+			var pid := str(page.id)
+			_save_caret_then(func(): open_page(book_id, pid))
+		return
+	rebuild()
+
+
+## state.json arrived from the phone: take its settings now, so a later save can't write the old
+## ones back (this device's own keys - last page, window, display size - were kept by the sync).
+func reload_state_from_disk() -> void:
+	var s = JSON.parse_string(LogStore.read_text(store.root.path_join(".logbook/state.json")))
+	if s is Dictionary:
+		store.state = {"last_book": "", "last_page": "", "recent": []}.merged(s, true)
+		sync_parse_settings()
+		index.invalidate()
+
+
+## A sync conflict copy's banner. keep_copy: its text goes into the original page (the text it
+## replaces stays in that page's history); else the copy moves to .trash.
+func resolve_conflict(keep_copy: bool) -> void:
+	var book := current_book()
+	var cf := LogStore.conflict_of(str(page.get("file", "")))
+	if book.is_empty() or cf.is_empty():
+		return
+	save_now()
+	var copy_id := str(page.id)
+	var orig := {}
+	for e in book.pages:
+		if str(e.file) == str(cf.original):
+			orig = e
+	var mine := store.load_page(book, copy_id)
+	dirty = false
+	page = {}
+	editor = null
+	if keep_copy and orig.is_empty():
+		# the other version is gone: this copy simply becomes the page
+		var entry := store.page_entry(book, copy_id)
+		if DirAccess.rename_absolute(store.page_path(book, entry), str(book.folder).path_join(str(cf.original))) == OK:
+			entry.file = str(cf.original)
+			store.save_book(book)
+		index.invalidate()
+		open_page(book.id, copy_id)
+		flash("Kept this version")
+		return
+	if keep_copy:
+		var op := store.load_page(book, str(orig.id))
+		store.snapshot(book, str(orig.id))   # (the version you didn't keep: in its history)
+		op.body = mine.body
+		for k in ["planned", "routine"]:
+			if mine.has(k):
+				op[k] = mine[k]
+			else:
+				op.erase(k)
+		store.save_page(book, op)
+	store.trash_page(book, copy_id)
+	index.invalidate()
+	if orig.is_empty():
+		open_book(book.id)
+	else:
+		open_page(book.id, str(orig.id))
+	flash("Kept this version. The other one is in this page's history." if keep_copy else "Deleted that version. This one stays.")
 
 
 ## The file changed on disk (edited in Obsidian/Notepad) while TrainLog was in the background.
@@ -1106,6 +1234,7 @@ func open_library(path: String) -> void:
 	store.load_all()
 	index = LogIndex.new(store)
 	sync_parse_settings()
+	sync.library_changed()
 	if root_override.is_empty():
 		_remember_library(store.root)
 	shelf_book = ""
@@ -1383,6 +1512,7 @@ func settings_dialog() -> void:
 	open.pressed.connect(func(): OS.shell_open(store.root))
 	row.add_child(open)
 	v.add_child(row)
+	sync.settings_section(v)
 	about_section(v)
 	var done := LogUI.button("DONE", "gold")
 	done.name = "SettingsDone"
@@ -1547,7 +1677,8 @@ func _overlay(width: int) -> VBoxContainer:
 	# scrolled to its end, wheel events fall through to the scrim and used to close it.
 	scrim.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
-			close_overlay()
+			if not scrim.has_meta("sticky"):   # (a running sync's progress stays up)
+				close_overlay()
 		elif e is InputEventMouseButton:
 			scrim.accept_event())
 	add_child(scrim)
@@ -1602,8 +1733,17 @@ func list_height(reserved: float) -> float:
 
 func close_overlay() -> void:
 	if overlay != null and is_instance_valid(overlay):
+		if overlay.has_meta("on_close"):
+			(overlay.get_meta("on_close") as Callable).call()
 		overlay.queue_free()
 	overlay = null
+	if _rebuild_pending:
+		_rebuild_pending = false
+		(func():
+			if overlay == null:
+				_rebuild_after_sync()
+			else:
+				_rebuild_pending = true).call_deferred()
 	if editor != null and not AppPhone.is_phone():   # (a phone: no keyboard popping up after a dialog)
 		editor.grab_focus.call_deferred()
 

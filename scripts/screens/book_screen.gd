@@ -104,6 +104,9 @@ static func _row(app: LogApp, book: Dictionary, i: int) -> Control:
 	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
 	var t := LogUI.label(str(sum.title), 17, LogUI.HEADING)
+	if not str(sum.conflict).is_empty():   # a sync conflict copy
+		t.text += "  ·  %s's version" % str(sum.conflict)
+		t.add_theme_color_override("font_color", LogUI.PLUM)
 	t.clip_text = true
 	texts.add_child(t)
 	var first := LogUI.label(str(sum.first) if not str(sum.first).is_empty() else "empty", 14, LogUI.MUTED)

@@ -31,6 +31,9 @@ signal synced(peer_id: String, info: Dictionary)    # after a commit: {changed: 
 signal paired(peer_id: String, name: String)
 signal pairing_code_changed(code: String)
 signal request_done(method: String, target: String, status: int)
+## Before an authenticated request is handled (connected handlers run first, synchronously):
+## the app saves unsaved edits here, so the host never serves or overwrites a stale file.
+signal request_started(method: String, path: String)
 
 const DEFAULT_PORT := 47811
 const HEAD_MAX := 16384
@@ -357,6 +360,7 @@ func _handle(c: Conn, body_sha: String) -> void:
 		_seen_auth[claimed] = now + (SyncPairing.MAX_SKEW_S * 2 + 10) * 1000
 		c.secret = str(pair.secret)
 		c.auth = claimed
+		request_started.emit(c.method, c.path)
 	var info := pairing.library_info(root)
 	match route:
 		"GET /hello":

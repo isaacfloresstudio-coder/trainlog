@@ -8,6 +8,10 @@ extends RefCounted
 
 var store: LogStore
 var _pages := {}     # path -> {mtime, date, page_id, book_id, lines: [parsed]}
+## Sync conflict copies of a day that is still there ("2026-12-18 (conflict PC ...).md" next to
+## "2026-12-18.md"): shown in the calendar, but never counted in stats or history, so the day's
+## sets aren't counted twice while both versions are kept.
+var _copies := {}
 var _scanned_ms := -100000
 
 
@@ -18,6 +22,7 @@ func invalidate(page_id := "") -> void:
 	for p in _pages.keys():
 		if page_id.is_empty() or _pages[p].page_id == page_id:
 			_pages.erase(p)
+	_copies.clear()
 
 
 func _init(s: LogStore) -> void:
@@ -49,22 +54,33 @@ func _scan() -> void:
 	for b in store.books:
 		if str(b.kind) != "journal":
 			continue
+		var files := {}
+		for e in b.pages:
+			files[str(e.file)] = true
 		for e in b.pages:
 			var path := store.page_path(b, e)
-			seen[path] = true
+			var cf := LogStore.conflict_of(str(e.file))
+			var copy := not cf.is_empty() and files.has(str(cf.original))
+			var into := _copies if copy else _pages
+			seen[path] = "copy" if copy else "page"
 			var mt := FileAccess.get_modified_time(path)
-			if _pages.has(path) and int(_pages[path].mtime) == mt:
+			if into.has(path) and int(into[path].mtime) == mt:
 				continue
+			_pages.erase(path)
+			_copies.erase(path)
 			var page := store.load_page(b, str(e.id))
 			if page.is_empty():
 				continue
-			_pages[path] = {"mtime": mt, "date": page_date(page), "page_id": str(e.id), "book_id": str(b.id),
+			into[path] = {"mtime": mt, "date": page_date(page), "page_id": str(e.id), "book_id": str(b.id),
 				"book_title": str(b.title), "routine": str(page.get("routine", "")),
 				"lines": parse_body(str(page.body), planned_of(page)), "raw": parse_lines(str(page.body), planned_of(page)),
 				"notes": notes_of(str(page.body)), "bw": weighin_of(str(page.body), planned_of(page))}
 	for p in _pages.keys():
-		if not seen.has(p):
+		if seen.get(p, "") != "page":
 			_pages.erase(p)
+	for p in _copies.keys():
+		if seen.get(p, "") != "copy":
+			_copies.erase(p)
 
 
 ## The page's weigh-in ("Bodyweight 76.4kg"; the last one if there are several), 0 if none.
@@ -449,7 +465,7 @@ static func _csv(s: String) -> String:
 func day_summaries(book: Dictionary) -> Dictionary:
 	_scan()
 	var out := {}
-	for p in _pages.values():
+	for p in _pages.values() + _copies.values():
 		if p.book_id != str(book.id):
 			continue
 		var sets := 0
