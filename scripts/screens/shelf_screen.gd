@@ -24,6 +24,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		else:
 			app.send_book(app.store.find_book(app.shelf_selection())))
 	var settings := LogUI.button("SETTINGS", "dark")
+	settings.name = "ShelfSettings"
 	settings.tooltip_text = "Writing font, text size, display size, units, rest timer (Ctrl+,)"
 	settings.pressed.connect(app.settings_dialog)
 	var buttons: Array = [imp, send, settings]

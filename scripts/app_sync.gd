@@ -44,7 +44,7 @@ func setup(p_app: LogApp) -> void:
 	app = p_app
 	role = "client" if AppPhone.is_phone() else "host"
 	_user_dir = user_dir_override if not user_dir_override.is_empty() else "user://"
-	pairing = SyncPairing.new(_user_dir.path_join("sync_pairs.json"), _user_dir.path_join("sync_device.json"))
+	pairing = SyncPairing.new(_user_dir.path_join("sync_pairs.json"), _user_dir.path_join("sync_device.json"), "Phone" if role == "client" else "PC")
 	_reload_timer.one_shot = true
 	_reload_timer.timeout.connect(_reload_now)
 	add_child(_reload_timer)
@@ -108,6 +108,7 @@ func forget(peer_id: String) -> void:
 	if role == "host":
 		update_host()
 	refresh_section()
+	app._rebuild_pending = true   # (the shelf footer behind Settings)
 	app.flash("Forgotten. Pair again any time.")
 
 
@@ -283,6 +284,7 @@ func _on_paired(_peer: String, name: String) -> void:
 		set_keep_on(true)   # on after the first pairing
 	update_host()
 	refresh_section()
+	app._rebuild_pending = app.overlay != null   # (the shelf footer behind Settings)
 	app.flash("Paired with %s. Tap SYNC on the phone any time TrainLog is open here." % name, 6.0)
 
 
