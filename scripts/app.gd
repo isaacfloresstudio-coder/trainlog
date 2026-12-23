@@ -592,7 +592,12 @@ func flash(text: String, seconds: float = 4.0) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if text.length() > 60 else TextServer.AUTOWRAP_OFF
 	if text.length() > 60:
 		l.custom_minimum_size.x = minf(520.0, get_viewport_rect().size.x - 48.0)
-	get_tree().create_timer(seconds).timeout.connect(func(): if is_instance_valid(l): l.queue_free())
+	var t := Timer.new()   # (a child of the toast: a replaced toast takes its timer with it)
+	t.one_shot = true
+	t.wait_time = seconds
+	t.autostart = true
+	t.timeout.connect(l.queue_free)
+	l.add_child(t)
 	print("FLASH ", text)
 
 
