@@ -158,7 +158,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var want := app.journal_pick.get_slice("|", 1)
 		for pid in days:
 			if str(days[pid].date) == want:
-				cv.add_child(_day_card(app, book, want, days[pid]))
+				cv.add_child(_day_card(app, book, want, days[pid], str(pid)))
 	cv.add_child(LogExerciseScreen.week_card(app, true))
 	var stats := LogUI.button("EXERCISES + CHARTS", "dark")
 	stats.name = "JournalStats"
@@ -206,6 +206,10 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		var sets := int(days.get(str(sum.id), {}).get("sets", 0))
 		var what := str(sum.get("routine", "")) if not str(sum.get("routine", "")).is_empty() else str(sum.get("tag", ""))
 		var t := LogUI.label("%s%s  -  %s" % [long_date(str(sum.title)), ("  ·  " + what) if not what.is_empty() else "", ("%d set%s" % [sets, "" if sets == 1 else "s"]) if sets > 0 else "planned"], 16, LogUI.HEADING)
+		if not str(sum.conflict).is_empty():   # a sync conflict copy: say whose version it is
+			t.text = "%s  ·  %s'S VERSION" % [long_date(str(sum.title)), str(sum.conflict).to_upper()]
+			t.add_theme_color_override("font_color", LogUI.PLUM)
+			t.name = "ConflictRow" 
 		t.clip_text = true
 		t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -237,7 +241,7 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 
 
 ## The previewed day: its exercises with their totals, then its "quoted notes", and OPEN.
-static func _day_card(app: LogApp, book: Dictionary, date: String, day: Dictionary) -> Control:
+static func _day_card(app: LogApp, book: Dictionary, date: String, day: Dictionary, pid: String = "") -> Control:
 	var card := PanelContainer.new()
 	card.name = "DayCard"
 	card.add_theme_stylebox_override("panel", LogUI.pad_box(LogUI.PAPER_HI, LogUI.INK, 12, 10))
@@ -245,6 +249,10 @@ static func _day_card(app: LogApp, book: Dictionary, date: String, day: Dictiona
 	card.add_child(v)
 	var head := LogUI.hbox(8)
 	var t := LogUI.px(short_date(date).to_upper(), 8, LogUI.HEADING)
+	var cf := LogStore.conflict_of(str(app.store.page_entry(book, pid).get("file", "")))
+	if not cf.is_empty():   # (a sync conflict copy of this day: both versions show, each opens itself)
+		t.text += "  ·  %s'S VERSION" % str(cf.peer).to_upper()
+		t.add_theme_color_override("font_color", LogUI.PLUM)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(t)
@@ -252,7 +260,10 @@ static func _day_card(app: LogApp, book: Dictionary, date: String, day: Dictiona
 	open.name = "DayOpen"
 	open.pressed.connect(func():
 		app.journal_pick = ""
-		app.open_training_day(book, date))
+		if not cf.is_empty():
+			app.open_page(book.id, pid)
+		else:
+			app.open_training_day(book, date))
 	head.add_child(open)
 	v.add_child(head)
 	for e in (day.lines as Array).slice(0, 8):

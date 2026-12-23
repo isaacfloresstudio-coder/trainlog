@@ -152,5 +152,16 @@ adds to the text above:
 - Hash cache: a file modified in the last 2 s is always re-hashed (mtimes have 1-second resolution).
 - The GDScript client reads a whole file into memory to upload it (HTTPClient can't stream a request body);
   downloads and the host's PUT bodies stream to disk. Fine for pages; TapeDeck's C++ client should stream.
-- Android: the export preset has no INTERNET permission yet; sync needs it (the app only sends a broadcast and
-  receives a unicast answer, so no multicast lock).
+- Android: the export preset has `permissions/internet=true` (the app only sends a broadcast and receives a unicast
+  answer, so no multicast lock).
+
+### In the app (TrainLog, `scripts/app_sync.gd` `LogSync`)
+- `SyncHost.request_started(method, path)` fires before a signed request is handled; the PC saves the open page there.
+  An incoming page that still meets unsaved edits becomes a conflict copy (3.5) and the edits stay on the page.
+- The PC reloads on `synced` (or 2 s after the last `files_changed`, for a cut-off sync); `state.json` immediately.
+- The PC's *Keep sync on while TrainLog is open* is a device choice in `user://sync_prefs.json` (on unless turned off).
+  Device-only `state.json` keys are unchanged from the list above.
+- Conflict copies are named from the side that made them: a copy made on the phone holds the PC's text and is called
+  `(conflict PC <date>)` on both devices; `LogStore.conflict_of(file)` parses the name. A copy of a Training day is
+  shown in the calendar but kept out of stats while the original exists.
+- Device names: "PC" and "Phone" (`SyncPairing` defaults by role).

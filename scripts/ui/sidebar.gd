@@ -141,7 +141,7 @@ static func _page_row(app: LogApp, book: Dictionary, entry: Dictionary, current:
 	var sum := app.store.page_summary(book, entry)
 	var b := Button.new()
 	var title := str(sum.title)
-	b.text = LogJournal.short_date(title) if journal else title
+	b.text = (LogJournal.short_date(title) if journal else title) + (("  ·  %s's" % str(sum.conflict)) if not str(sum.conflict).is_empty() else "")
 	b.name = "SidePage_" + title
 	b.tooltip_text = title
 	b.add_theme_font_size_override("font_size", 14)

@@ -24,9 +24,16 @@ static func build(app: LogApp, root: VBoxContainer) -> void:
 		else:
 			app.send_book(app.store.find_book(app.shelf_selection())))
 	var settings := LogUI.button("SETTINGS", "dark")
+	settings.name = "ShelfSettings"
 	settings.tooltip_text = "Writing font, text size, display size, units, rest timer (Ctrl+,)"
 	settings.pressed.connect(app.settings_dialog)
 	var buttons: Array = [imp, send, settings]
+	if phone:   # SYNC with the PC (pairs first if needed); kept out of MORE like TODAY
+		var sy := LogUI.button("SYNC", "dark")
+		sy.name = "ShelfSync"
+		sy.set_meta("keep_visible", true)
+		sy.pressed.connect(func(): app.sync.sync_tap())
+		buttons.append(sy)
 	if phone:   # (no card on a phone: today's workout is one tap from the shelf)
 		var today := LogUI.button("TODAY", "gold")
 		today.name = "ShelfToday"
@@ -247,6 +254,8 @@ static func _page_row(app: LogApp, book: Dictionary, sum: Dictionary, i: int, la
 	var label := str(sum.get("routine", "")) if not str(sum.get("routine", "")).is_empty() else str(sum.get("tag", ""))
 	if journal and not label.is_empty():
 		title += "  ·  " + label
+	if not str(sum.conflict).is_empty():   # a sync conflict copy
+		title += "  ·  %s's version" % str(sum.conflict)
 	b.name = "CardPage_" + str(sum.title)
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -318,6 +327,23 @@ static func _footer(app: LogApp) -> Control:
 	path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	path.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(path)
+	# "phone synced 2 min ago" (PC) / "last synced ..." (phone); nothing until something is paired.
+	var st := app.sync.footer_text() if app.sync != null else ""
+	if not st.is_empty():
+		var sl := LogUI.label(st, 13, LogUI.GOLD_LIGHT)
+		sl.name = "SyncStatus"
+		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		sl.tooltip_text = "Wi-Fi sync with your %s: SETTINGS > SYNC WITH %s" % (["phone", "PHONE"] if not AppPhone.is_phone() else ["PC", "PC"])
+		row.add_child(sl)
+		var tick := Timer.new()   # ("2 min ago" keeps up while the shelf is open)
+		tick.wait_time = 30.0
+		tick.autostart = true
+		tick.timeout.connect(func(): sl.text = app.sync.footer_text())
+		sl.add_child(tick)
+		if AppPhone.is_phone():   # (no room for both on a phone: the folder is in SETTINGS)
+			label.visible = false
+			path.visible = false
+			sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sw := LogUI.button("SWITCH LIBRARY", "dark")
 	sw.name = "SwitchLibrary"
 	sw.tooltip_text = "Another person's logbook, or a new one - each library has its own books and profile"
