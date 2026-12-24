@@ -23,6 +23,14 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def readme(system):
+    """The package's README.txt: docs/releases/README-<system>.txt with the version filled in."""
+    text = (ROOT / 'docs' / 'releases' / ('README-' + system + '.txt')).read_text(encoding='utf8')
+    text = text.replace('\r\n', '\n').replace('{version}', VERSION)
+    require('{' not in text and VERSION in text, 'README placeholders')
+    return text.replace('\n', '\r\n' if system == 'Windows' else '\n').encode('utf8')
+
+
 def check_mac(z):
     prefix = APP + '.app/Contents/'
     info = plistlib.loads(z.read(prefix + 'Info.plist'))
@@ -32,6 +40,7 @@ def check_mac(z):
     require(z.read(prefix + 'Resources/' + APP + '.pck').startswith(b'GDPC'), 'missing pack')
     require(z.read(prefix + 'Resources/icon.icns').startswith(b'icns'), 'missing icon')
     require(z.read(prefix + '_CodeSignature/CodeResources'), 'missing resource seal')
+    require(b'Open Anyway' in z.read('README.txt'), 'missing README')
     exe = prefix + 'MacOS/' + APP
     require(z.getinfo(exe).external_attr >> 16 & 0o111, 'not executable')
     data = z.read(exe)
@@ -68,12 +77,13 @@ def package(raw):
             dst.writestr(item, data)
         for doc in docs:
             dst.write(ROOT / doc, doc)
+        dst.writestr('README.txt', readme('macOS'))
     with zipfile.ZipFile(mac) as z:
         require(z.testzip() is None, 'ZIP checksum failure')
         check_mac(z)
     with tarfile.open(linux, 'w:gz', compresslevel=6) as tar:
-        for name in [APP] + docs:
-            data = ((raw if name == APP else ROOT) / name).read_bytes()
+        for name in [APP] + docs + ['README.txt']:
+            data = readme('Linux') if name == 'README.txt' else ((raw if name == APP else ROOT) / name).read_bytes()
             item = tarfile.TarInfo(APP + '/' + name)
             item.mode = 0o755 if name == APP else 0o644
             item.size = len(data)
@@ -82,6 +92,7 @@ def package(raw):
         item = tar.getmember(APP + '/' + APP)
         data = tar.extractfile(item).read()
         require(item.mode == 0o755, 'Linux permissions')
+        require(tar.extractfile(APP + '/README.txt').read() == readme('Linux'), 'missing README')
         require(data.startswith(b'\x7fELF\x02\x01') and data[18:20] == b'\x3e\x00', 'expected Linux x86_64')
         require(data[-4:] == b'GDPC', 'missing embedded pack')
         offset = len(data)-12-struct.unpack_from('<Q', data, len(data)-12)[0]

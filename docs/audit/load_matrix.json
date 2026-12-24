@@ -1,6 +1,6 @@
 {
   "app": "TrainLog",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "scale": "0-1 relative involvement weight per working set (1 = a main mover). Planning heuristics, not EMG percentages or measured tissue strain.",
   "muscles": [
     "adductors",
