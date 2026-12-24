@@ -1,6 +1,14 @@
 # TrainLog
 
-A plain-text workout notebook in the same 8-bit style as InkWell and TapeDeck. Write a workout the way you would on paper, and the margins do the math. Pages are plain Markdown files in `Documents\Logbook`, readable in any editor. Windows, and Android phones: `build_exe.bat` -> `build\windows\TrainLog.exe`, `build_apk.bat [install]` -> `build\android\TrainLog.apk`.
+A plain-text workout notebook in the same 8-bit style as InkWell and TapeDeck. Write a workout the way you would on paper, and the margins do the math. Pages are plain Markdown files in `Documents\Logbook`, readable in any editor. Runs on Windows, Linux, Mac and Android phones.
+
+## Download and install
+Get the latest version from [Releases](https://github.com/isaacfloresstudio-coder/trainlog/releases/latest). Each download has a `README.txt` with these steps.
+- **Windows 10 and 11** (`TrainLog-<version>-Windows-x86_64.zip`): unzip it into a folder and double-click `TrainLog.exe`. There is no installer. If Windows says "Windows protected your PC", click **More info**, then **Run anyway** (TrainLog isn't code-signed). Once only.
+- **Mac, Apple Silicon and Intel** (`TrainLog-<version>-macOS-universal-adhoc.zip`): unzip it and drag `TrainLog.app` into Applications. The first time, double-click it; macOS says it can't check it for malicious software. Then open **System Settings > Privacy & Security**, scroll down to **Security**, click **Open Anyway** next to *"TrainLog" was blocked...*, and confirm with your password. After that it opens normally. (TrainLog is free and open source and isn't signed with a paid Apple developer certificate.)
+- **Linux x86-64** (`TrainLog-<version>-Linux-x86_64.tar.gz`): `tar -xzf TrainLog-<version>-Linux-x86_64.tar.gz`, then run `./TrainLog/TrainLog` (`chmod +x TrainLog/TrainLog` if it says permission denied).
+- **Updating:** replace the app with the new one. Your library stays in `Documents/Logbook`. Settings > ABOUT > UPDATES can tell you when a new version is out (off until you turn it on).
+- **Build it yourself:** `build_exe.bat` -> `build\windows\TrainLog.exe`, `build_apk.bat [install]` -> `build\android\TrainLog.apk`; `python tools/build_desktop.py` (with `GODOT` set) -> the Linux and Mac packages in `build/desktop/`.
 
 ## Writing a workout
 ```
