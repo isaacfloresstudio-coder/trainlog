@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from build_desktop import APP, DEST, ROOT, VERSION, check_mac, require
+from build_desktop import APP, DEST, ROOT, VERSION, check_mac, readme, require
 
 SYSTEM = platform.system()
 REPORT = ROOT / 'build' / 'reports'
@@ -101,6 +101,7 @@ def windows(editor):
         with zipfile.ZipFile(DEST/f'{APP}-{VERSION}-Windows-x86_64.zip','w',zipfile.ZIP_DEFLATED) as z:
             for path in [exe,ROOT/'LICENSE.txt',ROOT/'THIRD_PARTY_NOTICES.txt']:
                 z.write(path,path.name)
+            z.writestr('README.txt',readme('Windows'))
 
 
 def unpack(tmp):
@@ -116,6 +117,7 @@ def unpack(tmp):
         return exe
     if SYSTEM == 'Windows':
         with zipfile.ZipFile(DEST/f'{APP}-{VERSION}-Windows-x86_64.zip') as z:
+            require(z.read('README.txt')==readme('Windows'),'missing README')
             z.extractall(tmp)
         return tmp/(APP+'.exe')
     with tarfile.open(DEST/f'{APP}-{VERSION}-Linux-x86_64.tar.gz') as tar:
