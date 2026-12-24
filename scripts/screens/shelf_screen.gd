@@ -203,6 +203,9 @@ static func fill_card(app: LogApp) -> void:
 	var first: Array = [add, edit] if empty_training else [open, add, edit]
 	if str(book.kind) == "progress":
 		first = [open, edit]
+	for b in [open, add, edit]:
+		if not b in first:
+			b.free()   # (built but not shown on this card: a node outside the tree is never freed for us)
 	for b in first:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.y = maxf(40.0, b.custom_minimum_size.y)   # same height as TapeDeck's card buttons
